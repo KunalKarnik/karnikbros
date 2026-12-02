@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan your packaging · Vinsan Packers</title>
+<meta name="description" content="Describe the item, choose a box, crate or pallet, preview it in 3D and send the brief to Vinsan Packers for a quotation.">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" href="/vinsan/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/vinsan/assets/fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vinsan/data/catalogue.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/vinsan/assets/css/vinsan.css">
+</head>
+<body>
+<header class="vh">
+  <div class="wrap">
+    <a class="brand" href="/vinsan/">Vinsan Packers</a>
+    <nav class="nav">
+      <a href="/vinsan/#products" class="hide-sm" data-i18n="nav.products">Products</a>
+      <a href="/vinsan/plan" aria-current="page" data-i18n="nav.plan">Plan packaging</a>
+    </nav>
+    <label class="sr-only" for="lang" data-i18n="lang.label">Language</label>
+    <select id="lang" class="lang"></select>
+  </div>
+</header>
+<main class="studio">
+  <section class="stage-wrap" aria-label="3D preview">
+    <div class="stage" id="stage">
+      <canvas id="view" aria-label="3D preview of the packaging"></canvas>
+      <span class="hint" data-i18n="p.rotate">Drag to rotate</span>
+      <div class="tools"><button id="rot-l" aria-label="Rotate left">⟲</button><button id="rot-r" aria-label="Rotate right">⟳</button></div>
+    </div>
+    <div class="stage-bar" id="stage-bar"></div>
+  </section>
+  <aside class="panel" id="panel"><p class="loading">…</p></aside>
+</main>
+<footer class="vf" id="footer"></footer>
+<dialog id="order-dialog"></dialog>
+<script type="module" src="/vinsan/assets/js/plan.js"></script>
+</body>
+</html>

@@ -46,3 +46,27 @@ fs.mkdirSync(vendorOut, { recursive: true });
 fs.copyFileSync(path.join(nm, "jspdf/dist/jspdf.umd.min.js"), path.join(vendorOut, "jspdf.umd.min.js"));
 
 console.log("fonts:", fs.readdirSync(fontsOut).length, "files; jsPDF copied");
+
+// ---------------- Vinsan Packers (/vinsan) - kept fully separate from the Karnik assets ----------------
+{
+  const vOut = path.join(root, "site/vinsan/assets/fonts");
+  fs.rmSync(vOut, { recursive: true, force: true });
+  fs.mkdirSync(vOut, { recursive: true });
+  const css = [];
+  for (const [file, weight] of [[400, 400], [600, 600], [700, 700]]) {
+    const src = fs.readFileSync(path.join(nm, "@fontsource/mukta", `${file}.css`), "utf8");
+    for (const block of src.match(/@font-face\s*{[^}]+}/g)) {
+      if (!/devanagari|latin(?!-ext)/.test(block.match(/\/\* ([^*]+) \*\//)?.[1] || block)) continue;
+      const woff2 = block.match(/url\(\.\/files\/([^)]+\.woff2)\)/)[1];
+      if (!/-(latin|devanagari)-\d/.test(woff2)) continue;
+      const range = (block.match(/unicode-range:\s*([^;]+);/) || [])[1];
+      fs.copyFileSync(path.join(nm, "@fontsource/mukta/files", woff2), path.join(vOut, woff2));
+      css.push(`@font-face{font-family:'Mukta';font-style:normal;font-display:swap;font-weight:${weight};src:url(./${woff2}) format('woff2');${range ? `unicode-range:${range};` : ""}}`);
+    }
+  }
+  fs.writeFileSync(path.join(vOut, "fonts.css"), css.join("\n") + "\n");
+  const vVendor = path.join(root, "site/vinsan/assets/vendor");
+  fs.mkdirSync(vVendor, { recursive: true });
+  fs.copyFileSync(path.join(nm, "jspdf/dist/jspdf.umd.min.js"), path.join(vVendor, "jspdf.umd.min.js"));
+  console.log("vinsan fonts:", fs.readdirSync(vOut).length, "files");
+}

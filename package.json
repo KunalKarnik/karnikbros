@@ -8,7 +8,10 @@
     "publish:local": "node scripts/publish.mjs --xlsx data/Products.xlsx",
     "images": "node scripts/images.mjs",
     "vendor": "node scripts/vendor.mjs",
-    "serve": "npx --yes serve site -l 8788"
+    "serve": "npx --yes serve site -l 8788",
+    "images:vinsan": "node scripts/images.mjs photos/vinsan site/vinsan/img/products",
+    "publish:vinsan": "node scripts/vinsan/publish.mjs",
+    "publish:vinsan:local": "node scripts/vinsan/publish.mjs --xlsx data/vinsan/Products.xlsx"
   },
   "dependencies": {
     "exceljs": "^4.4.0",

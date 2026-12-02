@@ -130,3 +130,45 @@ npm run serve              # http://localhost:8788
 - The angled 3D preview is planned for after this release.
 
 Built by Katalytic Konsulting.
+
+---
+
+# Vinsan Packers (karnikbros.com/vinsan)
+
+A separate site for Vinsan Packers, MIDC Ambad, Nashik, served from the same Cloudflare Pages project. **It is fully independent of the Karnik Brothers pages.** No Karnik page loads any Vinsan file, and the Vinsan pages load nothing from Karnik.
+
+| Path | What it does |
+|---|---|
+| `/vinsan/` | Homepage: hero, three families (boxes & packing cases, crates, pallets), experience section, enquiry band |
+| `/vinsan/plan` | Packaging planner: type (or "Recommend packaging for me"), item sizes, item details, material (or "Recommend a material"), construction options, rotating 3D preview with dimensions, sample price card, PDF brief and email handoff |
+
+Files:
+- `site/vinsan/` is the site: its own CSS, JS, Mukta font (Latin + Devanagari) and jsPDF copy.
+- `site/vinsan/data/catalogue.json` is built from the Vinsan sheet.
+- `data/vinsan/Products.xlsx` is the starter workbook (Products, Options, Settings, Lists, How to edit).
+- `photos/vinsan/` is where real product photos go. Until photos exist, cards show a drawn wood-tone 3D model.
+- `scripts/vinsan/` holds the publisher. `.github/workflows/publish-vinsan.yml` runs it hourly, at minute 37.
+
+## Vinsan setup (uses the same Google service account)
+
+1. Upload `data/vinsan/Products.xlsx` to karnikbros@gmail.com's Drive, open it, then choose **File → Save as Google Sheets**. Copy its file ID.
+2. **Share** the sheet with the same service-account email used for Karnik (Viewer).
+3. On GitHub, add one more secret: `VINSAN_PRODUCTS_FILE_ID`, set to that file ID. `GOOGLE_SERVICE_ACCOUNT_JSON` is already there.
+4. Go to **Actions → Publish Vinsan catalogue → Run workflow** to test it.
+
+**Nothing changes in Cloudflare.** The `/vinsan` pages are published by the same Pages project. Web Analytics covers both sites; filter by path `/vinsan` to see Vinsan traffic alone.
+
+## Editing (for staff)
+
+- One row per product + material. `shape` (box, crate or pallet) picks the 3D model, and `construction_options` lists which options the planner offers.
+- `mock_unit_inr` is the **sample** price per unit for `sample_qty` units at the sample size (`dimension_basis` says whether that size is the item, internal or overall). Leave it blank for "Price on request".
+- Buyers' own sizes always show **"Request a quotation for your size"**. The sample price is shown only as a reference card.
+- **Options** holds the construction add-ons (lids, skid base, 2-way or 4-way entry, heat treatment, VCI lining, stencilled marks) with demo prices.
+- **Settings** holds the GST note, the price label and `since_year` (1991 shows "Serving industry since 1991"; blank hides it).
+- **All prices, notes and options are demo placeholders until Vinsan approves them.** The Hindi/Marathi text is a draft.
+
+## Contact details
+
+`site/vinsan/assets/js/config.js` holds the contact details: email karnikbros@gmail.com, G-75 MIDC Ambad.
+- Phone and WhatsApp are **blank on purpose**. The number found online (080 4385 1005, ext. 6128) is an IndiaMART call-forwarding line and can't take WhatsApp.
+- When Vinsan confirms a real mobile, set `phone` and `whatsapp` there. The footer number and a WhatsApp button then appear automatically.

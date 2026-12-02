@@ -1,0 +1,55 @@
+name: Publish Vinsan catalogue from Google Sheet
+
+on:
+  schedule:
+    - cron: "37 * * * *"     # hourly, at minute 37 (Karnik runs at minute 7)
+  workflow_dispatch: {}
+  push:
+    paths:
+      - "photos/vinsan/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-catalogue   # shares the lock with the Karnik job so the two never push at once
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Optimise Vinsan photos
+        run: npm run images:vinsan
+
+      - name: Read the Vinsan Products sheet and build catalogue.json
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          VINSAN_PRODUCTS_FILE_ID: ${{ secrets.VINSAN_PRODUCTS_FILE_ID }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_ACCOUNT_JSON" ] || [ -z "$VINSAN_PRODUCTS_FILE_ID" ]; then
+            echo "::notice::Vinsan sheet secret not set yet - skipping sheet sync (see README, Vinsan section)."
+          else
+            npm run publish:vinsan
+          fi
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "catalogue-bot"
+          git config user.email "catalogue-bot@users.noreply.github.com"
+          git add site/vinsan/data/catalogue.json site/vinsan/img/products
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Update Vinsan catalogue from Products sheet"
+            git pull --rebase --quiet
+            git push
+          fi

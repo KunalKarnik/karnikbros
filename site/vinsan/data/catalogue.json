@@ -1,0 +1,547 @@
+{
+ "families": [
+  {
+   "id": "boxes",
+   "name": "Wooden boxes & packing cases"
+  },
+  {
+   "id": "crates",
+   "name": "Wooden crates"
+  },
+  {
+   "id": "pallets",
+   "name": "Wooden pallets"
+  }
+ ],
+ "settings": {
+  "gstNote": "Prices exclude GST.",
+  "priceLabel": "Sample price",
+  "sinceYear": 1991
+ },
+ "options": [
+  {
+   "id": "lid-nailed",
+   "name": "Nailed lid",
+   "group": "lid",
+   "appliesTo": [
+    "box"
+   ],
+   "add": 0
+  },
+  {
+   "id": "lid-screwed",
+   "name": "Screwed / removable lid",
+   "group": "lid",
+   "appliesTo": [
+    "box"
+   ],
+   "add": 150
+  },
+  {
+   "id": "open-top",
+   "name": "Open top",
+   "group": "lid",
+   "appliesTo": [
+    "box",
+    "crate"
+   ],
+   "add": 0
+  },
+  {
+   "id": "skid-base",
+   "name": "Skid base (forklift runners)",
+   "group": "base",
+   "appliesTo": [
+    "box",
+    "crate"
+   ],
+   "add": 400
+  },
+  {
+   "id": "entry-2way",
+   "name": "2-way entry",
+   "group": "entry",
+   "appliesTo": [
+    "pallet"
+   ],
+   "add": 0
+  },
+  {
+   "id": "entry-4way",
+   "name": "4-way entry",
+   "group": "entry",
+   "appliesTo": [
+    "pallet"
+   ],
+   "add": 100
+  },
+  {
+   "id": "heat-treated",
+   "name": "Heat treated for export (ISPM-15 marking)",
+   "group": "treatment",
+   "appliesTo": [
+    "box",
+    "crate",
+    "pallet"
+   ],
+   "add": 250
+  },
+  {
+   "id": "vci-lining",
+   "name": "VCI / polythene lining",
+   "group": "lining",
+   "appliesTo": [
+    "box",
+    "crate"
+   ],
+   "add": 200
+  },
+  {
+   "id": "stencil",
+   "name": "Company name / shipping marks stencilled",
+   "group": "marking",
+   "appliesTo": [
+    "box",
+    "crate",
+    "pallet"
+   ],
+   "add": 50
+  }
+ ],
+ "products": [
+  {
+   "id": "industrial-wooden-box",
+   "family": "boxes",
+   "shape": "box",
+   "name": {
+    "en": "Industrial wooden box",
+    "hi": "औद्योगिक लकड़ी का बॉक्स",
+    "mr": "औद्योगिक लाकडी बॉक्स"
+   },
+   "images": [],
+   "materials": [
+    {
+     "id": "rubber-wood",
+     "name": "Rubber wood",
+     "finish": "rubber_wood",
+     "note": {
+      "en": "Closed box for machine parts, components and general industrial dispatch.",
+      "hi": "मशीन पुर्ज़ों, कंपोनेंट और सामान्य औद्योगिक डिस्पैच के लिए बंद बॉक्स।",
+      "mr": "मशीनचे भाग, कंपोनंट आणि सर्वसाधारण औद्योगिक डिस्पॅचसाठी बंद बॉक्स."
+     },
+     "sample": {
+      "L": 1000,
+      "B": 600,
+      "H": 600,
+      "basis": "overall",
+      "qty": 10
+     },
+     "price": 2400,
+     "options": [
+      "lid-nailed",
+      "lid-screwed",
+      "skid-base",
+      "vci-lining",
+      "heat-treated",
+      "stencil"
+     ]
+    },
+    {
+     "id": "silver-wood",
+     "name": "Silver wood",
+     "finish": "silver_wood",
+     "note": {
+      "en": "Lighter closed box for medium loads and domestic transport.",
+      "hi": "मध्यम भार और देश के भीतर परिवहन के लिए हल्का बंद बॉक्स।",
+      "mr": "मध्यम वजन आणि देशांतर्गत वाहतुकीसाठी हलका बंद बॉक्स."
+     },
+     "sample": {
+      "L": 1000,
+      "B": 600,
+      "H": 600,
+      "basis": "overall",
+      "qty": 10
+     },
+     "price": 2200,
+     "options": [
+      "lid-nailed",
+      "lid-screwed",
+      "skid-base",
+      "vci-lining",
+      "heat-treated",
+      "stencil"
+     ]
+    },
+    {
+     "id": "deodar",
+     "name": "Deodar wood",
+     "finish": "deodar",
+     "note": {
+      "en": "Durable softwood box where a cleaner finish is preferred.",
+      "hi": "टिकाऊ सॉफ्टवुड बॉक्स, जहाँ साफ़ फ़िनिश चाहिए।",
+      "mr": "टिकाऊ सॉफ्टवुड बॉक्स, जिथे स्वच्छ फिनिश हवी."
+     },
+     "sample": {
+      "L": 1000,
+      "B": 600,
+      "H": 600,
+      "basis": "overall",
+      "qty": 10
+     },
+     "price": 3100,
+     "options": [
+      "lid-nailed",
+      "lid-screwed",
+      "skid-base",
+      "vci-lining",
+      "heat-treated",
+      "stencil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heavy-packing-case",
+   "family": "boxes",
+   "shape": "box",
+   "name": {
+    "en": "Heavy-duty packing case",
+    "hi": "हेवी-ड्यूटी पैकिंग केस",
+    "mr": "हेवी-ड्युटी पॅकिंग केस"
+   },
+   "images": [],
+   "materials": [
+    {
+     "id": "rubber-wood",
+     "name": "Rubber wood",
+     "finish": "rubber_wood",
+     "note": {
+      "en": "Packing case with skid base for heavy equipment, subject to Vinsan's design review.",
+      "hi": "भारी उपकरणों के लिए स्किड बेस वाला पैकिंग केस, विनसन की डिज़ाइन समीक्षा के अधीन।",
+      "mr": "जड उपकरणांसाठी स्किड बेससह पॅकिंग केस, विनसनच्या डिझाइन तपासणीनुसार."
+     },
+     "sample": {
+      "L": 1500,
+      "B": 1000,
+      "H": 1000,
+      "basis": "overall",
+      "qty": 1
+     },
+     "price": null,
+     "options": [
+      "lid-screwed",
+      "skid-base",
+      "vci-lining",
+      "heat-treated",
+      "stencil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-household-box",
+   "family": "boxes",
+   "shape": "box",
+   "name": {
+    "en": "Household export box",
+    "hi": "घरेलू सामान निर्यात बॉक्स",
+    "mr": "घरगुती सामान निर्यात बॉक्स"
+   },
+   "images": [],
+   "materials": [
+    {
+     "id": "rubber-wood",
+     "name": "Rubber wood",
+     "finish": "heat_treated",
+     "note": {
+      "en": "Boxes for household goods being shipped abroad; export treatment on request.",
+      "hi": "विदेश भेजे जाने वाले घरेलू सामान के लिए बॉक्स; निर्यात ट्रीटमेंट अनुरोध पर।",
+      "mr": "परदेशी पाठवल्या जाणाऱ्या घरगुती सामानासाठी बॉक्स; निर्यात ट्रीटमेंट विनंतीनुसार."
+     },
+     "sample": {
+      "L": 1200,
+      "B": 1000,
+      "H": 1000,
+      "basis": "overall",
+      "qty": 1
+     },
+     "price": null,
+     "options": [
+      "lid-screwed",
+      "heat-treated",
+      "stencil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-slatted-crate",
+   "family": "crates",
+   "shape": "crate",
+   "name": {
+    "en": "Open slatted crate",
+    "hi": "खुला पट्टीदार क्रेट",
+    "mr": "उघडा पट्टीचा क्रेट"
+   },
+   "images": [],
+   "materials": [
+    {
+     "id": "rubber-wood",
+     "name": "Rubber wood",
+     "finish": "rubber_wood",
+     "note": {
+      "en": "Open crate for bulky items that need ventilation or visual inspection.",
+      "hi": "भारी-भरकम सामान के लिए खुला क्रेट, जहाँ हवा या जाँच की ज़रूरत हो।",
+      "mr": "हवा खेळती राहणे किंवा तपासणी आवश्यक असलेल्या मोठ्या वस्तूंसाठी उघडा क्रेट."
+     },
+     "sample": {
+      "L": 1200,
+      "B": 800,
+      "H": 800,
+      "basis": "overall",
+      "qty": 10
+     },
+     "price": 1900,
+     "options": [
+      "skid-base",
+      "heat-treated",
+      "stencil"
+     ]
+    },
+    {
+     "id": "silver-wood",
+     "name": "Silver wood",
+     "finish": "silver_wood",
+     "note": {
+      "en": "Lighter open crate for medium loads.",
+      "hi": "मध्यम भार के लिए हल्का खुला क्रेट।",
+      "mr": "मध्यम वजनासाठी हलका उघडा क्रेट."
+     },
+     "sample": {
+      "L": 1200,
+      "B": 800,
+      "H": 800,
+      "basis": "overall",
+      "qty": 10
+     },
+     "price": 1700,
+     "options": [
+      "skid-base",
+      "heat-treated",
+      "stencil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "machinery-crate",
+   "family": "crates",
+   "shape": "crate",
+   "name": {
+    "en": "Machinery crate with skid base",
+    "hi": "स्किड बेस वाला मशीनरी क्रेट",
+    "mr": "स्किड बेससह मशिनरी क्रेट"
+   },
+   "images": [],
+   "materials": [
+    {
+     "id": "rubber-wood",
+     "name": "Rubber wood",
+     "finish": "rubber_wood",
+     "note": {
+      "en": "Crate built around machinery on a skid base for forklift handling, subject to Vinsan's design review.",
+      "hi": "फ़ोर्कलिफ़्ट हैंडलिंग के लिए स्किड बेस पर मशीनरी के चारों ओर बना क्रेट, विनसन की डिज़ाइन समीक्षा के अधीन।",
+      "mr": "फोर्कलिफ्ट हाताळणीसाठी स्किड बेसवर मशिनरीभोवती बनवलेला क्रेट, विनसनच्या डिझाइन तपासणीनुसार."
+     },
+     "sample": {
+      "L": 2000,
+      "B": 1200,
+      "H": 1500,
+      "basis": "overall",
+      "qty": 1
+     },
+     "price": null,
+     "options": [
+      "skid-base",
+      "vci-lining",
+      "heat-treated",
+      "stencil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "industrial-pallet",
+   "family": "pallets",
+   "shape": "pallet",
+   "name": {
+    "en": "Industrial wooden pallet",
+    "hi": "औद्योगिक लकड़ी का पैलेट",
+    "mr": "औद्योगिक लाकडी पॅलेट"
+   },
+   "images": [],
+   "materials": [
+    {
+     "id": "rubber-wood",
+     "name": "Rubber wood",
+     "finish": "rubber_wood",
+     "note": {
+      "en": "Pallet for factory handling and dispatch; load rating confirmed per design.",
+      "hi": "फ़ैक्टरी हैंडलिंग और डिस्पैच के लिए पैलेट; भार क्षमता हर डिज़ाइन के अनुसार तय।",
+      "mr": "कारखान्यातील हाताळणी व डिस्पॅचसाठी पॅलेट; भार क्षमता प्रत्येक डिझाइननुसार निश्चित."
+     },
+     "sample": {
+      "L": 1200,
+      "B": 1000,
+      "H": 150,
+      "basis": "overall",
+      "qty": 10
+     },
+     "price": 850,
+     "options": [
+      "entry-2way",
+      "entry-4way",
+      "heat-treated",
+      "stencil"
+     ]
+    },
+    {
+     "id": "deodar",
+     "name": "Deodar wood",
+     "finish": "deodar",
+     "note": {
+      "en": "Pallet for factory handling and dispatch; load rating confirmed per design.",
+      "hi": "फ़ैक्टरी हैंडलिंग और डिस्पैच के लिए पैलेट; भार क्षमता हर डिज़ाइन के अनुसार तय।",
+      "mr": "कारखान्यातील हाताळणी व डिस्पॅचसाठी पॅलेट; भार क्षमता प्रत्येक डिझाइननुसार निश्चित."
+     },
+     "sample": {
+      "L": 1200,
+      "B": 1000,
+      "H": 150,
+      "basis": "overall",
+      "qty": 10
+     },
+     "price": 1050,
+     "options": [
+      "entry-2way",
+      "entry-4way",
+      "heat-treated",
+      "stencil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grape-export-pallet",
+   "family": "pallets",
+   "shape": "pallet",
+   "name": {
+    "en": "Grape export pallet",
+    "hi": "अंगूर निर्यात पैलेट",
+    "mr": "द्राक्ष निर्यात पॅलेट"
+   },
+   "images": [],
+   "materials": [
+    {
+     "id": "silver-wood",
+     "name": "Silver wood",
+     "finish": "heat_treated",
+     "note": {
+      "en": "Pallets for Nashik grape and produce exports; treatment and sizes confirmed with the exporter.",
+      "hi": "नासिक अंगूर और उपज निर्यात के लिए पैलेट; ट्रीटमेंट और आकार निर्यातक के साथ तय।",
+      "mr": "नाशिक द्राक्ष व शेतमाल निर्यातीसाठी पॅलेट; ट्रीटमेंट व आकार निर्यातदारासोबत निश्चित."
+     },
+     "sample": {
+      "L": 1200,
+      "B": 1000,
+      "H": 150,
+      "basis": "overall",
+      "qty": 50
+     },
+     "price": 900,
+     "options": [
+      "entry-2way",
+      "entry-4way",
+      "heat-treated",
+      "stencil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "domestic-pallet",
+   "family": "pallets",
+   "shape": "pallet",
+   "name": {
+    "en": "Domestic wooden pallet",
+    "hi": "घरेलू लकड़ी का पैलेट",
+    "mr": "देशांतर्गत लाकडी पॅलेट"
+   },
+   "images": [],
+   "materials": [
+    {
+     "id": "silver-wood",
+     "name": "Silver wood",
+     "finish": "silver_wood",
+     "note": {
+      "en": "Economical pallet for storage and domestic transport.",
+      "hi": "भंडारण और देश के भीतर परिवहन के लिए किफ़ायती पैलेट।",
+      "mr": "साठवण व देशांतर्गत वाहतुकीसाठी किफायतशीर पॅलेट."
+     },
+     "sample": {
+      "L": 1000,
+      "B": 1000,
+      "H": 120,
+      "basis": "overall",
+      "qty": 10
+     },
+     "price": 600,
+     "options": [
+      "entry-2way",
+      "entry-4way",
+      "stencil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pallet-box",
+   "family": "pallets",
+   "shape": "box",
+   "name": {
+    "en": "Wooden pallet box",
+    "hi": "लकड़ी का पैलेट बॉक्स",
+    "mr": "लाकडी पॅलेट बॉक्स"
+   },
+   "images": [],
+   "materials": [
+    {
+     "id": "rubber-wood",
+     "name": "Rubber wood",
+     "finish": "rubber_wood",
+     "note": {
+      "en": "Box built on a pallet base for forklift handling of loose or bulk parts.",
+      "hi": "खुले या थोक पुर्ज़ों की फ़ोर्कलिफ़्ट हैंडलिंग के लिए पैलेट बेस पर बना बॉक्स।",
+      "mr": "सुटे किंवा मोठ्या प्रमाणातील भागांच्या फोर्कलिफ्ट हाताळणीसाठी पॅलेट बेसवर बनवलेला बॉक्स."
+     },
+     "sample": {
+      "L": 1200,
+      "B": 1000,
+      "H": 800,
+      "basis": "overall",
+      "qty": 10
+     },
+     "price": 2600,
+     "options": [
+      "lid-nailed",
+      "lid-screwed",
+      "entry-2way",
+      "entry-4way",
+      "heat-treated",
+      "stencil"
+     ]
+    }
+   ]
+  }
+ ]
+}

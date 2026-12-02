@@ -8,8 +8,10 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const src = path.join(root, "photos");
-const out = path.join(root, "site/img/products");
+// Optional args: <photos dir> <output dir>  (used for Vinsan: photos/vinsan site/vinsan/img/products)
+const src = path.join(root, process.argv[2] || "photos");
+const out = path.join(root, process.argv[3] || "site/img/products");
+if (!fs.existsSync(src)) { console.log(`images: no ${path.relative(root, src)} folder yet`); process.exit(0); }
 const thumbs = path.join(out, "thumb");
 fs.mkdirSync(thumbs, { recursive: true });
 

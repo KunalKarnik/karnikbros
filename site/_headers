@@ -17,3 +17,15 @@
 
 /data/*
   Cache-Control: public, max-age=300, must-revalidate
+
+/vinsan/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/vinsan/assets/vendor/*
+  Cache-Control: public, max-age=2592000
+
+/vinsan/data/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/vinsan/assets/*
+  Cache-Control: public, max-age=3600, must-revalidate
