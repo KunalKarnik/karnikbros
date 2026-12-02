@@ -1,0 +1,26 @@
+{
+  "name": "karnikbros",
+  "private": true,
+  "type": "module",
+  "description": "Karnik Brothers catalogue and plate designer (static site for Cloudflare Pages)",
+  "scripts": {
+    "publish:catalogue": "node scripts/publish.mjs",
+    "publish:local": "node scripts/publish.mjs --xlsx data/Products.xlsx",
+    "images": "node scripts/images.mjs",
+    "vendor": "node scripts/vendor.mjs",
+    "serve": "npx --yes serve site -l 8788"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "google-auth-library": "^9.15.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5",
+    "jspdf": "^2.5.2",
+    "@fontsource/ibm-plex-sans": "^5.1.0",
+    "@fontsource/ibm-plex-sans-devanagari": "^5.1.0",
+    "@fontsource/mukta": "^5.1.0",
+    "@fontsource/rajdhani": "^5.1.0",
+    "@fontsource/teko": "^5.1.0"
+  }
+}

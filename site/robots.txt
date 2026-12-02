@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://karnikbros.com/sitemap.xml

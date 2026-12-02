@@ -1,0 +1,56 @@
+name: Publish catalogue from Google Sheet
+
+on:
+  schedule:
+    - cron: "7 * * * *"      # hourly, at minute 7
+  workflow_dispatch: {}        # "Run workflow" button for a manual publish
+  push:
+    paths:
+      - "photos/**"            # new product photos get optimised automatically
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-catalogue
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Optimise product photos
+        run: npm run images
+
+      - name: Read the Products sheet and build catalogue.json
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PRODUCTS_FILE_ID: ${{ secrets.PRODUCTS_FILE_ID }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_ACCOUNT_JSON" ] || [ -z "$PRODUCTS_FILE_ID" ]; then
+            echo "::notice::Google Sheet secrets not set yet - skipping sheet sync (see README, step 2)."
+          else
+            npm run publish:catalogue
+          fi
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "catalogue-bot"
+          git config user.email "catalogue-bot@users.noreply.github.com"
+          git add site/data/catalogue.json site/img/products
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Update catalogue from Products sheet"
+            git push
+          fi

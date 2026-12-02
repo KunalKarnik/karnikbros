@@ -1,0 +1,844 @@
+{
+ "families": [
+  {
+   "id": "nameplates",
+   "name": "Nameplates, labels & equipment tags"
+  },
+  {
+   "id": "faceplates",
+   "name": "Instrument faceplates & panel graphics"
+  },
+  {
+   "id": "signage",
+   "name": "Safety & facility signage"
+  },
+  {
+   "id": "vinyl",
+   "name": "Vinyl decals & transfers"
+  }
+ ],
+ "settings": {
+  "priceFixedShare": 0.35,
+  "priceQuantity": 1,
+  "maxLengthMm": 600,
+  "maxBreadthMm": 600,
+  "minSideMm": 10,
+  "gstNote": "Prices exclude GST."
+ },
+ "options": [
+  {
+   "id": "none",
+   "name": "No mounting",
+   "group": "mounting",
+   "add": 0
+  },
+  {
+   "id": "holes-2",
+   "name": "2 mounting holes",
+   "group": "mounting",
+   "add": 5
+  },
+  {
+   "id": "holes-4",
+   "name": "4 mounting holes",
+   "group": "mounting",
+   "add": 10
+  },
+  {
+   "id": "adhesive-standard",
+   "name": "Adhesive back (standard)",
+   "group": "mounting",
+   "add": 8
+  },
+  {
+   "id": "adhesive-high-bond",
+   "name": "Adhesive back (high-bond foam tape)",
+   "group": "mounting",
+   "add": 20
+  },
+  {
+   "id": "colour-extra",
+   "name": "Each extra colour",
+   "group": "colour",
+   "add": 10
+  }
+ ],
+ "colours": {
+  "black": "#111111",
+  "red": "#C62828",
+  "blue": "#1F4E9C",
+  "green": "#1E7A3C",
+  "dark-green": "#1B4D2E",
+  "yellow": "#F2C200",
+  "white": "#FFFFFF"
+ },
+ "products": [
+  {
+   "id": "equipment-nameplate",
+   "family": "nameplates",
+   "designer": true,
+   "name": {
+    "en": "Equipment nameplate",
+    "hi": "उपकरण नेमप्लेट",
+    "mr": "उपकरण नेमप्लेट"
+   },
+   "images": [
+    "nameplate-1.webp",
+    "nameplate-2.webp",
+    "glow-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "anodized-al",
+     "name": "Anodized aluminium",
+     "finish": "anodized_silver",
+     "note": {
+      "en": "Equipment identification with fixed text and serial details.",
+      "hi": "स्थिर टेक्स्ट और सीरियल विवरण के साथ उपकरण की पहचान।",
+      "mr": "स्थिर मजकूर आणि सीरियल तपशिलांसह उपकरणाची ओळख."
+     },
+     "sample": {
+      "L": 100,
+      "B": 50,
+      "T": 1
+     },
+     "price": 80,
+     "thicknesses": [
+      0.5,
+      0.8,
+      1,
+      1.5,
+      2
+     ],
+     "colours": [
+      "black",
+      "red",
+      "blue",
+      "green"
+     ]
+    },
+    {
+     "id": "stainless-steel",
+     "name": "Stainless steel",
+     "finish": "stainless_brushed",
+     "note": {
+      "en": "Equipment tags with engraved identifiers, subject to shop confirmation.",
+      "hi": "उकेरे गए पहचान चिह्नों वाले उपकरण टैग, हमारी पुष्टि के अधीन।",
+      "mr": "कोरलेल्या ओळखचिन्हांसह उपकरण टॅग, आमच्या पुष्टीनुसार."
+     },
+     "sample": {
+      "L": 100,
+      "B": 50,
+      "T": 1
+     },
+     "price": 140,
+     "thicknesses": [
+      0.5,
+      0.8,
+      1,
+      1.5
+     ],
+     "colours": [
+      "black"
+     ]
+    },
+    {
+     "id": "radium-glow",
+     "name": "Radium glow-in-the-dark",
+     "finish": "glow_photoluminescent",
+     "note": {
+      "en": "Photoluminescent plate that stays readable in low light and power failures.",
+      "hi": "फोटोल्यूमिनेसेंट प्लेट जो कम रोशनी और बिजली जाने पर भी पढ़ी जा सकती है।",
+      "mr": "कमी प्रकाशात आणि वीज गेल्यावरही वाचता येणारी फोटोल्युमिनेसंट प्लेट."
+     },
+     "sample": {
+      "L": 100,
+      "B": 50,
+      "T": 1
+     },
+     "price": 120,
+     "thicknesses": [
+      1,
+      1.5,
+      2
+     ],
+     "colours": [
+      "black",
+      "dark-green"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equipment-id-label",
+   "family": "nameplates",
+   "designer": true,
+   "name": {
+    "en": "Process equipment ID label",
+    "hi": "प्रोसेस उपकरण पहचान लेबल",
+    "mr": "प्रक्रिया उपकरण ओळख लेबल"
+   },
+   "images": [
+    "equipment-labels-1.webp",
+    "equipment-labels-2.webp"
+   ],
+   "materials": [
+    {
+     "id": "anodized-al",
+     "name": "Anodized aluminium",
+     "finish": "anodized_silver",
+     "note": {
+      "en": "Tag no., description, MOC and capacity for tanks, blowers, filters and lines.",
+      "hi": "टैंक, ब्लोअर, फ़िल्टर और लाइनों के लिए टैग नं., विवरण, MOC और क्षमता।",
+      "mr": "टाक्या, ब्लोअर, फिल्टर आणि लाइनसाठी टॅग क्र., वर्णन, MOC आणि क्षमता."
+     },
+     "sample": {
+      "L": 150,
+      "B": 75,
+      "T": 1
+     },
+     "price": null,
+     "thicknesses": [
+      0.5,
+      0.8,
+      1,
+      1.5,
+      2
+     ],
+     "colours": [
+      "black",
+      "red",
+      "blue",
+      "green"
+     ]
+    },
+    {
+     "id": "stainless-steel",
+     "name": "Stainless steel etched",
+     "finish": "stainless_brushed",
+     "note": {
+      "en": "Etched stainless steel for corrosive or wash-down areas, subject to shop confirmation.",
+      "hi": "संक्षारक या धुलाई वाले क्षेत्रों के लिए एच्ड स्टेनलेस स्टील, हमारी पुष्टि के अधीन।",
+      "mr": "गंजकारक किंवा धुलाईच्या भागांसाठी एच्ड स्टेनलेस स्टील, आमच्या पुष्टीनुसार."
+     },
+     "sample": {
+      "L": 150,
+      "B": 75,
+      "T": 1
+     },
+     "price": null,
+     "thicknesses": [
+      0.5,
+      0.8,
+      1,
+      1.5
+     ],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metalphoto-label",
+   "family": "nameplates",
+   "designer": true,
+   "name": {
+    "en": "Metalphoto label",
+    "hi": "मेटलफोटो लेबल",
+    "mr": "मेटलफोटो लेबल"
+   },
+   "images": [
+    "metalphoto-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "metalphoto",
+     "name": "Metalphoto anodised aluminium",
+     "finish": "metalphoto_satin",
+     "note": {
+      "en": "Highly durable, sharp printing; resists chemicals, solvents, UV, heat and abrasion. Small quantities possible.",
+      "hi": "अत्यधिक टिकाऊ, स्पष्ट छपाई; रसायन, सॉल्वेंट, UV, गर्मी और घर्षण प्रतिरोधी। कम मात्रा भी संभव।",
+      "mr": "अत्यंत टिकाऊ, स्पष्ट छपाई; रसायने, सॉल्व्हंट, UV, उष्णता व घर्षणास प्रतिरोधक. कमी संख्येतही शक्य."
+     },
+     "sample": {
+      "L": 80,
+      "B": 40,
+      "T": 0.5
+     },
+     "price": null,
+     "thicknesses": [
+      0.25,
+      0.5,
+      0.8,
+      1,
+      1.5
+     ],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "room-label",
+   "family": "nameplates",
+   "designer": true,
+   "name": {
+    "en": "Room & department label",
+    "hi": "कक्ष व विभाग लेबल",
+    "mr": "खोली व विभाग लेबल"
+   },
+   "images": [
+    "room-labels-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "acrylic",
+     "name": "Acrylic",
+     "finish": "acrylic_white",
+     "note": {
+      "en": "Room, area and department identification for production and stores.",
+      "hi": "उत्पादन और स्टोर्स के लिए कक्ष, क्षेत्र और विभाग की पहचान।",
+      "mr": "उत्पादन व स्टोअर्ससाठी खोली, क्षेत्र व विभाग ओळख."
+     },
+     "sample": {
+      "L": 290,
+      "B": 150,
+      "T": 3
+     },
+     "price": null,
+     "thicknesses": [
+      2,
+      3,
+      5
+     ],
+     "colours": [
+      "black",
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "white"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "status-board",
+   "family": "nameplates",
+   "designer": true,
+   "name": {
+    "en": "Equipment status board",
+    "hi": "उपकरण स्थिति बोर्ड",
+    "mr": "उपकरण स्थिती फलक"
+   },
+   "images": [
+    "status-board-1.webp",
+    "status-board-2.webp"
+   ],
+   "materials": [
+    {
+     "id": "anodized-al",
+     "name": "Anodized aluminium",
+     "finish": "anodized_silver",
+     "note": {
+      "en": "Equipment no., product, batch, stage and status fields; writable or slide-in formats.",
+      "hi": "उपकरण नं., उत्पाद, बैच, चरण और स्थिति के फ़ील्ड; लिखने योग्य या स्लाइड-इन प्रारूप।",
+      "mr": "उपकरण क्र., उत्पादन, बॅच, टप्पा व स्थिती यांचे रकाने; लिहिता येणारे किंवा स्लाइड-इन स्वरूप."
+     },
+     "sample": {
+      "L": 300,
+      "B": 200,
+      "T": 1
+     },
+     "price": null,
+     "thicknesses": [
+      0.8,
+      1,
+      1.5,
+      2
+     ],
+     "colours": [
+      "black",
+      "red",
+      "blue",
+      "green"
+     ]
+    },
+    {
+     "id": "acrylic",
+     "name": "Acrylic",
+     "finish": "acrylic_white",
+     "note": {
+      "en": "Equipment no., product, batch, stage and status fields; writable or slide-in formats.",
+      "hi": "उपकरण नं., उत्पाद, बैच, चरण और स्थिति के फ़ील्ड; लिखने योग्य या स्लाइड-इन प्रारूप।",
+      "mr": "उपकरण क्र., उत्पादन, बॅच, टप्पा व स्थिती यांचे रकाने; लिहिता येणारे किंवा स्लाइड-इन स्वरूप."
+     },
+     "sample": {
+      "L": 300,
+      "B": 200,
+      "T": 3
+     },
+     "price": null,
+     "thicknesses": [
+      2,
+      3,
+      5
+     ],
+     "colours": [
+      "black",
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "white"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qa-qc-label",
+   "family": "nameplates",
+   "designer": true,
+   "name": {
+    "en": "QA / QC status label",
+    "hi": "QA / QC स्थिति लेबल",
+    "mr": "QA / QC स्थिती लेबल"
+   },
+   "images": [
+    "qa-qc-1.webp",
+    "status-labels-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "pvc",
+     "name": "PVC label",
+     "finish": "pvc_white",
+     "note": {
+      "en": "Calibration, preventive maintenance, under-maintenance and solution labels for GMP areas.",
+      "hi": "GMP क्षेत्रों के लिए कैलिब्रेशन, प्रिवेंटिव मेंटेनेंस, अंडर-मेंटेनेंस और सॉल्यूशन लेबल।",
+      "mr": "GMP भागांसाठी कॅलिब्रेशन, प्रतिबंधात्मक देखभाल, देखभालीखाली आणि सोल्युशन लेबल."
+     },
+     "sample": {
+      "L": 100,
+      "B": 55,
+      "T": 0.5
+     },
+     "price": null,
+     "thicknesses": [
+      0.3,
+      0.5
+     ],
+     "colours": [
+      "black",
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "white"
+     ]
+    },
+    {
+     "id": "paper",
+     "name": "Paper label",
+     "finish": "pvc_white",
+     "note": {
+      "en": "Calibration, preventive maintenance, under-maintenance and solution labels for GMP areas.",
+      "hi": "GMP क्षेत्रों के लिए कैलिब्रेशन, प्रिवेंटिव मेंटेनेंस, अंडर-मेंटेनेंस और सॉल्यूशन लेबल।",
+      "mr": "GMP भागांसाठी कॅलिब्रेशन, प्रतिबंधात्मक देखभाल, देखभालीखाली आणि सोल्युशन लेबल."
+     },
+     "sample": {
+      "L": 100,
+      "B": 55,
+      "T": 0.3
+     },
+     "price": null,
+     "thicknesses": [
+      0.3
+     ],
+     "colours": [
+      "black",
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "white"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "instrument-faceplate",
+   "family": "faceplates",
+   "designer": true,
+   "name": {
+    "en": "Instrument faceplate",
+    "hi": "इंस्ट्रूमेंट फेसप्लेट",
+    "mr": "इन्स्ट्रुमेंट फेसप्लेट"
+   },
+   "images": [
+    "faceplate-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "polycarbonate",
+     "name": "Polycarbonate",
+     "finish": "polycarbonate_matte",
+     "note": {
+      "en": "Labels and instrument facias for control panels and equipment fronts.",
+      "hi": "कंट्रोल पैनल और उपकरण के सामने के हिस्से के लिए लेबल और इंस्ट्रूमेंट फेशिया।",
+      "mr": "कंट्रोल पॅनल व उपकरणांच्या दर्शनी भागासाठी लेबल व इन्स्ट्रुमेंट फेशिया."
+     },
+     "sample": {
+      "L": 120,
+      "B": 80,
+      "T": 0.5
+     },
+     "price": null,
+     "thicknesses": [
+      0.25,
+      0.5,
+      0.8
+     ],
+     "colours": [
+      "black",
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "white"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mimic-diagram",
+   "family": "faceplates",
+   "designer": false,
+   "name": {
+    "en": "Process flow & mimic diagrams",
+    "hi": "प्रोसेस फ्लो व मिमिक डायग्राम",
+    "mr": "प्रोसेस फ्लो व मिमिक आकृती"
+   },
+   "images": [
+    "mimic-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "standard",
+     "name": "To specification",
+     "finish": "print_board",
+     "note": {
+      "en": "Layouts, process-flow diagrams, mimic panels and plant displays.",
+      "hi": "लेआउट, प्रोसेस-फ्लो डायग्राम, मिमिक पैनल और प्लांट डिस्प्ले।",
+      "mr": "लेआउट, प्रोसेस-फ्लो आकृत्या, मिमिक पॅनल व प्लांट डिस्प्ले."
+     },
+     "sample": null,
+     "price": null,
+     "thicknesses": [],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glow-signs",
+   "family": "signage",
+   "designer": false,
+   "name": {
+    "en": "Glow-in-the-dark emergency signs",
+    "hi": "अंधेरे में चमकने वाले आपातकालीन संकेत",
+    "mr": "अंधारात चमकणारे आपत्कालीन फलक"
+   },
+   "images": [
+    "glow-signs-1.webp",
+    "glow-signs-2.webp",
+    "glow-signs-3.webp"
+   ],
+   "materials": [
+    {
+     "id": "glow",
+     "name": "Photoluminescent",
+     "finish": "glow_photoluminescent",
+     "note": {
+      "en": "Exit, fire equipment, assembly and evacuation signs that glow in the dark.",
+      "hi": "अंधेरे में चमकने वाले निकास, अग्नि उपकरण, असेंबली और निकासी संकेत।",
+      "mr": "अंधारात चमकणारे बाहेर पडण्याचे मार्ग, अग्निशमन उपकरण, असेंब्ली व स्थलांतर फलक."
+     },
+     "sample": null,
+     "price": null,
+     "thicknesses": [],
+     "colours": [
+      "black",
+      "dark-green"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chemical-boards",
+   "family": "signage",
+   "designer": false,
+   "name": {
+    "en": "Chemical handling boards",
+    "hi": "रसायन हैंडलिंग बोर्ड",
+    "mr": "रसायन हाताळणी फलक"
+   },
+   "images": [
+    "chemical-1.webp",
+    "chemical-2.webp",
+    "compatibility-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "standard",
+     "name": "To specification",
+     "finish": "print_board",
+     "note": {
+      "en": "Safe handling of acids, alkalis, solvents and cylinders; chemical compatibility charts.",
+      "hi": "अम्ल, क्षार, सॉल्वेंट और सिलेंडर की सुरक्षित हैंडलिंग; रासायनिक अनुकूलता चार्ट।",
+      "mr": "आम्ल, अल्कली, सॉल्व्हंट व सिलिंडर यांची सुरक्षित हाताळणी; रासायनिक सुसंगतता तक्ते."
+     },
+     "sample": null,
+     "price": null,
+     "thicknesses": [],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hazard-ppe-signs",
+   "family": "signage",
+   "designer": false,
+   "name": {
+    "en": "Hazard & PPE signs",
+    "hi": "खतरा व PPE संकेत",
+    "mr": "धोका व PPE फलक"
+   },
+   "images": [
+    "ghs-1.webp",
+    "ppe-1.webp",
+    "ppe-2.webp"
+   ],
+   "materials": [
+    {
+     "id": "standard",
+     "name": "To specification",
+     "finish": "print_board",
+     "note": {
+      "en": "GHS hazard pictograms, mandatory PPE and prohibition signs.",
+      "hi": "GHS खतरा चित्रचिह्न, अनिवार्य PPE और निषेध संकेत।",
+      "mr": "GHS धोका चित्रचिन्हे, अनिवार्य PPE व मनाई फलक."
+     },
+     "sample": null,
+     "price": null,
+     "thicknesses": [],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "utility-color-codes",
+   "family": "signage",
+   "designer": false,
+   "name": {
+    "en": "Utility colour-code charts",
+    "hi": "यूटिलिटी कलर-कोड चार्ट",
+    "mr": "युटिलिटी रंग-संकेत तक्ते"
+   },
+   "images": [
+    "utilities-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "standard",
+     "name": "To specification",
+     "finish": "print_board",
+     "note": {
+      "en": "Pipeline colour-code references for water, steam, gases, air and vacuum lines.",
+      "hi": "पानी, भाप, गैस, हवा और वैक्यूम लाइनों के लिए पाइपलाइन कलर-कोड संदर्भ।",
+      "mr": "पाणी, वाफ, वायू, हवा व व्हॅक्यूम लाइनसाठी पाइपलाइन रंग-संकेत संदर्भ."
+     },
+     "sample": null,
+     "price": null,
+     "thicknesses": [],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "facility-boards",
+   "family": "signage",
+   "designer": false,
+   "name": {
+    "en": "Visitor & emergency boards",
+    "hi": "आगंतुक व आपातकालीन बोर्ड",
+    "mr": "अभ्यागत व आपत्कालीन फलक"
+   },
+   "images": [
+    "visitor-1.webp",
+    "security-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "standard",
+     "name": "To specification",
+     "finish": "print_board",
+     "note": {
+      "en": "Visitor instructions, key-person and emergency contact boards.",
+      "hi": "आगंतुक निर्देश, प्रमुख व्यक्ति और आपातकालीन संपर्क बोर्ड।",
+      "mr": "अभ्यागत सूचना, प्रमुख व्यक्ती व आपत्कालीन संपर्क फलक."
+     },
+     "sample": null,
+     "price": null,
+     "thicknesses": [],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safety-posters",
+   "family": "signage",
+   "designer": false,
+   "name": {
+    "en": "Safety posters",
+    "hi": "सुरक्षा पोस्टर",
+    "mr": "सुरक्षा पोस्टर"
+   },
+   "images": [
+    "poster-01.webp",
+    "poster-02.webp",
+    "poster-03.webp",
+    "poster-04.webp",
+    "poster-05.webp",
+    "poster-06.webp",
+    "poster-07.webp",
+    "poster-08.webp",
+    "poster-09.webp",
+    "poster-10.webp",
+    "poster-11.webp"
+   ],
+   "materials": [
+    {
+     "id": "standard",
+     "name": "To specification",
+     "finish": "print_board",
+     "note": {
+      "en": "Workplace safety awareness posters for shop floors and canteens.",
+      "hi": "शॉप फ़्लोर और कैंटीन के लिए कार्यस्थल सुरक्षा जागरूकता पोस्टर।",
+      "mr": "शॉप फ्लोअर व कॅन्टीनसाठी कामाच्या ठिकाणी सुरक्षा जागरूकता पोस्टर."
+     },
+     "sample": null,
+     "price": null,
+     "thicknesses": [],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut-vinyl",
+   "family": "vinyl",
+   "designer": false,
+   "name": {
+    "en": "Cut vinyl lettering",
+    "hi": "कट विनाइल अक्षर",
+    "mr": "कट व्हिनाइल अक्षरे"
+   },
+   "images": [
+    "vinyl-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "vinyl",
+     "name": "Computerised cut vinyl",
+     "finish": "vinyl_cut",
+     "note": {
+      "en": "Cut vinyl lettering for direct application or with back-up.",
+      "hi": "सीधे लगाने या बैक-अप के साथ कट विनाइल अक्षर।",
+      "mr": "थेट लावण्यासाठी किंवा बॅक-अपसह कट व्हिनाइल अक्षरे."
+     },
+     "sample": null,
+     "price": null,
+     "thicknesses": [],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reflective-transfers",
+   "family": "vinyl",
+   "designer": false,
+   "name": {
+    "en": "Reflective transfers & markings",
+    "hi": "रिफ्लेक्टिव ट्रांसफर व मार्किंग",
+    "mr": "रिफ्लेक्टिव्ह ट्रान्सफर व मार्किंग"
+   },
+   "images": [
+    "vinyl-2.webp"
+   ],
+   "materials": [
+    {
+     "id": "reflective",
+     "name": "Reflective vinyl",
+     "finish": "vinyl_cut",
+     "note": {
+      "en": "Reflective transfers, including markings for batteries and vehicle parts.",
+      "hi": "रिफ्लेक्टिव ट्रांसफर, बैटरी और वाहन पुर्ज़ों की मार्किंग सहित।",
+      "mr": "बॅटरी व वाहनांच्या भागांच्या मार्किंगसह रिफ्लेक्टिव्ह ट्रान्सफर."
+     },
+     "sample": null,
+     "price": null,
+     "thicknesses": [],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "write-protect",
+   "family": "vinyl",
+   "designer": false,
+   "name": {
+    "en": "Write-protect stickers",
+    "hi": "राइट-प्रोटेक्ट स्टिकर",
+    "mr": "राइट-प्रोटेक्ट स्टिकर"
+   },
+   "images": [
+    "vinyl-1.webp"
+   ],
+   "materials": [
+    {
+     "id": "standard",
+     "name": "Paper / plastic / foil",
+     "finish": "pvc_white",
+     "note": {
+      "en": "Tamper-evident stickers that protect and prevent tampering of data.",
+      "hi": "डेटा से छेड़छाड़ रोकने वाले टैम्पर-एविडेंट स्टिकर।",
+      "mr": "डेटामध्ये छेडछाड रोखणारे टॅम्पर-एव्हिडंट स्टिकर."
+     },
+     "sample": null,
+     "price": null,
+     "thicknesses": [],
+     "colours": [
+      "black"
+     ]
+    }
+   ]
+  }
+ ]
+}

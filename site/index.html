@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karnik Brothers · Industrial nameplates, tags and safety signs · Thane</title>
+<meta name="description" content="Custom industrial nameplates, equipment tags, instrument faceplates and safety signs from Thane, Maharashtra. Design a plate online and send it for a quotation.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/data/catalogue.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta property="og:title" content="Karnik Brothers · Nameplates, tags and safety signs">
+<meta property="og:description" content="Design a plate online and send it to Karnik Brothers, Thane, for a quotation.">
+<meta property="og:image" content="/img/products/nameplate-1.webp">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Karnik Brothers</a>
+    <nav class="nav">
+      <a href="/" aria-current="page" class="hide-sm" data-i18n="nav.catalogue">Catalogue</a>
+      <a href="/design" data-i18n="nav.designer">Plate designer</a>
+      <a href="#contact" class="hide-sm" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <label class="sr-only" for="lang" data-i18n="lang.label">Language</label>
+    <select id="lang" class="lang"></select>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Karnik Brothers · Thane, Maharashtra</p>
+      <h1 data-i18n="hero.title">Nameplates, tags and safety signs, made to your drawing.</h1>
+      <p data-i18n="hero.sub">Custom industrial nameplates, equipment tags, instrument faceplates and safety signs for equipment manufacturers, factories and commercial facilities.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="/design" data-i18n="cta.design">Design a plate</a>
+        <a class="btn" href="#contact" data-i18n="cta.drawing">Send a drawing</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="catalogue" class="wrap"><p class="loading">…</p></div>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <h2 data-i18n="drawing.title">Have a finished drawing?</h2>
+      <p data-i18n="drawing.body">Email or WhatsApp it with sizes, material and quantity. We reply with a quotation.</p>
+      <div class="btn-row" id="contact-btns"></div>
+    </div>
+  </section>
+
+  <section class="industries">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="ind.title">Industries we serve</p>
+      <p data-i18n="ind.list"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer"></footer>
+
+<dialog id="product"></dialog>
+
+<script type="module" src="/assets/js/catalogue.js"></script>
+</body>
+</html>

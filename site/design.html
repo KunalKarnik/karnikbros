@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plate designer · Karnik Brothers</title>
+<meta name="description" content="Lay out an industrial nameplate, tag or label in millimetres, see an indicative price and send the design to Karnik Brothers for a quotation.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/data/catalogue.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/fonts/designer-fonts.css">
+<link rel="stylesheet" href="/assets/css/designer.css">
+</head>
+<body class="designer">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Karnik Brothers</a>
+    <nav class="nav">
+      <a href="/" data-i18n="nav.catalogue">Catalogue</a>
+      <a href="/design" aria-current="page" class="hide-sm" data-i18n="nav.designer">Plate designer</a>
+    </nav>
+    <label class="sr-only" for="lang" data-i18n="lang.label">Language</label>
+    <select id="lang" class="lang"></select>
+  </div>
+</header>
+
+<main class="studio">
+  <section class="stage-wrap" aria-label="Plate preview">
+    <div class="stage" id="stage" tabindex="0">
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+    </div>
+    <div class="stage-bar">
+      <span id="stage-info"></span>
+      <label class="toggle" id="glow-toggle" hidden><input type="checkbox" id="glow-dark"> <span data-i18n="d.glowDark">View in the dark</span></label>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <p class="loading">…</p>
+  </aside>
+</main>
+
+<footer class="site-footer" id="footer"></footer>
+
+<dialog id="order-dialog"></dialog>
+
+<script type="module" src="/assets/js/designer/app.js"></script>
+</body>
+</html>
