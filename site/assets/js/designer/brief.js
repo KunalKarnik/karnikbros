@@ -52,9 +52,10 @@ function wrap(x, str, maxMm, { size = 9, weight = 400, font = UI } = {}) {
 }
 function hr(x, y, color = LINE, w = 0.25) { x.fillStyle = color; x.fillRect(M * K, y * K, (PW - 2 * M) * K, w * K); }
 
+let LOGO = null;
 function header(x, kind, ref, page, pages) {
-  x.fillStyle = ACCENT; x.fillRect(M * K, 15.5 * K, 3.2 * K, 3.2 * K);
-  text(x, "Karnik Brothers", M + 5.5, 18.6, { size: 15, weight: 600 });
+  if (LOGO) x.drawImage(LOGO, M * K, 13 * K, 64 * K, 64 * (LOGO.naturalHeight / LOGO.naturalWidth) * K);
+  else text(x, "Karnik Brothers", M, 18.6, { size: 15, weight: 600, color: ACCENT });
   text(x, kind === "order" ? "ORDER REQUEST" : "DESIGN PREVIEW", PW - M, 14.5, { size: 7.5, weight: 600, color: kind === "order" ? ACCENT : MUTED, align: "right" });
   text(x, ref, PW - M, 20, { size: 11, weight: 600, align: "right" });
   text(x, new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }), PW - M, 24.5, { size: 7.5, color: MUTED, align: "right" });
@@ -79,6 +80,7 @@ function rows(x, list, y, { labelW = 40, size = 9 } = {}) {
 export async function buildBrief({ s, cat, product, material, priceInfo, kind, optLabel, issues }) {
   await document.fonts.ready;
   const { jsPDF } = await loadJsPDF();
+  if (!LOGO) LOGO = await loadImg("/img/brand/karnik-brothers.png").catch(() => null);
   const d = new Date();
   const ref = `KB-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
   const logoEl = s.elements.find((e) => e.type === "logo");
