@@ -16,7 +16,7 @@
  "settings": {
   "gstNote": "Prices exclude GST.",
   "priceLabel": "Sample price",
-  "sinceYear": 1991
+  "sinceYear": null
  },
  "options": [
   {
