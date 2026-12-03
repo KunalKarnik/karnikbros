@@ -68,9 +68,9 @@ function openProduct(id) {
       <div class="info">
         <h2>${esc(pick(p.name))}</h2>
         <p class="fam">${esc(t("fam." + p.family))}</p>
-        ${p.materials.map((m) => `<div class="mat"><strong><span>${esc(matName(m.name))}</span><span>${m.price != null ? inr(m.price) : t("card.onRequest")}</span></strong>
+        ${p.materials.map((m) => `<div class="mat"><strong><span>${esc(matName(m.name))}</span><span>${m.price != null ? `${inr(m.price)} <small style="font-weight:400;color:var(--muted)">/ ${t("p.perUnit")}</small>` : t("card.onRequest")}</span></strong>
           <p>${esc(pick(m.note))}</p>
-          ${m.price != null ? `<p>${t("p.sampleLine", { size: `${m.sample.L} × ${m.sample.B} × ${m.sample.H} mm`, basis: t("basis." + m.sample.basis), qty: m.sample.qty })}, ${t("p.perUnit")}. ${t("p.gst")}</p>` : ""}</div>`).join("")}
+          ${m.price != null ? `<p>${t("p.sampleLine", { size: `${m.sample.L} × ${m.sample.B} × ${m.sample.H} mm`, basis: t("basis." + m.sample.basis), qty: m.sample.qty })}. ${t("p.gst")}</p>` : ""}</div>`).join("")}
         <div class="btn-row">
           <a class="btn primary" href="${BASE}/plan?product=${encodeURIComponent(p.id)}">${t("card.planFull")}</a>
           <a class="btn" href="${mailto(`Enquiry: ${p.name.en}`, `Hello Vinsan Packers,\n\nI'd like a quotation for: ${p.name.en}\nItem to pack:\nSize (L × B × H mm):\nWeight:\nQuantity:\n`)}">${t("btn.email")}</a>

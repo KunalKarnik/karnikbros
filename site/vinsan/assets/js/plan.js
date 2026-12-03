@@ -87,10 +87,9 @@ function renderPanel() {
   panel.innerHTML = `
   <section class="sec">
     <h2>${t("p.type")}</h2>
-    <div class="chips">${fams}<button class="chip wide" data-family="" aria-pressed="${!p}">${t("p.unsure")}</button></div>
+    <div class="chips tiles3">${fams}<button class="chip wide" data-family="" aria-pressed="${!p}">${t("p.unsure")}</button></div>
     ${p ? `<label class="field" style="margin-top:14px"><span>${t("p.product")}</span>
-      <select id="product">${famProducts.map((x) => `<option value="${x.id}" ${x.id === p.id ? "selected" : ""}>${esc(pick(x.name))}</option>`).join("")}</select></label>
-      <p class="hint">${esc(pick((m || p.materials[0]).note))}</p>` : `<p class="hint">${t("p.unsureNote")}</p>`}
+      <select id="product">${famProducts.map((x) => `<option value="${x.id}" ${x.id === p.id ? "selected" : ""}>${esc(pick(x.name))}</option>`).join("")}</select></label>` : `<p class="hint">${t("p.unsureNote")}</p>`}
   </section>
 
   <section class="sec">
@@ -117,7 +116,7 @@ function renderPanel() {
       <label class="field"><span>${t("p.fragility")}</span><select data-item="fragility">${["standard", "fragile", "very"].map((k) =>
         `<option value="${k}" ${s.item.fragility === k ? "selected" : ""}>${t("frag." + k)}</option>`).join("")}</select></label>
     </div>
-    <div class="field"><span>${t("p.handling")}</span><div class="chips" id="handling">${["forklift", "crane", "manual"].map((k) =>
+    <div class="field"><span>${t("p.handling")}</span><div class="chips tiles3" id="handling">${["forklift", "crane", "manual"].map((k) =>
       `<button class="chip" data-v="${k}" aria-pressed="${s.item.handling.includes(k)}">${t("hand." + k)}</button>`).join("")}</div></div>
     <div class="row">
       <label class="field"><span>${t("p.dest")}</span><input type="text" data-item="dest" value="${esc(s.item.dest)}"></label>
@@ -134,10 +133,10 @@ function renderPanel() {
 
   <section class="sec">
     <h2>${t("p.construction")}</h2>
-    ${lidOpts.length ? `<div class="field"><span>${t("p.lid")}</span><div class="chips" id="lid">${lidOpts.map((id) =>
-      `<button class="chip" data-v="${id}" aria-pressed="${s.choices.lid === id}">${esc(optName(id, optRow(id).name))}${optRow(id).add ? ` · +${inr(optRow(id).add)}` : ""}</button>`).join("")}</div></div>` : ""}
-    ${entryOpts.length ? `<div class="field"><span>${t("p.entry")}</span><div class="chips" id="entry">${entryOpts.map((id) =>
-      `<button class="chip" data-v="${id}" aria-pressed="${s.choices.entry === id}">${esc(optName(id, optRow(id).name))}${optRow(id).add ? ` · +${inr(optRow(id).add)}` : ""}</button>`).join("")}</div></div>` : ""}
+    ${lidOpts.length ? `<div class="field"><span>${t("p.lid")}</span><div class="chips tiles" id="lid">${lidOpts.map((id) =>
+      `<button class="chip" data-v="${id}" aria-pressed="${s.choices.lid === id}"><span>${esc(optName(id, optRow(id).name))}</span>${optRow(id).add ? `<span class="add">+${inr(optRow(id).add)}</span>` : ""}</button>`).join("")}</div></div>` : ""}
+    ${entryOpts.length ? `<div class="field"><span>${t("p.entry")}</span><div class="chips tiles" id="entry">${entryOpts.map((id) =>
+      `<button class="chip" data-v="${id}" aria-pressed="${s.choices.entry === id}"><span>${esc(optName(id, optRow(id).name))}</span>${optRow(id).add ? `<span class="add">+${inr(optRow(id).add)}</span>` : ""}</button>`).join("")}</div></div>` : ""}
     ${flagOpts.length ? `<div class="field"><span>${t("p.extras")}</span><div class="checks">${flagOpts.map((id) =>
       `<label class="check"><input type="checkbox" data-flag="${id}" ${s.choices.flags.includes(id) ? "checked" : ""}><span>${esc(optName(id, optRow(id).name))}</span>${addTxt(id)}</label>`).join("")}</div></div>` : ""}
     ${s.choices.flags.includes("stencil") ? `<label class="field"><span>${t("p.stencilText")}</span><input type="text" id="stencil" maxlength="40" value="${esc(s.stencil)}"></label>` : ""}

@@ -121,7 +121,7 @@ function syncItemList(issues = checkLayout(s)) {
   const ul = $("#items");
   if (!ul) return;
   const bad = new Set(issues.map((i) => i.id));
-  const kind = { text: "Aa", rect: "▭", line: "—", logo: "◩" };
+  const kind = { text: "T", rect: "▭", line: "—", logo: "◩" };
   ul.innerHTML = s.elements.filter((e) => !e.aux || e.id === selectedId || bad.has(e.id)).map((e) => `<li><button data-select="${e.id}" aria-current="${e.id === selectedId}">
     <span class="kind">${kind[e.type]}</span><span>${esc(itemName(e, t))}</span>${bad.has(e.id) ? `<span class="warn">!</span>` : ""}</button></li>`).join("");
 }
@@ -158,7 +158,7 @@ function editorHTML() {
       </div>
       <div class="row">
         <label class="field"><span>${t("d.textSize")}</span>${num("e-size", e.size, 'step="0.5" min="1"')}</label>
-        <div class="field"><span>${t("d.bold")}</span><div class="seg"><button id="e-bold" aria-pressed="${!!e.bold}"><b>B</b> ${t("d.bold")}</button></div></div>
+        <div class="field"><span>${t("d.weight")}</span><div class="seg"><button data-bold="0" aria-pressed="${!e.bold}">${t("d.regular")}</button><button data-bold="1" aria-pressed="${!!e.bold}"><b>${t("d.bold")}</b></button></div></div>
       </div>
       <div class="field"><span>${t("d.align")}</span><div class="seg" id="e-align">${[["start", "d.left"], ["middle", "d.centre"], ["end", "d.right"]].map(([v, k]) =>
         `<button data-v="${v}" aria-pressed="${e.align === v}">${t(k)}</button>`).join("")}</div></div>
@@ -208,7 +208,7 @@ function renderPanel() {
 
   <section class="sec">
     <h2>${t("d.template")}</h2>
-    <div class="chips">${TEMPLATES.map((x) => `<button class="chip" data-template="${x.id}" aria-pressed="${s.templateId === x.id}">${esc(x.name[{ en: 0, hi: 1, mr: 2 }[lang()]])}</button>`).join("")}
+    <div class="chips tiles">${TEMPLATES.map((x) => `<button class="chip" data-template="${x.id}" aria-pressed="${s.templateId === x.id}">${esc(x.name[{ en: 0, hi: 1, mr: 2 }[lang()]])}</button>`).join("")}
       <button class="chip" data-template="" aria-pressed="${s.templateId === ""}">${t("d.blank")}</button></div>
   </section>
 
@@ -219,7 +219,7 @@ function renderPanel() {
       <label class="field"><span>${t("d.breadth")}</span>${num("B", s.B, `min="${cat.settings.minSideMm}" step="1"`)}</label>
       <label class="field"><span>${t("d.thickness")}</span><select id="T">${(m.thicknesses.length ? m.thicknesses : [s.T]).map((v) => `<option ${+v === +s.T ? "selected" : ""}>${v}</option>`).join("")}</select></label>
     </div>
-    <div class="row">
+    <div class="${s.corner ? "row" : ""}">
       <div class="field"><span>${t("d.corners")}</span><div class="seg" id="corners">
         <button data-v="0" aria-pressed="${!s.corner}">${t("d.square")}</button><button data-v="1" aria-pressed="${!!s.corner}">${t("d.rounded")}</button></div></div>
       ${s.corner ? `<label class="field"><span>${t("d.radius")}</span>${num("corner", s.corner, 'min="0.5" step="0.5"')}</label>` : ""}
@@ -228,7 +228,7 @@ function renderPanel() {
 
   <section class="sec">
     <h2>${t("d.mounting")}</h2>
-    <div class="chips" id="mounting">${mountOpts.map((o) => `<button class="chip" data-v="${o.id}" aria-pressed="${s.mounting === o.id}">${esc(optLabel(o.id))}${o.add ? ` · +${inr(o.add)}` : ""}</button>`).join("")}</div>
+    <div class="chips tiles" id="mounting">${mountOpts.map((o) => `<button class="chip" data-v="${o.id}" aria-pressed="${s.mounting === o.id}"><span>${esc(optLabel(o.id))}</span>${o.add ? `<span class="add">+${inr(o.add)}</span>` : ""}</button>`).join("")}</div>
     ${holesOn ? `<div class="row" style="margin-top:12px">
       <label class="field"><span>${t("d.holeD")}</span><select id="holeD">${[3, 4, 5, 6].map((v) => `<option ${v === +s.holeD ? "selected" : ""}>${v}</option>`).join("")}</select></label>
       <label class="field"><span>${t("d.holeInset")}</span>${num("holeInset", s.holeInset, 'min="2" step="0.5"')}</label></div>`
@@ -262,6 +262,7 @@ function renderPanel() {
   </section>
 
   <section class="sec">
+    <h2>${t("d.sendHead")}</h2>
     <label class="field"><span>${t("d.qty")}</span>${num("qty", s.qty, 'min="1" step="1" inputmode="numeric"')}</label>
     <details ${Object.values(s.details).some(Boolean) ? "open" : ""}>
       <summary>${t("d.details")}</summary>
@@ -386,7 +387,7 @@ panel.addEventListener("click", (ev) => {
     }
     refreshEditor(); return renderStage();
   }
-  if (b.id === "e-bold" && e) { e.bold = !e.bold; refreshEditor(); return renderStage(); }
+  if (b.dataset.bold && e) { e.bold = b.dataset.bold === "1"; refreshEditor(); return renderStage(); }
   if (b.closest("#e-align") && e) { e.align = b.dataset.v; refreshEditor(); return renderStage(); }
   if (b.id === "e-del" && e) {
     s.elements = s.elements.filter((x) => x !== e); selectedId = null;
