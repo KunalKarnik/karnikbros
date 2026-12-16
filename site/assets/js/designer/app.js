@@ -567,6 +567,15 @@ stage.addEventListener("keydown", (ev) => {
   if (d) { ev.preventDefault(); const k = ev.shiftKey ? 5 : step; moveBy(e, d[0] * k, d[1] * k); syncPositionInputs(); renderStage(); }
   if (ev.key === "Delete" || ev.key === "Backspace") { ev.preventDefault(); s.elements = s.elements.filter((x) => x !== e); select(null); }
 });
+// Size the drawing in pixels from the room the stage really has (some browsers
+// don't resolve a percentage height inside a flex column, which let the plate run under the views).
+function fitSvg() {
+  const r = stage.getBoundingClientRect(), padX = r.width < 600 ? 12 : 24, padY = r.width < 600 ? 12 : 20;
+  svg.style.width = Math.max(50, r.width - 2 * padX) + "px";
+  svg.style.height = Math.max(50, r.height - 2 * padY) + "px";
+}
+new ResizeObserver(fitSvg).observe(stage);
+addEventListener("resize", fitSvg);
 $("#glow-dark").addEventListener("change", (ev) => { dark = ev.target.checked; renderStage(); });
 
 // ---------------------------------------------------------------- brief + order
