@@ -20,16 +20,25 @@ const roundRectPath = (L, B, r) => {
 
 export const padFor = (s) => Math.max(s.L, s.B) * 0.09 + 4;
 
-export function svgMarkup(s, cat, { selectedId, issues = [], dark = false } = {}) {
+// Length in the buyer's chosen unit, for labels.
+export function unitLabel(mm, unit) {
+  const u = { mm: 1, cm: 10, in: 25.4 }[unit] || 1;
+  const v = mm / u;
+  return `${+v.toFixed(unit === "mm" ? 1 : 2)} ${unit || "mm"}`;
+}
+// Sheen strength: finish default, overridden by a gloss/matt choice.
+const sheen = (s, f) => (s._finishSel === "matt" ? 0 : s._finishSel === "gloss" ? 0.32 : f.gloss || 0);
+
+export function svgMarkup(s, cat, { selectedId, issues = [], dark = false, face = false, prefix = "p" } = {}) {
   const f = FINISHES[s.finish] || FINISHES.print_board;
+  const id = (n) => `${prefix}-${n}`, gl = dark ? 0 : sheen(s, f);
   const pad = padFor(s), L = s.L, B = s.B;
   const stops = dark && f.dark ? [f.dark.glow, f.dark.glow] : f.stops;
   const grad = stops.map((c, i) => `<stop offset="${(i / (stops.length - 1)).toFixed(2)}" stop-color="${c}"/>`).join("");
-  const plate = roundRectPath(L, B, s.corner);
   const fs = Math.max(L, B) * 0.032, gap = pad * 0.45;
 
   const els = s.elements.map((el) => {
-    const id = `data-id="${el.id}"`;
+    const id = face ? "" : `data-id="${el.id}"`;
     if (el.type === "text") {
       return `<text ${id} class="el" x="${el.x}" y="${el.y}" font-family="${esc(FONTS[el.font]?.css || FONTS.plex.css)}" font-weight="${el.bold ? 700 : 400}" font-size="${el.size}" text-anchor="${el.align}" fill="${inkHex(el.colour, s, cat, dark)}" xml:space="preserve">${esc(el.text)}</text>`;
     }
@@ -46,7 +55,23 @@ export function svgMarkup(s, cat, { selectedId, issues = [], dark = false } = {}
     return "";
   }).join("");
 
-  const hole = holes(s).map((h) => `<circle cx="${h.x}" cy="${h.y}" r="${h.r}" fill="var(--stage)" stroke="#7d838a" stroke-width="${Math.max(0.15, h.r * 0.08)}"/>`).join("");
+  const hole = holes(s).map((h) => `<circle cx="${h.x}" cy="${h.y}" r="${h.r}" fill="${face ? "#6f757c" : "var(--stage)"}" stroke="#7d838a" stroke-width="${Math.max(0.15, h.r * 0.08)}"/>`).join("");
+  const plate = roundRectPath(L, B, s.corner);
+  const shine = gl ? `<path d="${plate}" fill="url(#${id("gl")})" pointer-events="none"/>` : "";
+  const defs = `<defs>
+      <linearGradient id="${id("fin")}" x1="0" y1="0" x2="1" y2="1">${grad}</linearGradient>
+      ${f.brushed && !dark ? `<pattern id="${id("br")}" width="6" height="0.6" patternUnits="userSpaceOnUse"><rect width="6" height="0.22" fill="#fff" opacity="${f.brushed * 3}"/></pattern>` : ""}
+      ${gl ? `<linearGradient id="${id("gl")}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".41" stop-color="#fff" stop-opacity="0"/><stop offset=".47" stop-color="#fff" stop-opacity="${gl}"/><stop offset=".53" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` : ""}
+      <filter id="${id("sh")}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="${Math.max(L, B) * 0.006}" stdDeviation="${Math.max(L, B) * 0.01}" flood-opacity="${dark ? 0.6 : 0.18}" flood-color="${dark ? "#b9f36a" : "#000"}"/></filter>
+    </defs>`;
+  const body = `
+    <path d="${plate}" fill="url(#${id("fin")})" ${face ? "" : `filter="url(#${id("sh")})"`}/>
+    ${f.brushed && !dark ? `<path d="${plate}" fill="url(#${id("br")})"/>` : ""}
+    <path d="${plate}" fill="none" stroke="${dark ? "#6b8f3a" : "#9aa0a6"}" stroke-width="${Math.max(0.2, Math.max(L, B) * 0.0025)}"/>
+    <g class="content">${els}</g>
+    ${shine}
+    ${hole}`;
+  if (face) return defs + body;
 
   const marks = [];
   for (const is of issues) {
@@ -63,24 +88,14 @@ export function svgMarkup(s, cat, { selectedId, issues = [], dark = false } = {}
   const dim = `
     <g class="dim" font-size="${fs}" fill="currentColor">
       <line x1="0" y1="${-gap}" x2="${L}" y2="${-gap}"/><line x1="0" y1="${-gap - fs * 0.5}" x2="0" y2="${-gap + fs * 0.5}"/><line x1="${L}" y1="${-gap - fs * 0.5}" x2="${L}" y2="${-gap + fs * 0.5}"/>
-      <text x="${L / 2}" y="${-gap - fs * 0.45}" text-anchor="middle">${+s.L} mm</text>
+      <text x="${L / 2}" y="${-gap - fs * 0.45}" text-anchor="middle">${unitLabel(s.L, s.unit)}</text>
       <line x1="${-gap}" y1="0" x2="${-gap}" y2="${B}"/><line x1="${-gap - fs * 0.5}" y1="0" x2="${-gap + fs * 0.5}" y2="0"/><line x1="${-gap - fs * 0.5}" y1="${B}" x2="${-gap + fs * 0.5}" y2="${B}"/>
-      <text x="${-gap - fs * 0.45}" y="${B / 2}" text-anchor="middle" transform="rotate(-90 ${-gap - fs * 0.45} ${B / 2})">${+s.B} mm</text>
+      <text x="${-gap - fs * 0.45}" y="${B / 2}" text-anchor="middle" transform="rotate(-90 ${-gap - fs * 0.45} ${B / 2})">${unitLabel(s.B, s.unit)}</text>
     </g>`;
 
-  return `
-    <defs>
-      <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1">${grad}</linearGradient>
-      ${f.brushed && !dark ? `<pattern id="br" width="6" height="0.6" patternUnits="userSpaceOnUse"><rect width="6" height="0.22" fill="#fff" opacity="${f.brushed * 3}"/></pattern>` : ""}
-      <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="${Math.max(L, B) * 0.006}" stdDeviation="${Math.max(L, B) * 0.01}" flood-opacity="${dark ? 0.6 : 0.18}" flood-color="${dark ? "#b9f36a" : "#000"}"/></filter>
-    </defs>
+  return `${defs}
     <g class="stage-bg"><rect x="${-pad}" y="${-pad}" width="${L + 2 * pad}" height="${B + 2 * pad}" fill="transparent"/></g>
-    ${dim}
-    <path d="${plate}" fill="url(#fin)" filter="url(#sh)"/>
-    ${f.brushed && !dark ? `<path d="${plate}" fill="url(#br)"/>` : ""}
-    <path d="${plate}" fill="none" stroke="${dark ? "#6b8f3a" : "#9aa0a6"}" stroke-width="${Math.max(0.2, Math.max(L, B) * 0.0025)}"/>
-    <g class="content">${els}</g>
-    ${hole}
+    ${dim}${body}
     <g class="marks">${marks.join("")}</g>`;
 }
 
@@ -111,6 +126,7 @@ export function paintPlate(ctx, s, cat, k, ox, oy, logoImg) {
     for (let y = 0; y < H; y += 0.6 * k) ctx.fillRect(0, y, W, Math.max(0.5, 0.22 * k));
     ctx.restore();
   }
+  const gl = sheen(s, f);
   ctx.lineWidth = Math.max(1, s.L * 0.0025 * k); ctx.strokeStyle = "#9aa0a6";
   pathRound(ctx, 0, 0, W, H, s.corner * k); ctx.stroke();
 
@@ -135,6 +151,13 @@ export function paintPlate(ctx, s, cat, k, ox, oy, logoImg) {
       ctx.drawImage(logoImg, el.x * k, el.y * k, el.w * k, el.h * k);
     }
   }
+  if (gl) {
+    ctx.save(); pathRound(ctx, 0, 0, W, H, s.corner * k); ctx.clip();
+    const g2 = ctx.createLinearGradient(0, 0, W, H);
+    g2.addColorStop(0, "rgba(255,255,255,0)"); g2.addColorStop(0.41, "rgba(255,255,255,0)");
+    g2.addColorStop(0.47, `rgba(255,255,255,${gl})`); g2.addColorStop(0.53, "rgba(255,255,255,0)"); g2.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
   for (const h of holes(s)) {
     ctx.beginPath(); ctx.arc(h.x * k, h.y * k, h.r * k, 0, Math.PI * 2);
     ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.strokeStyle = "#7d838a"; ctx.lineWidth = Math.max(1, h.r * 0.08 * k); ctx.stroke();
@@ -156,7 +179,7 @@ export function paintDims(ctx, s, k, ox, oy, fontPx) {
   ctx.moveTo(ox - gap - t, oy); ctx.lineTo(ox - gap + t, oy);
   ctx.moveTo(ox - gap - t, oy + H); ctx.lineTo(ox - gap + t, oy + H);
   ctx.stroke();
-  ctx.fillText(`${+s.L} mm`, ox + W / 2, oy - gap - t);
-  ctx.save(); ctx.translate(ox - gap - t, oy + H / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(`${+s.B} mm`, 0, 0); ctx.restore();
+  ctx.fillText(unitLabel(s.L, s.unit), ox + W / 2, oy - gap - t);
+  ctx.save(); ctx.translate(ox - gap - t, oy + H / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(unitLabel(s.B, s.unit), 0, 0); ctx.restore();
   ctx.restore();
 }

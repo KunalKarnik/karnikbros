@@ -2,7 +2,7 @@
 // Pages are drawn on a canvas (so Hindi/Marathi wording shapes correctly) and placed into a PDF
 // with jsPDF. The buyer's logo is embedded separately at its original resolution.
 import { paintPlate, paintDims } from "./render.js";
-import { FONTS, FINISHES, inksUsed, fmt } from "./model.js";
+import { FONTS, fmt } from "./model.js";
 import { CONTACT } from "../config.js";
 import { LANGS } from "../i18n.js";
 
@@ -77,7 +77,16 @@ function rows(x, list, y, { labelW = 40, size = 9 } = {}) {
   return y;
 }
 
-export async function buildBrief({ s, cat, product, material, priceInfo, kind, optLabel, issues }) {
+// An SVG string drawn onto the page canvas (used for the mounting views).
+async function drawSvg(x, svgStr, mmX, mmY, mmW, mmH) {
+  const src = svgStr.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="font-family:'IBM Plex Sans',Arial,sans-serif" width="${Math.round(mmW * K)}" height="${Math.round(mmH * K)}" `);
+  const url = URL.createObjectURL(new Blob([src], { type: "image/svg+xml" }));
+  try { const img = await loadImg(url); x.drawImage(img, mmX * K, mmY * K, mmW * K, mmH * K); }
+  catch (e) { console.warn("view not drawn", e); }
+  finally { URL.revokeObjectURL(url); }
+}
+
+export async function buildBrief({ s, cat, product, variant, spec, priceText, priceBasis, views, kind, issues, colourIssue }) {
   await document.fonts.ready;
   const { jsPDF } = await loadJsPDF();
   if (!LOGO) LOGO = await loadImg("/img/brand/karnik-brothers.png").catch(() => null);
@@ -92,9 +101,9 @@ export async function buildBrief({ s, cat, product, material, priceInfo, kind, o
   const p1 = newPage(), x = p1.x;
   header(x, kind, ref, 1, pages);
   text(x, product.name.en, M, 38, { size: 17, weight: 600 });
-  text(x, `${material.name} · ${fmt(s.L)} × ${fmt(s.B)} × ${fmt(s.T)} mm`, M, 44.5, { size: 10, color: MUTED });
+  text(x, `${variant.name} · ${fmt(s.L)} × ${fmt(s.B)} mm`, M, 44.5, { size: 10, color: MUTED });
 
-  const box = { x: M, y: 50, w: PW - 2 * M, h: 112 };
+  const box = { x: M, y: 50, w: PW - 2 * M, h: 96 };
   x.fillStyle = "#f4f4f2"; x.fillRect(box.x * K, box.y * K, box.w * K, box.h * K);
   const dimPad = 14;
   const scale = Math.min((box.w - 2 * dimPad) / s.L, (box.h - 2 * dimPad) / s.B);   // page-mm per plate-mm
@@ -105,29 +114,15 @@ export async function buildBrief({ s, cat, product, material, priceInfo, kind, o
   paintDims(x, s, k, ox, oy, pt(8));
   text(x, `Front view${Math.abs(scale - 1) > 0.01 ? ` · scale ${scale >= 1 ? `${fmt(+scale.toFixed(2))}:1` : `1:${fmt(+(1 / scale).toFixed(2))}`} on A4` : " · 1:1 on A4"}`, box.x + box.w - 3, box.y + box.h - 3, { size: 7, color: MUTED, align: "right" });
 
-  const inks = inksUsed(s);
-  const mountTxt = optLabel(s.mounting) + (s.mounting.startsWith("holes") ? ` · Ø${s.holeD} mm, centre ${fmt(s.holeInset)} mm from edge` : "");
-  let priceTxt, basis = "";
-  if (priceInfo.kind === "price") {
-    priceTxt = `₹${priceInfo.total.toLocaleString("en-IN")} for 1 plate (indicative)`;
-    basis = `Based on ₹${priceInfo.samplePrice} for ${priceInfo.sample.L} × ${priceInfo.sample.B} × ${priceInfo.sample.T} mm, adjusted for size and thickness (₹${priceInfo.base})` +
-      priceInfo.lines.map((l) => ` + ₹${l.add} ${l.label === "colour-extra" ? `${l.n} extra colour(s)` : optLabel(l.label)}`).join("") + ". " + cat.settings.gstNote;
-  } else if (priceInfo.kind === "bulk") priceTxt = `Request a quote for bulk orders (${s.qty} plates)`;
-  else if (priceInfo.kind === "oversize") priceTxt = "Request a custom quote (larger than standard size)";
-  else priceTxt = "Price on request";
-
+  const nIssues = issues.length + (colourIssue ? 1 : 0);
   let y = rows(x, [
-    ["Material", `${material.name} (${FINISHES[s.finish]?.label || s.finish})`],
-    ["Size", `${fmt(s.L)} × ${fmt(s.B)} mm, ${fmt(s.T)} mm thick`],
-    ["Corners", s.corner ? `Rounded, R${fmt(s.corner)} mm` : "Square"],
-    ["Mounting", mountTxt],
-    ["Colours", inks.length ? inks.join(", ") + (inks.length > 1 ? ` (${inks.length} colours)` : "") : "Plate finish only"],
-    ["Plate language", LANGS[s.plateLang] ? `${LANGS[s.plateLang]}` : "English"],
+    ...spec,
+    ["Plate language", LANGS[s.plateLang] || "English"],
     ["Quantity", String(s.qty)],
-    ["Indicative price", priceTxt, { bold: true }],
-    ["Price basis", basis, { color: MUTED }],
-    ["Layout check", issues.length ? `${issues.length} item(s) need review (near an edge or hole, or overlapping)` : "All items inside the safe area", { color: issues.length ? ACCENT : INK }],
-  ], 172);
+    ["Indicative price", priceText, { bold: true }],
+    ["Price basis", priceBasis, { color: MUTED }],
+    ["Layout check", nIssues ? [colourIssue, issues.length ? `${issues.length} item(s) need review (near an edge or hole, or overlapping)` : ""].filter(Boolean).join(". ") : "All items inside the safe area", { color: nIssues ? ACCENT : INK }],
+  ], 154, { size: 8.6 });
 
   const dd = s.details;
   if (Object.values(dd).some(Boolean)) {
@@ -141,14 +136,24 @@ export async function buildBrief({ s, cat, product, material, priceInfo, kind, o
   // ---------- page 2: wording, notes, logo
   const p2 = newPage(), x2 = p2.x;
   header(x2, kind, ref, 2, pages);
-  text(x2, "Wording and artwork", M, 38, { size: 13, weight: 600 });
-  let y2 = 46;
+  let y2 = 38;
+  if (views) {
+    text(x2, "Mounting and installation", M, y2, { size: 13, weight: 600 });
+    const vw = (PW - 2 * M - 6) / 2, vh = vw * 170 / 260;
+    await drawSvg(x2, views.side, M, y2 + 4, vw, vh);
+    await drawSvg(x2, views.installed, M + vw + 6, y2 + 4, vw, vh);
+    text(x2, "Side section (not to scale; thicknesses enlarged)", M, y2 + vh + 8, { size: 7, color: MUTED });
+    text(x2, "As installed (illustration)", M + vw + 6, y2 + vh + 8, { size: 7, color: MUTED });
+    y2 += vh + 18;
+  }
+  text(x2, "Wording and artwork", M, y2, { size: 13, weight: 600 });
+  y2 += 8;
   const col = [M, M + 8, M + 98, M + 128, M + 146, M + 162];
   [["#", 0], ["Text (as it appears on the plate)", 1], ["Font", 2], ["Size", 3], ["Weight", 4], ["Colour", 5]]
     .forEach(([h, i]) => text(x2, h, col[i], y2, { size: 7, weight: 600, color: MUTED }));
   y2 += 2; hr(x2, y2); y2 += 5;
   texts.forEach((e, i) => {
-    if (y2 > 200) return;
+    if (y2 > 250) return;
     text(x2, String(i + 1), col[0], y2, { size: 8, color: MUTED });
     const font = FONTS[e.font] || FONTS.plex;
     // Show the wording in its own font so the shop sees the intended letterforms.

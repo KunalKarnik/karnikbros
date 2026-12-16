@@ -142,6 +142,8 @@ export const TEMPLATES = [
 
 // Which template a product opens with.
 export const DEFAULT_TEMPLATE = {
-  "equipment-nameplate": "nameplate", "metalphoto-label": "nameplate", "instrument-faceplate": "nameplate",
-  "equipment-id-label": "equipment-id", "room-label": "room", "status-board": "status-board", "qa-qc-label": "calibration",
+  "metallic-label": "nameplate", "aluminium-sublimation-label": "equipment-id", "polycarbonate-reverse-print": "nameplate",
+  "metallic-foil": "equipment-id", "vinyl-eco-solvent": "room", "vinyl-uv": "room", "glow-in-dark-label": "room",
+  "radium-print": "room", "transparency-film": "status-board", "polycarbonate-label": "calibration",
+  "ss-nameplate": "nameplate", "aluminium-nameplate": "nameplate",
 };

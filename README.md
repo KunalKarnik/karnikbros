@@ -83,17 +83,21 @@ There are no cookies and no consent banner is needed for Cloudflare Web Analytic
 
 Everything is in the **Products** Google Sheet. The **How to edit** tab explains each column. In short:
 
-- One row per **product + material**. Rows with the same `product_id` form one catalogue item.
-- `active` = `no` hides a row without deleting it.
+- One row per **product + variant** (for example each SWG thickness, or each frame size). Rows with the same `product_id` form one catalogue item.
+- `active` = `no` hides a row without deleting it. Rows with an empty `product_id` (section headings) are ignored.
 - `designer` = `yes` shows **Design this plate**. `no` shows **Enquire**.
-- `mock_unit_inr` is the example price for **one plate** at the sample size. Leave it blank for "Price on request".
-- `colours` lists the allowed text/fill colours for that material (names from the **Lists** tab).
-- `thickness_options_mm` lists the stock thicknesses, for example `0.5;0.8;1;1.5;2`.
-- The **Options** tab holds the add-on prices (2 or 4 holes, adhesive, each extra colour).
-- The **Settings** tab holds the pricing factor (0.35), the price quantity (1), the custom-quote size limit (600 mm) and the GST note.
+- `rate_inr` + `rate_unit` (`sqcm`, `sqin` or `quote`) set the online price. `quote` (or a blank rate) shows "Price on request".
+- `extra_colour_rate_inr` is added per sq unit for each colour above `included_colours`; `max_colours` caps the colours in the designer.
+- `hsn_code` and `gst_rate_pct` are shown in the catalogue, the designer and the PDF. A blank GST rate shows "GST as applicable".
+- `fixed_L_mm` / `fixed_B_mm` lock the size (clip-on frames). `thickness_mm` is shown read-only.
+- `option_groups` (for example `installation;chain`) says which **Options** groups the variant offers.
+- **Options** tab: each option has a `group`, the products it `applies_to`, a `pricing_method` (`free`, `area`, `length` or `quote`), a rate and unit, an `area_factor` (1.4 for stands), `is_default`, and a `visual_key` that picks the drawing in the designer (adhesive, stand-acrylic, stand-aluminium, magnet-back, magnet-double, none, sunboard, acp, gloss, matt, holes, studs, chain).
+- **Units** tab: the size units in the designer's dropdown (mm, cm, in) and the chain unit (ft).
+- **Settings** tab: price quantity (1), custom-quote size limit (600 mm), smallest side, optional minimum charge, GST note.
+- **HSN & GST** tab: reference list; a product with a blank GST rate takes the rate from here if one is given.
 - The Hindi/Marathi columns are **drafts for owner review**. A blank cell shows English.
 
-**Pricing rule (indicative):** sample price × (0.35 + 0.65 × area ÷ sample area) × thickness ÷ sample thickness, plus the hole/adhesive add-on and ₹ per extra colour. A quantity above 1, or a plate over 600 × 600 mm, shows "Request a quote for bulk orders" or "custom quote".
+**Pricing rule (indicative, 1 plate):** rate × area (sq cm or sq in, 1 sq in = 6.4516 sq cm) + extra colours × rate × area + each option (area options: rate × area × area_factor; chain: rate × feet). Rounded to the nearest rupee, excluding GST. A quantity above 1, or a plate over 600 × 600 mm, shows "Request a quote".
 
 ## Adding or replacing product photos
 

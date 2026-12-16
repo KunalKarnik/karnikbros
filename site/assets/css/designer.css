@@ -80,6 +80,37 @@ textarea { min-height: 70px; resize: vertical; }
 .price-box .msg { font-size: 18px; font-weight: 600; }
 .price-box .fine { font-size: 12px; color: var(--muted); margin-top: 10px; }
 
+/* size header with unit picker */
+.sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.sec-head h2 { margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.panel .unit select { width: auto; min-height: 32px; padding: 4px 8px; font-size: 13px; }
+.ro { display: flex; align-items: center; min-height: 40px; padding: 8px 10px; background: var(--surface); color: var(--ink); font-size: 15px; border-radius: var(--radius); }
+.panel input:disabled { background: var(--surface); color: var(--muted); }
+.tax-chip { display: inline-block; margin: 10px 0 0; padding: 4px 10px; font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; }
+.price-box .tax { white-space: nowrap; }
+
+/* option tiles with drawn icons */
+.opt-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt-tile { display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; min-height: 56px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; cursor: pointer; font-size: 14px; line-height: 1.25; color: var(--ink); }
+.opt-tile:hover { border-color: var(--ink); }
+.opt-tile .ico { width: 36px; height: 28px; flex: 0 0 36px; }
+.opt-tile .nm { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.opt-tile small { font-size: 12px; color: var(--muted); }
+.opt-tile[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--surface); }
+.opt-tile.wide { width: 100%; }
+.opt-tile .tick { margin-left: auto; width: 20px; height: 20px; flex: 0 0 20px; border: 1.5px solid var(--line); border-radius: 4px; }
+.opt-tile[aria-pressed="true"] .tick { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5 8.5 14 15 6.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/16px no-repeat; border-color: var(--ink); }
+
+/* mounting views */
+.views { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 12px 24px 10px; border-top: 1px solid var(--line); background: #fff; }
+.views figure { margin: 0; min-width: 0; }
+.views .vbox { height: clamp(120px, 22vh, 210px); display: grid; place-items: center; }
+.views svg { height: 100%; width: auto; max-width: 100%; display: block; font-family: var(--font); border-radius: 3px; }
+.views figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; text-align: center; }
+.views figcaption span { opacity: .75; }
+.views figcaption span::before { content: "· "; }
+.views.m { display: none; }
+
 details summary { cursor: pointer; font-size: 14px; margin-bottom: 10px; }
 .actions { display: grid; gap: 10px; margin-top: 16px; }
 .actions .btn { width: 100%; }
@@ -101,4 +132,9 @@ details summary { cursor: pointer; font-size: 14px; margin-bottom: 10px; }
   .stage { padding: 12px; }
   .stage-bar { padding: 6px 12px; }
   .panel { border-left: 0; padding: 0 16px 40px; }
+  .stage-wrap .views { display: none; }
+  .views.m { display: grid; grid-template-columns: 1fr; padding: 16px 0 20px; border-top: 0; border-bottom: 1px solid var(--line); }
+  .views.m .vbox { height: auto; }
+  .views.m svg { width: 100%; height: auto; }
 }
+@media (max-height: 640px) and (min-width: 901px) { .views .vbox { height: 110px; } }

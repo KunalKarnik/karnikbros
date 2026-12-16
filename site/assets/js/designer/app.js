@@ -1,50 +1,60 @@
-import { t, pick, material as matName, esc, inr, lang, LANGS } from "../i18n.js";
+import { t, pick, esc, inr, lang, LANGS } from "../i18n.js";
 import { initChrome } from "../common.js";
 import { CONTACT, mailto, whatsapp } from "../config.js";
 import { TEMPLATES, DEFAULT_TEMPLATE, label } from "./templates.js";
-import { FONTS, FINISHES, checkLayout, price, itemName, uid, fmt, inksUsed } from "./model.js";
-import { svgMarkup, padFor } from "./render.js";
+import { FONTS, FINISHES, checkLayout, price, itemName, uid, fmt, fmtArea, inksUsed, optionGroups, chosen, optionCost, areaIn } from "./model.js";
+import { svgMarkup, padFor, unitLabel } from "./render.js";
+import { icon, views } from "./mounting.js";
 
 initChrome();
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const panel = $("#panel"), svg = $("#svg"), stage = $("#stage");
-const STORE = "kb-design-v1";
+const STORE = "kb-design-v2";
 let cat, s, selectedId = null, step = 1, dark = false;
 
 // ---------------------------------------------------------------- state
-const designProducts = () => cat.products.filter((p) => p.designer);
+const designProducts = () => cat.products.filter((p) => p.designer && p.variants.some((v) => v.designer));
 const product = () => cat.products.find((p) => p.id === s.productId);
-const mat = () => product().materials.find((m) => m.id === s.materialId) || product().materials[0];
+const variants = () => product().variants.filter((v) => v.designer);
+const variant = () => variants().find((v) => v.id === s.variantId) || variants()[0];
 const sel = () => s.elements.find((e) => e.id === selectedId);
-const palette = () => [...mat().colours, "plate"];
+const palette = () => [...variant().colours, "plate"];
+const groups = () => optionGroups(product(), variant(), cat);
+const picked = () => chosen(s, product(), variant(), cat);
+const sizeUnits = () => cat.units.filter((u) => u.use === "size");
+const chainUnit = () => cat.units.find((u) => u.use === "chain") || { id: "ft", label: { en: "feet (ft)" }, mm: 304.8 };
+const unitMm = () => sizeUnits().find((u) => u.id === s.unit)?.mm || 1;
+const toUnit = (mm) => +(mm / unitMm()).toFixed(s.unit === "mm" ? 1 : 2);
+const L10N = { en: 0, hi: 1, mr: 2 };
 
 function applyTemplate(id, keepSize = false) {
   const tpl = TEMPLATES.find((x) => x.id === id);
   s.templateId = id;
   if (!tpl) { s.elements = []; return; }
   if (!keepSize) { s.L = tpl.size.L; s.B = tpl.size.B; }
-  s.corner = tpl.corners; s.mounting = tpl.mounting;
+  s.corner = tpl.corners;
+  if (/^holes-(\d)/.test(tpl.mounting)) s.holeCount = +tpl.mounting.slice(6);
   s.elements = tpl.build().map((e) => ({ ...e, id: uid(), text: e.key ? label(e.key, s.plateLang) : e.text }));
-  fitColours();
+  fitSize(); fitColours();
   selectedId = null;
 }
 
-function newDesign(productId, materialId) {
-  const p = cat.products.find((x) => x.id === productId && x.designer) || designProducts()[0];
-  const m = p.materials.find((x) => x.id === materialId) || p.materials[0];
+function newDesign(productId, variantId) {
+  const p = designProducts().find((x) => x.id === productId) || designProducts()[0];
+  const vs = p.variants.filter((v) => v.designer);
+  const v = vs.find((x) => x.id === variantId) || vs.find((x) => x.rate != null) || vs[0];
+  const unit = sizeUnits().find((u) => u.default)?.id || "mm";
   s = {
-    productId: p.id, materialId: m.id, finish: m.finish, L: 100, B: 50, T: m.sample.T, corner: 3,
-    mounting: "holes-4", holeD: 4, holeInset: 5, plateLang: lang(), elements: [], qty: 1, templateId: null,
+    v: 2, productId: p.id, variantId: v.id, finish: v.finish, L: 100, B: 50, unit, corner: 3,
+    choices: {}, chain: { on: false, length: 2 }, holeCount: 4, holeD: 4, holeInset: 5,
+    plateLang: s?.plateLang || lang(), elements: [], qty: 1, templateId: null,
     details: { name: "", company: "", phone: "", email: "", notes: "" },
   };
-  const tplId = DEFAULT_TEMPLATE[p.id] || "nameplate";
-  applyTemplate(tplId);
-  if (!TEMPLATES.find((x) => x.id === tplId)?.size || p.id === "equipment-nameplate") { s.L = m.sample.L; s.B = m.sample.B; }
-  fitThickness();
+  applyTemplate(DEFAULT_TEMPLATE[p.id] || "nameplate");
 }
 
-// Keep colours inside the material's palette.
+// Keep colours inside the variant's palette, and size inside fixed sizes.
 function fitColours() {
   const pal = palette(), first = pal[0];
   const fix = (c) => (c == null ? c : pal.includes(c) ? c : first);
@@ -53,9 +63,18 @@ function fitColours() {
     if (e.type === "rect") { e.fill = fix(e.fill); e.stroke = fix(e.stroke); }
   }
 }
-function fitThickness() {
-  const list = mat().thicknesses;
-  if (list.length && !list.includes(+s.T)) s.T = list.includes(mat().sample.T) ? mat().sample.T : list[Math.floor(list.length / 2)];
+function fitSize() {
+  const fx = variant().fixed;
+  if (fx) { s.L = fx.L; s.B = fx.B; }
+}
+// Derived flags used by the drawing code.
+function derive() {
+  const v = variant(), ch = picked();
+  s.finish = v.finish;
+  s._holes = ch.some((o) => o.visual === "holes") ? s.holeCount : 0;
+  s._chain = ch.some((o) => o.visual === "chain");
+  s._finishSel = ch.find((o) => o.visual === "gloss" || o.visual === "matt")?.visual || null;
+  return ch;
 }
 
 let saveTimer;
@@ -69,50 +88,80 @@ function save() {
 
 // ---------------------------------------------------------------- stage
 function renderStage() {
-  s.finish = mat().finish;
+  derive();
   const issues = checkLayout(s);
   const pad = padFor(s);
   svg.setAttribute("viewBox", `${-pad} ${-pad} ${s.L + 2 * pad} ${s.B + 2 * pad}`);
-  svg.innerHTML = svgMarkup(s, cat, { selectedId, issues, dark: dark && !!FINISHES[s.finish]?.dark });
-  stage.classList.toggle("dark", dark && !!FINISHES[s.finish]?.dark);
+  const glow = dark && !!FINISHES[s.finish]?.dark;
+  svg.innerHTML = svgMarkup(s, cat, { selectedId, issues, dark: glow });
+  stage.classList.toggle("dark", glow);
   $("#glow-toggle").hidden = !FINISHES[s.finish]?.dark;
-  $("#stage-info").textContent = `${fmt(s.L)} × ${fmt(s.B)} × ${fmt(s.T)} mm · ${matName(mat().name)}`;
+  const v = variant();
+  $("#stage-info").textContent = `${unitLabel(s.L, s.unit).replace(/ \w+$/, "")} × ${unitLabel(s.B, s.unit)}${v.thickness ? ` · ${+v.thickness.toFixed(2)} mm` : ""} · ${t("d.area")} ${fmtArea(areaIn(s, "sqcm"))} ${t("u.sqcm")} / ${fmtArea(areaIn(s, "sqin"))} ${t("u.sqin")}`;
   renderChecks(issues);
   renderPrice();
   syncItemList(issues);
+  scheduleViews();
   save();
 }
 
+let viewsFrame = 0;
+function scheduleViews() {
+  cancelAnimationFrame(viewsFrame);
+  viewsFrame = requestAnimationFrame(renderViews);
+}
+function renderViews() {
+  const v = views(s, cat, product(), variant(), picked());
+  const html = `<figure><div class="vbox">${v.side}</div><figcaption>${t("v.side")} <span>${t("v.notToScale")}</span></figcaption></figure>
+    <figure><div class="vbox">${v.installed}</div><figcaption>${t("v.installed")}</figcaption></figure>`;
+  for (const id of ["views", "views-m"]) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+}
+
+function colourIssue() {
+  const v = variant(), n = inksUsed(s).length;
+  return v.maxColours && !v.fullColour && n > v.maxColours ? t("d.warnColours", { n: v.maxColours, m: n }) : null;
+}
 function renderChecks(issues) {
   const box = $("#checks");
   if (!box) return;
-  if (!issues.length) { box.innerHTML = `<li>${t("d.ok")}</li>`; return; }
-  box.innerHTML = issues.map((i) => {
+  const ci = colourIssue();
+  if (!issues.length && !ci) { box.innerHTML = `<li>${t("d.ok")}</li>`; return; }
+  box.innerHTML = (ci ? `<li class="bad">${esc(ci)}</li>` : "") + issues.map((i) => {
     const el = s.elements.find((e) => e.id === i.id);
     return `<li class="bad" data-select="${i.id}">${esc(t({ hole: "d.warnHole", overlap: "d.warnOverlap" }[i.kind] || "d.warnEdge", { n: itemName(el, t) }))}</li>`;
   }).join("");
 }
 
-const OPT_LABEL = {
-  "none": ["No mounting", "कोई नहीं", "काहीही नाही"], "holes-2": ["2 holes", "2 छेद", "2 छिद्रे"], "holes-4": ["4 holes", "4 छेद", "4 छिद्रे"],
-  "adhesive-standard": ["Adhesive (standard)", "चिपकने वाली परत (मानक)", "चिकट थर (मानक)"],
-  "adhesive-high-bond": ["Adhesive (high-bond)", "चिपकने वाली परत (हाई-बॉन्ड)", "चिकट थर (हाय-बॉन्ड)"],
-};
-const optLabel = (id) => OPT_LABEL[id]?.[{ en: 0, hi: 1, mr: 2 }[lang()]] || cat.options.find((o) => o.id === id)?.name || id;
+const optName = (o) => pick(o.name);
+const unitName = (u) => t("u." + u);
+const taxLine = (v = variant()) => [v.hsn ? t("tax.hsn", { c: v.hsn }) : null, v.gst != null ? t("tax.gst", { r: v.gst }) : t("tax.gstTbc")].filter(Boolean).join(" · ");
+
+function priceHint(o) {
+  if (o.method === "free") return t("d.noCharge");
+  if (o.method === "quote") return t("d.quoted");
+  if (o.method === "length") return t("d.perUnit", { p: inr2(o.rate), u: unitName(o.unit) });
+  return "+" + inr(optionCost(o, s));
+}
+const inr2 = (n) => "₹" + (Number.isInteger(n) ? n.toLocaleString("en-IN") : n.toFixed(2));
 
 function renderPrice() {
   const box = $("#price");
   if (!box) return;
-  const r = price(s, mat(), cat);
-  const gst = cat.settings.gstNote === "Prices exclude GST." ? t("d.gst") : esc(cat.settings.gstNote);
+  const v = variant(), r = price(s, product(), v, cat);
+  const gst = (cat.settings.gstNote === "Prices exclude GST." ? t("d.gst") : esc(cat.settings.gstNote)) + ` <span class="tax">${esc(taxLine(v))}</span>`;
   if (r.kind === "price") {
-    const sm = r.sample;
-    box.innerHTML = `<div><span class="amount">${inr(r.total)}</span><span class="per">${t("d.perPlate")}</span></div>
-      <p class="basis"><span>${t("d.basis", { p: inr(r.samplePrice).slice(1), size: `${sm.L} × ${sm.B} × ${sm.T} mm` })}</span>
-      ${r.lines.map((l) => `<span>+ ${inr(l.add)} · ${l.label === "colour-extra" ? t("d.extraColours", { n: l.n }) : optLabel(l.label)}</span>`).join("")}</p>
+    const lines = [`<span>${t("d.baseLine", { a: fmtArea(r.area), u: unitName(r.unit), r: inr2(r.rate), p: inr(r.base) })}</span>`];
+    for (const l of r.lines) {
+      if (l.kind === "colours") lines.push(`<span>+ ${inr(l.add)} · ${t("d.extraColoursRate", { n: l.n, r: inr2(l.rate), u: unitName(l.unit) })}</span>`);
+      else if (l.kind === "quote") lines.push(`<span>+ ${esc(optName(l.option))}: ${t("d.quoted").toLowerCase()}</span>`);
+      else lines.push(`<span>+ ${inr(l.add)} · ${esc(optName(l.option))}${l.option.method === "length" ? ` (${fmt(s.chain.length)} ${unitName(l.option.unit)})` : ""}</span>`);
+    }
+    if (r.minApplied) lines.push(`<span>${t("d.minCharge")}</span>`);
+    box.innerHTML = `<div><span class="amount">${inr(r.total)}</span><span class="per">${t("d.perPlate")}${r.hasQuote ? " " + t("d.plusQuoted") : ""}</span></div>
+      <p class="basis">${lines.join("")}</p>
       <p class="fine">${gst} ${t("d.disclaimer")}</p>`;
   } else {
-    const msg = r.kind === "bulk" ? t("d.bulk") : r.kind === "oversize" ? t("d.oversize", { max: cat.settings.maxLengthMm }) : t("d.onRequest");
+    const msg = r.kind === "bulk" ? t("d.bulk") : r.kind === "oversize" ? t("d.oversize", { max: unitLabel(cat.settings.maxLengthMm, s.unit) }) : t("d.onRequest");
     box.innerHTML = `<p class="msg">${msg}</p><p class="fine">${gst}</p>`;
   }
 }
@@ -191,34 +240,61 @@ function editorHTML() {
   return "";
 }
 
+function optionSection(g) {
+  const o0 = g.options[0];
+  if (o0.selection === "optional") {
+    const on = !!s.chain.on;
+    return `<section class="sec">
+      <h2>${t("g." + g.id)}</h2>
+      ${g.options.map((o) => `<button class="opt-tile wide" data-chain="1" aria-pressed="${on}">${icon(o.visual)}<span class="nm">${esc(optName(o))}<small>${priceHint(o)}</small></span><span class="tick" aria-hidden="true"></span></button>`).join("")}
+      ${on ? `<div class="row" style="margin-top:12px"><label class="field"><span>${t("d.chainLen", { u: chainUnit().id })}</span>${num("chainLen", s.chain.length, 'min="0.5" step="0.5"')}</label>
+        <p class="hint" style="margin:0 0 12px">${t("d.chainNote")}</p></div>` : ""}
+    </section>`;
+  }
+  const cur = picked().find((o) => o.group === g.id);
+  const holes = cur?.visual === "holes";
+  return `<section class="sec">
+    <h2>${t("g." + g.id)}</h2>
+    <div class="opt-tiles" data-group="${g.id}">${g.options.map((o) => `<button class="opt-tile" data-opt="${o.id}" aria-pressed="${cur?.id === o.id}">${icon(o.visual)}<span class="nm">${esc(optName(o))}<small>${priceHint(o)}</small></span></button>`).join("")}</div>
+    ${holes ? `<div class="field" style="margin-top:12px"><span>${t("d.holeCount")}</span><div class="seg" id="hole-count">
+        <button data-v="2" aria-pressed="${s.holeCount === 2}">${t("d.holes2")}</button><button data-v="4" aria-pressed="${s.holeCount === 4}">${t("d.holes4")}</button></div></div>
+      <div class="row">
+      <label class="field"><span>${t("d.holeD")}</span><select id="holeD">${[3, 4, 5, 6].map((v) => `<option ${v === +s.holeD ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+      <label class="field"><span>${t("d.holeInset")}</span>${num("holeInset", s.holeInset, 'min="2" step="0.5"')}</label></div>` : ""}
+  </section>`;
+}
+
 function renderPanel() {
-  const p = product(), m = mat();
+  const p = product(), v = variant(), vs = variants();
   const logo = s.elements.find((e) => e.type === "logo");
-  const holesOn = s.mounting.startsWith("holes");
-  const mountOpts = cat.options.filter((o) => o.group === "mounting");
+  const fixed = !!v.fixed, u = s.unit;
+  derive();
   panel.innerHTML = `
   <section class="sec">
     <a href="/" class="hint" style="text-decoration:none">${t("d.back")}</a>
     <label class="field" style="margin-top:14px"><span>${t("d.product")}</span>
       <select id="product">${designProducts().map((x) => `<option value="${x.id}" ${x.id === p.id ? "selected" : ""}>${esc(pick(x.name))}</option>`).join("")}</select></label>
-    <label class="field"><span>${t("d.material")}</span>
-      <select id="material">${p.materials.map((x) => `<option value="${x.id}" ${x.id === m.id ? "selected" : ""}>${esc(matName(x.name))}</option>`).join("")}</select></label>
-    <p class="hint">${esc(pick(m.note))}</p>
+    ${vs.length > 1 ? `<label class="field"><span>${t("d.variant")}</span>
+      <select id="variant">${vs.map((x) => `<option value="${x.id}" ${x.id === v.id ? "selected" : ""}>${esc(x.name)}${x.rate == null ? ` · ${t("d.onRequest")}` : ""}</option>`).join("")}</select></label>` : ""}
+    <p class="hint">${esc(pick(v.note))}</p>
+    <p class="tax-chip">${esc(taxLine(v))}${v.print ? ` · ${esc(v.print)}` : ""}</p>
   </section>
 
   <section class="sec">
     <h2>${t("d.template")}</h2>
-    <div class="chips tiles">${TEMPLATES.map((x) => `<button class="chip" data-template="${x.id}" aria-pressed="${s.templateId === x.id}">${esc(x.name[{ en: 0, hi: 1, mr: 2 }[lang()]])}</button>`).join("")}
+    <div class="chips tiles">${TEMPLATES.map((x) => `<button class="chip" data-template="${x.id}" aria-pressed="${s.templateId === x.id}">${esc(x.name[L10N[lang()]])}</button>`).join("")}
       <button class="chip" data-template="" aria-pressed="${s.templateId === ""}">${t("d.blank")}</button></div>
   </section>
 
   <section class="sec">
-    <h2>${t("d.size")}</h2>
-    <div class="row3">
-      <label class="field"><span>${t("d.length")}</span>${num("L", s.L, `min="${cat.settings.minSideMm}" step="1"`)}</label>
-      <label class="field"><span>${t("d.breadth")}</span>${num("B", s.B, `min="${cat.settings.minSideMm}" step="1"`)}</label>
-      <label class="field"><span>${t("d.thickness")}</span><select id="T">${(m.thicknesses.length ? m.thicknesses : [s.T]).map((v) => `<option ${+v === +s.T ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+    <div class="sec-head"><h2>${t("d.size")}</h2>
+      <label class="unit"><span class="sr-only">${t("d.unit")}</span><select id="unit" aria-label="${t("d.unit")}">${sizeUnits().map((x) => `<option value="${x.id}" ${x.id === u ? "selected" : ""}>${esc(pick(x.label))}</option>`).join("")}</select></label></div>
+    <div class="${v.thickness ? "row3" : "row"}">
+      <label class="field"><span>${t("d.length")} (${u})</span>${num("L", toUnit(s.L), `min="${toUnit(cat.settings.minSideMm)}" step="${u === "mm" ? 1 : u === "cm" ? 0.1 : 0.05}" ${fixed ? "disabled" : ""}`)}</label>
+      <label class="field"><span>${t("d.breadth")} (${u})</span>${num("B", toUnit(s.B), `min="${toUnit(cat.settings.minSideMm)}" step="${u === "mm" ? 1 : u === "cm" ? 0.1 : 0.05}" ${fixed ? "disabled" : ""}`)}</label>
+      ${v.thickness ? `<div class="field"><span>${t("d.thickness")}</span><output class="ro">${+v.thickness.toFixed(3)} mm</output></div>` : ""}
     </div>
+    ${fixed ? `<p class="hint" style="margin:-4px 0 12px">${t("d.fixedSize")}</p>` : ""}
     <div class="${s.corner ? "row" : ""}">
       <div class="field"><span>${t("d.corners")}</span><div class="seg" id="corners">
         <button data-v="0" aria-pressed="${!s.corner}">${t("d.square")}</button><button data-v="1" aria-pressed="${!!s.corner}">${t("d.rounded")}</button></div></div>
@@ -226,14 +302,8 @@ function renderPanel() {
     </div>
   </section>
 
-  <section class="sec">
-    <h2>${t("d.mounting")}</h2>
-    <div class="chips tiles" id="mounting">${mountOpts.map((o) => `<button class="chip" data-v="${o.id}" aria-pressed="${s.mounting === o.id}"><span>${esc(optLabel(o.id))}</span>${o.add ? `<span class="add">+${inr(o.add)}</span>` : ""}</button>`).join("")}</div>
-    ${holesOn ? `<div class="row" style="margin-top:12px">
-      <label class="field"><span>${t("d.holeD")}</span><select id="holeD">${[3, 4, 5, 6].map((v) => `<option ${v === +s.holeD ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-      <label class="field"><span>${t("d.holeInset")}</span>${num("holeInset", s.holeInset, 'min="2" step="0.5"')}</label></div>`
-      : s.mounting.startsWith("adhesive") ? `<p class="hint">${t("d.adhesiveNote")}</p>` : ""}
-  </section>
+  ${groups().map(optionSection).join("")}
+  ${groups().length ? `<div class="views m" id="views-m" aria-label="${t("v.side")}"></div>` : ""}
 
   <section class="sec">
     <h2>${t("d.content")}</h2>
@@ -281,6 +351,12 @@ function renderPanel() {
   renderStage();
 }
 
+function refreshOptionHints() {
+  for (const g of groups()) for (const o of g.options) {
+    const b = panel.querySelector(`[data-opt="${o.id}"] small`);
+    if (b) b.textContent = priceHint(o);
+  }
+}
 function refreshEditor() {
   const ed = $("#editor");
   if (ed) ed.innerHTML = editorHTML();
@@ -334,7 +410,8 @@ panel.addEventListener("input", (ev) => {
   if (id === "e-text" && e) { e.text = el.value; e.edited = true; return renderStage(); }
   if (!Number.isFinite(v)) return;
   const min = cat.settings.minSideMm;
-  if (id === "L" || id === "B") { s[id] = Math.max(min, Math.min(3000, v)); if (s.corner) s.corner = Math.min(s.corner, Math.min(s.L, s.B) / 2); }
+  if (id === "L" || id === "B") { s[id] = +Math.max(min, Math.min(3000, v * unitMm())).toFixed(2); if (s.corner) s.corner = Math.min(s.corner, Math.min(s.L, s.B) / 2); refreshOptionHints(); }
+  else if (id === "chainLen") { s.chain.length = Math.max(0, Math.min(100, v)); }
   else if (id === "corner") s.corner = Math.max(0.5, Math.min(v, Math.min(s.L, s.B) / 2));
   else if (id === "holeInset") s.holeInset = Math.max(1, v);
   else if (id === "qty") s.qty = Math.max(1, Math.round(v));
@@ -350,9 +427,9 @@ panel.addEventListener("input", (ev) => {
 
 panel.addEventListener("change", async (ev) => {
   const el = ev.target, id = el.id, e = sel();
-  if (id === "product") { const old = s.details; newDesign(el.value); s.details = old; history.replaceState(null, "", `?product=${encodeURIComponent(s.productId)}`); return renderPanel(); }
-  if (id === "material") { s.materialId = el.value; s.finish = mat().finish; fitThickness(); fitColours(); return renderPanel(); }
-  if (id === "T") { s.T = +el.value; return renderStage(); }
+  if (id === "product") { const old = s.details, unit = s.unit; newDesign(el.value); s.details = old; s.unit = unit; history.replaceState(null, "", `?product=${encodeURIComponent(s.productId)}`); return renderPanel(); }
+  if (id === "variant") { s.variantId = el.value; fitSize(); fitColours(); return renderPanel(); }
+  if (id === "unit") { s.unit = el.value; return renderPanel(); }
   if (id === "holeD") { s.holeD = +el.value; return renderStage(); }
   if (id === "e-font" && e) { e.font = el.value; return renderStage(); }
   if (id === "plate-lang") return setPlateLang(el.value);
@@ -372,7 +449,9 @@ panel.addEventListener("click", (ev) => {
     return renderPanel();
   }
   if (b.dataset.add) return addItem(b.dataset.add);
-  if (b.closest("#mounting")) { s.mounting = b.dataset.v; return renderPanel(); }
+  if (b.dataset.opt) { s.choices[b.closest("[data-group]").dataset.group] = b.dataset.opt; return renderPanel(); }
+  if (b.dataset.chain) { s.chain.on = !s.chain.on; return renderPanel(); }
+  if (b.closest("#hole-count")) { s.holeCount = +b.dataset.v; return renderPanel(); }
   if (b.closest("#corners")) { s.corner = b.dataset.v === "1" ? Math.min(3, Math.min(s.L, s.B) / 2) : 0; return renderPanel(); }
   if (b.dataset.nudge && e) {
     const [dx, dy] = b.dataset.nudge.split(",").map(Number);
@@ -399,7 +478,7 @@ panel.addEventListener("click", (ev) => {
   }
   if (b.id === "reset") {
     if (!confirm(t("d.resetConfirm"))) return;
-    newDesign(s.productId, s.materialId); return renderPanel();
+    newDesign(s.productId, s.variantId); return renderPanel();
   }
   if (b.id === "preview") return makeBrief("preview", b);
   if (b.id === "order") return makeBrief("order", b);
@@ -462,13 +541,52 @@ stage.addEventListener("keydown", (ev) => {
 $("#glow-dark").addEventListener("change", (ev) => { dark = ev.target.checked; renderStage(); });
 
 // ---------------------------------------------------------------- brief + order
+// English specification lines, shared by the PDF brief and the order message.
+function spec() {
+  const p = product(), v = variant(), ch = derive();
+  const mm = `${fmt(s.L)} × ${fmt(s.B)} mm`;
+  const rows = [
+    ["Product", p.name.en], ["Type", v.name + (v.print ? ` · ${v.print}` : "")],
+    ["HSN / GST", `${v.hsn ? `HSN ${v.hsn}` : "HSN to be confirmed"} · ${v.gst != null ? `GST ${v.gst}%` : "GST as applicable"}`],
+    ["Size", (s.unit === "mm" ? mm : `${unitLabel(s.L, s.unit)} × ${unitLabel(s.B, s.unit)} (${mm})`) + (v.thickness ? `, ${+v.thickness.toFixed(3)} mm thick` : "") + (v.fixed ? " (standard size)" : "")],
+    ["Area", `${fmtArea(areaIn(s, "sqcm"))} sq cm / ${fmtArea(areaIn(s, "sqin"))} sq in`],
+    ["Corners", s.corner ? `Rounded, R${fmt(s.corner)} mm` : "Square"],
+  ];
+  for (const g of groups()) {
+    const sel = ch.filter((o) => o.group === g.id);
+    const head = { installation: "Installation", mounting: "Mounting", backup: "Back-up", finish: "Finish", chain: "Chain" }[g.id] || g.id;
+    if (g.options[0].selection === "optional") { rows.push([head, s.chain.on ? `${sel.map((o) => o.name.en).join(", ")}, ${fmt(s.chain.length)} ${chainUnit().id} (two holes at the top)` : "None"]); continue; }
+    for (const o of sel) rows.push([head, o.name.en + (o.visual === "holes" ? ` · ${s.holeCount} holes, Ø${s.holeD} mm, centre ${fmt(s.holeInset)} mm from edge` : "") + (o.method === "quote" ? " (priced in quotation)" : "")]);
+  }
+  const inks = inksUsed(s);
+  rows.push(["Colours", v.fullColour ? `Full colour print${inks.length ? ` (${inks.join(", ")} used in the layout)` : ""}` : inks.length ? inks.join(", ") + (inks.length > 1 ? ` (${inks.length} colours)` : "") : "Plate finish only"]);
+  return rows;
+}
+function priceText(r) {
+  if (r.kind === "price") return `₹${r.total.toLocaleString("en-IN")} for 1 plate (indicative${r.hasQuote ? ", plus items priced in quotation" : ""}, excl. GST)`;
+  if (r.kind === "bulk") return `Request a quote for bulk orders (${s.qty} plates)`;
+  if (r.kind === "oversize") return "Request a custom quote (larger than standard size)";
+  return "Price on request";
+}
+function priceBasis(r) {
+  if (r.kind !== "price") return "";
+  const u = (x) => (x === "sqcm" ? "sq cm" : x === "sqin" ? "sq in" : x);
+  return [`${fmtArea(r.area)} ${u(r.unit)} × ₹${r.rate} per ${u(r.unit)} = ₹${(+r.base.toFixed(2)).toLocaleString("en-IN")}`,
+    ...r.lines.map((l) => l.kind === "colours" ? `+ ₹${(+l.add.toFixed(2)).toLocaleString("en-IN")} for ${l.n} extra colour(s) at ₹${l.rate} per ${u(l.unit)}`
+      : l.kind === "quote" ? `+ ${l.option.name.en}: priced in quotation`
+      : `+ ₹${(+l.add.toFixed(2)).toLocaleString("en-IN")} ${l.option.name.en}`),
+    r.minApplied ? `Minimum charge applied` : ""].filter(Boolean).join("; ") + `. Rounded to the nearest rupee. ${cat.settings.gstNote}`;
+}
+
 async function makeBrief(kind, btn) {
   const label0 = btn.textContent;
   btn.disabled = true; btn.textContent = t("d.preparing");
   try {
     const { buildBrief } = await import("./brief.js");
-    const r = price(s, mat(), cat);
-    const out = await buildBrief({ s, cat, product: product(), material: mat(), priceInfo: r, kind, optLabel: (id) => OPT_LABEL[id]?.[0] || id, issues: checkLayout(s) });
+    const r = price(s, product(), variant(), cat);
+    const v = views(s, cat, product(), variant(), picked());
+    const out = await buildBrief({ s, cat, product: product(), variant: variant(), spec: spec(), priceText: priceText(r), priceBasis: priceBasis(r),
+      views: groups().length ? v : null, kind, issues: checkLayout(s), colourIssue: colourIssue() });
     if (kind === "preview") download(out.pdf);
     else openOrder(out, r);
   } catch (err) {
@@ -487,14 +605,10 @@ function download(file) {
 }
 
 function orderMessage(ref, r, files) {
-  const m = mat(), d = s.details;
-  const priceLine = r.kind === "price" ? `${inr(r.total)} for 1 plate (indicative, excl. GST)` : r.kind === "bulk" ? `Bulk order: please quote for ${s.qty} plates` : "Please quote";
+  const d = s.details;
   return [
     "Hello Karnik Brothers,", "", "Please quote for this plate design.", "",
-    `Ref: ${ref}`, `Product: ${product().name.en}`, `Material: ${m.name}`,
-    `Size: ${fmt(s.L)} × ${fmt(s.B)} × ${fmt(s.T)} mm${s.corner ? `, R${fmt(s.corner)} corners` : ""}`,
-    `Mounting: ${OPT_LABEL[s.mounting]?.[0] || s.mounting}${s.mounting.startsWith("holes") ? ` (Ø${s.holeD} mm, ${fmt(s.holeInset)} mm from edge)` : ""}`,
-    `Colours: ${inksUsed(s).join(", ") || "plate only"}`, `Quantity: ${s.qty}`, `Price: ${priceLine}`, "",
+    `Ref: ${ref}`, ...spec().map(([k, v]) => `${k}: ${v}`), `Quantity: ${s.qty}`, `Price: ${priceText(r)}`, "",
     `Attached: ${files.map((f) => f.name).join(", ")}`, "",
     ...[d.name, d.company, d.phone, d.email].filter(Boolean), ...(d.notes ? ["", d.notes] : []),
   ].join("\n");
@@ -548,10 +662,10 @@ async function boot() {
   const want = q.get("product");
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(STORE)); } catch {}
-  const valid = (d) => d && cat.products.some((p) => p.id === d.productId && p.designer && p.materials.some((m) => m.id === d.materialId));
+  const valid = (d) => d && d.v === 2 && designProducts().some((p) => p.id === d.productId && p.variants.some((v) => v.id === d.variantId && v.designer));
   if (valid(saved) && (!want || want === saved.productId)) s = saved;
-  else newDesign(want, q.get("material"));
-  fitThickness();
+  else newDesign(want, q.get("variant"));
+  fitSize();
   renderPanel();
   document.fonts.ready.then(() => renderStage());
 }
