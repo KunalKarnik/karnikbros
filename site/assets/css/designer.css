@@ -3,9 +3,9 @@
 
 /* stage */
 .stage-wrap { position: sticky; top: 64px; height: calc(100dvh - 64px); display: flex; flex-direction: column; background: var(--stage); }
-.stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 24px; outline: none; }
+.stage { flex: 1 1 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: stretch; padding: 20px 24px; outline: none; overflow: hidden; }
 .stage:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
-.stage svg { width: 100%; height: 100%; max-height: 100%; overflow: visible; color: #5d6066; }
+.stage svg { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; color: #5d6066; }
 .stage.dark { --stage: #0d110b; background: #0d110b; }
 .stage .el { cursor: grab; touch-action: none; }
 .stage .el:active { cursor: grabbing; }
@@ -102,9 +102,9 @@ textarea { min-height: 70px; resize: vertical; }
 .opt-tile[aria-pressed="true"] .tick { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5 8.5 14 15 6.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/16px no-repeat; border-color: var(--ink); }
 
 /* mounting views */
-.views { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 12px 24px 10px; border-top: 1px solid var(--line); background: #fff; }
+.views { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 10px 24px 8px; border-top: 1px solid var(--line); background: #fff; }
 .views figure { margin: 0; min-width: 0; }
-.views .vbox { height: clamp(120px, 22vh, 210px); display: grid; place-items: center; }
+.views .vbox { height: clamp(96px, 18vh, 180px); display: grid; place-items: center; }
 .views svg { height: 100%; width: auto; max-width: 100%; display: block; font-family: var(--font); border-radius: 3px; }
 .views figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; text-align: center; }
 .views figcaption span { opacity: .75; }
@@ -137,4 +137,4 @@ details summary { cursor: pointer; font-size: 14px; margin-bottom: 10px; }
   .views.m .vbox { height: auto; }
   .views.m svg { width: 100%; height: auto; }
 }
-@media (max-height: 640px) and (min-width: 901px) { .views .vbox { height: 110px; } }
+@media (max-height: 640px) and (min-width: 901px) { .views .vbox { height: 88px; } .views figcaption { margin-top: 2px; } }
