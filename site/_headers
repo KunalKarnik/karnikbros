@@ -9,8 +9,11 @@
 /assets/vendor/*
   Cache-Control: public, max-age=2592000
 
-/assets/*
-  Cache-Control: public, max-age=3600, must-revalidate
+/assets/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/js/*
+  Cache-Control: public, max-age=0, must-revalidate
 
 /img/*
   Cache-Control: public, max-age=604800
@@ -27,5 +30,8 @@
 /vinsan/data/*
   Cache-Control: public, max-age=300, must-revalidate
 
-/vinsan/assets/*
-  Cache-Control: public, max-age=3600, must-revalidate
+/vinsan/assets/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/js/*
+  Cache-Control: public, max-age=0, must-revalidate

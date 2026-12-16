@@ -65,7 +65,27 @@ function fitColours() {
 }
 function fitSize() {
   const fx = variant().fixed;
-  if (fx) { s.L = fx.L; s.B = fx.B; }
+  if (fx && (s.L !== fx.L || s.B !== fx.B)) { const oL = s.L, oB = s.B; s.L = fx.L; s.B = fx.B; scaleElements(oL, oB); }
+}
+// Resize the wording and graphics with the plate, so a layout never spills off a smaller plate.
+// Scaling always starts from the layout as it was before the current run of size edits,
+// so typing a length then a breadth (or shrinking and growing back) gives the same result.
+let sizeBase = null, resizing = false;
+function scaleElements(oL, oB) {
+  if (!sizeBase) sizeBase = { L: oL, B: oB, els: structuredClone(s.elements) };
+  const sx = s.L / sizeBase.L, sy = s.B / sizeBase.B, k = Math.min(sx, sy);
+  if (!Number.isFinite(k)) return;
+  const r = (n) => +n.toFixed(4);
+  s.elements = sizeBase.els.map((b) => {
+    const e = { ...b };
+    if (e.type === "line") { e.x1 = r(b.x1 * sx); e.x2 = r(b.x2 * sx); e.y1 = r(b.y1 * sy); e.y2 = r(b.y2 * sy); e.sw = r(b.sw * k); return e; }
+    e.x = r(b.x * sx); e.y = r(b.y * sy);
+    if (e.type === "text") e.size = r(b.size * k);
+    if (e.type === "rect") { e.w = r(b.w * sx); e.h = r(b.h * sy); e.sw = r(b.sw * k); }
+    if (e.type === "logo") { e.w = r(b.w * k); e.h = r(b.h * k); }
+    return e;
+  });
+  resizing = true;
 }
 // Derived flags used by the drawing code.
 function derive() {
@@ -88,6 +108,8 @@ function save() {
 
 // ---------------------------------------------------------------- stage
 function renderStage() {
+  if (!resizing) sizeBase = null;   // any other edit starts a new base
+  resizing = false;
   derive();
   const issues = checkLayout(s);
   const pad = padFor(s);
@@ -294,7 +316,7 @@ function renderPanel() {
       <label class="field"><span>${t("d.breadth")} (${u})</span>${num("B", toUnit(s.B), `min="${toUnit(cat.settings.minSideMm)}" step="${u === "mm" ? 1 : u === "cm" ? 0.1 : 0.05}" ${fixed ? "disabled" : ""}`)}</label>
       ${v.thickness ? `<div class="field"><span>${t("d.thickness")}</span><output class="ro">${+v.thickness.toFixed(3)} mm</output></div>` : ""}
     </div>
-    ${fixed ? `<p class="hint" style="margin:-4px 0 12px">${t("d.fixedSize")}</p>` : ""}
+    ${fixed ? `<p class="hint" style="margin:-4px 0 12px">${t("d.fixedSize")}</p>` : `<label class="check"><input type="checkbox" id="scale-content" ${s.scaleContent !== false ? "checked" : ""}> ${t("d.scaleContent")}</label>`}
     <div class="${s.corner ? "row" : ""}">
       <div class="field"><span>${t("d.corners")}</span><div class="seg" id="corners">
         <button data-v="0" aria-pressed="${!s.corner}">${t("d.square")}</button><button data-v="1" aria-pressed="${!!s.corner}">${t("d.rounded")}</button></div></div>
@@ -410,7 +432,13 @@ panel.addEventListener("input", (ev) => {
   if (id === "e-text" && e) { e.text = el.value; e.edited = true; return renderStage(); }
   if (!Number.isFinite(v)) return;
   const min = cat.settings.minSideMm;
-  if (id === "L" || id === "B") { s[id] = +Math.max(min, Math.min(3000, v * unitMm())).toFixed(2); if (s.corner) s.corner = Math.min(s.corner, Math.min(s.L, s.B) / 2); refreshOptionHints(); }
+  if (id === "L" || id === "B") {
+    const oL = s.L, oB = s.B;
+    s[id] = +Math.max(min, Math.min(3000, v * unitMm())).toFixed(2);
+    if (s.scaleContent !== false) scaleElements(oL, oB);
+    if (s.corner) s.corner = Math.min(s.corner, Math.min(s.L, s.B) / 2);
+    refreshOptionHints(); refreshEditor();
+  }
   else if (id === "chainLen") { s.chain.length = Math.max(0, Math.min(100, v)); }
   else if (id === "corner") s.corner = Math.max(0.5, Math.min(v, Math.min(s.L, s.B) / 2));
   else if (id === "holeInset") s.holeInset = Math.max(1, v);
@@ -430,6 +458,7 @@ panel.addEventListener("change", async (ev) => {
   if (id === "product") { const old = s.details, unit = s.unit; newDesign(el.value); s.details = old; s.unit = unit; history.replaceState(null, "", `?product=${encodeURIComponent(s.productId)}`); return renderPanel(); }
   if (id === "variant") { s.variantId = el.value; fitSize(); fitColours(); return renderPanel(); }
   if (id === "unit") { s.unit = el.value; return renderPanel(); }
+  if (id === "scale-content") { s.scaleContent = el.checked; return save(); }
   if (id === "holeD") { s.holeD = +el.value; return renderStage(); }
   if (id === "e-font" && e) { e.font = el.value; return renderStage(); }
   if (id === "plate-lang") return setPlateLang(el.value);

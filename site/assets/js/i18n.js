@@ -152,6 +152,7 @@ const S = {
   "d.variant": ["Type / thickness", "प्रकार / मोटाई", "प्रकार / जाडी"],
   "d.unit": ["Units", "इकाई", "एकक"],
   "d.area": ["Area", "क्षेत्रफल", "क्षेत्रफळ"],
+  "d.scaleContent": ["Resize wording with the plate", "प्लेट के साथ लेखन का आकार बदलें", "प्लेटसोबत मजकुराचा आकार बदला"],
   "d.fixedSize": ["Standard size for this item.", "इस आइटम का मानक आकार।", "या वस्तूचा मानक आकार."],
   "g.installation": ["Installation", "लगाने का तरीका", "बसवण्याची पद्धत"],
   "g.mounting": ["Mounting", "माउंटिंग", "माउंटिंग"],

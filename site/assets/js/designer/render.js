@@ -18,7 +18,7 @@ const roundRectPath = (L, B, r) => {
   return `M${r} 0H${L - r}A${r} ${r} 0 0 1 ${L} ${r}V${B - r}A${r} ${r} 0 0 1 ${L - r} ${B}H${r}A${r} ${r} 0 0 1 0 ${B - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
 };
 
-export const padFor = (s) => Math.max(s.L, s.B) * 0.09 + 4;
+export const padFor = (s) => Math.max(s.L, s.B) * 0.13 + 0.5;
 
 // Length in the buyer's chosen unit, for labels.
 export function unitLabel(mm, unit) {
@@ -59,6 +59,7 @@ export function svgMarkup(s, cat, { selectedId, issues = [], dark = false, face 
   const plate = roundRectPath(L, B, s.corner);
   const shine = gl ? `<path d="${plate}" fill="url(#${id("gl")})" pointer-events="none"/>` : "";
   const defs = `<defs>
+      ${face ? `<clipPath id="${id("clip")}"><path d="${plate}"/></clipPath>` : ""}
       <linearGradient id="${id("fin")}" x1="0" y1="0" x2="1" y2="1">${grad}</linearGradient>
       ${f.brushed && !dark ? `<pattern id="${id("br")}" width="6" height="0.6" patternUnits="userSpaceOnUse"><rect width="6" height="0.22" fill="#fff" opacity="${f.brushed * 3}"/></pattern>` : ""}
       ${gl ? `<linearGradient id="${id("gl")}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".41" stop-color="#fff" stop-opacity="0"/><stop offset=".47" stop-color="#fff" stop-opacity="${gl}"/><stop offset=".53" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` : ""}
@@ -68,7 +69,7 @@ export function svgMarkup(s, cat, { selectedId, issues = [], dark = false, face 
     <path d="${plate}" fill="url(#${id("fin")})" ${face ? "" : `filter="url(#${id("sh")})"`}/>
     ${f.brushed && !dark ? `<path d="${plate}" fill="url(#${id("br")})"/>` : ""}
     <path d="${plate}" fill="none" stroke="${dark ? "#6b8f3a" : "#9aa0a6"}" stroke-width="${Math.max(0.2, Math.max(L, B) * 0.0025)}"/>
-    <g class="content">${els}</g>
+    <g class="content"${face ? ` clip-path="url(#${id("clip")})"` : ""}>${els}</g>
     ${shine}
     ${hole}`;
   if (face) return defs + body;
