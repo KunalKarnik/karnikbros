@@ -91,13 +91,13 @@ Everything is in the **Products** Google Sheet. The **How to edit** tab explains
 - `hsn_code` and `gst_rate_pct` are shown in the catalogue, the designer and the PDF. A blank GST rate shows "GST as applicable".
 - `fixed_L_mm` / `fixed_B_mm` lock the size (clip-on frames). `thickness_mm` is shown read-only.
 - `option_groups` (for example `installation;chain`) says which **Options** groups the variant offers.
-- **Options** tab: each option has a `group`, the products it `applies_to`, a `pricing_method` (`free`, `area`, `length` or `quote`), a rate and unit, an `area_factor` (1.4 for stands), `is_default`, and a `visual_key` that picks the drawing in the designer (adhesive, stand-acrylic, stand-aluminium, magnet-back, magnet-double, none, sunboard, acp, gloss, matt, holes, studs, chain).
+- **Options** tab: each option has a `group`, the products it `applies_to`, a `pricing_method` (`free`, `area`, `length` or `quote`), a rate and unit, an `area_factor` (1.5 for stands: stand material = 1.5 × label length × label breadth), `is_default`, and a `visual_key` that picks the drawing in the designer (adhesive, stand-acrylic, stand-aluminium, magnet-back, magnet-double, none, sunboard, acp, gloss, matt, holes, studs, chain).
 - **Units** tab: the size units in the designer's dropdown (mm, cm, in) and the chain unit (ft).
-- **Settings** tab: price quantity (1), custom-quote size limit (600 mm), smallest side, optional minimum charge, GST note.
+- **Settings** tab: price quantity (1), optional custom-quote size limit (blank = no limit), smallest side, optional minimum charge, GST note.
 - **HSN & GST** tab: reference list; a product with a blank GST rate takes the rate from here if one is given.
 - The Hindi/Marathi columns are **drafts for owner review**. A blank cell shows English.
 
-**Pricing rule (indicative, 1 plate):** rate × area (sq cm or sq in, 1 sq in = 6.4516 sq cm) + extra colours × rate × area + each option (area options: rate × area × area_factor; chain: rate × feet). Rounded to the nearest rupee, excluding GST. A quantity above 1, or a plate over 600 × 600 mm, shows "Request a quote".
+**Pricing rule (indicative, 1 plate):** rate × area (sq cm or sq in, 1 sq in = 6.4516 sq cm) + extra colours × rate × area + each option (area options: rate × area × area_factor; chain: rate × feet). Rounded to the nearest rupee, excluding GST. A quantity above 1, or a plate over the size limit (if one is set), shows "Request a quote".
 
 ## Adding or replacing product photos
 

@@ -85,7 +85,7 @@ export async function buildCatalogue(buffer) {
     if (!k) continue;
     if (k === "gstNote") { settings.gstNote = cellText(r.value) || settings.gstNote; continue; }
     const n = num(r.value);
-    if (n == null) { if (k === "minChargeInr") settings.minChargeInr = null; continue; }
+    if (n == null) { if (["minChargeInr", "maxLengthMm", "maxBreadthMm"].includes(k)) settings[k] = null; continue; }
     if (Number.isNaN(n) || n < 0) errors.push(`Settings: '${key}' must be a number.`);
     else settings[k] = n;
   }

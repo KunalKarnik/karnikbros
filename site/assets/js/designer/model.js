@@ -153,7 +153,7 @@ export function optionCost(o, s) {
 // Indicative price for ONE plate. Returns { kind: 'price'|'request'|'bulk'|'oversize', ... }
 export function price(s, product, variant, cat) {
   const st = cat.settings;
-  if (s.L > st.maxLengthMm || s.B > st.maxBreadthMm) return { kind: "oversize" };
+  if ((st.maxLengthMm && s.L > st.maxLengthMm) || (st.maxBreadthMm && s.B > st.maxBreadthMm)) return { kind: "oversize" };
   if (s.qty > st.priceQuantity) return { kind: "bulk" };
   if (variant.rateUnit === "quote" || variant.rate == null) return { kind: "request" };
   const u = variant.rateUnit, area = areaIn(s, u);

@@ -166,6 +166,11 @@ function priceHint(o) {
 }
 const inr2 = (n) => "₹" + (Number.isInteger(n) ? n.toLocaleString("en-IN") : n.toFixed(2));
 
+// Stand material is the label's length stretched by the option's factor, at the label's breadth.
+const isStand = (o) => o.visual?.startsWith("stand");
+const standSize = (o, u = s.unit) => (isStand(o) && o.method === "area"
+  ? `${unitLabel(s.L * o.factor, u).replace(/ \w+$/, "")} × ${unitLabel(s.B, u)}` : "");
+
 function renderPrice() {
   const box = $("#price");
   if (!box) return;
@@ -176,7 +181,7 @@ function renderPrice() {
     for (const l of r.lines) {
       if (l.kind === "colours") lines.push(`<span>+ ${inr(l.add)} · ${t("d.extraColoursRate", { n: l.n, r: inr2(l.rate), u: unitName(l.unit) })}</span>`);
       else if (l.kind === "quote") lines.push(`<span>+ ${esc(optName(l.option))}: ${t("d.quoted").toLowerCase()}</span>`);
-      else lines.push(`<span>+ ${inr(l.add)} · ${esc(optName(l.option))}${l.option.method === "length" ? ` (${fmt(s.chain.length)} ${unitName(l.option.unit)})` : ""}</span>`);
+      else lines.push(`<span>+ ${inr(l.add)} · ${esc(optName(l.option))}${l.option.method === "length" ? ` (${fmt(s.chain.length)} ${unitName(l.option.unit)})` : ""}${standSize(l.option) ? ` (${t("d.material")} ${standSize(l.option)})` : ""}</span>`);
     }
     if (r.minApplied) lines.push(`<span>${t("d.minCharge")}</span>`);
     box.innerHTML = `<div><span class="amount">${inr(r.total)}</span><span class="per">${t("d.perPlate")}${r.hasQuote ? " " + t("d.plusQuoted") : ""}</span></div>
@@ -434,7 +439,7 @@ panel.addEventListener("input", (ev) => {
   const min = cat.settings.minSideMm;
   if (id === "L" || id === "B") {
     const oL = s.L, oB = s.B;
-    s[id] = +Math.max(min, Math.min(3000, v * unitMm())).toFixed(2);
+    s[id] = +Math.max(min, Math.min(100000, v * unitMm())).toFixed(2);
     if (s.scaleContent !== false) scaleElements(oL, oB);
     if (s.corner) s.corner = Math.min(s.corner, Math.min(s.L, s.B) / 2);
     refreshOptionHints(); refreshEditor();
@@ -594,7 +599,7 @@ function spec() {
     const sel = ch.filter((o) => o.group === g.id);
     const head = { installation: "Installation", mounting: "Mounting", backup: "Back-up", finish: "Finish", chain: "Chain" }[g.id] || g.id;
     if (g.options[0].selection === "optional") { rows.push([head, s.chain.on ? `${sel.map((o) => o.name.en).join(", ")}, ${fmt(s.chain.length)} ${chainUnit().id} (two holes at the top)` : "None"]); continue; }
-    for (const o of sel) rows.push([head, o.name.en + (o.visual === "holes" ? ` · ${s.holeCount} holes, Ø${s.holeD} mm, centre ${fmt(s.holeInset)} mm from edge` : "") + (o.method === "quote" ? " (priced in quotation)" : "")]);
+    for (const o of sel) rows.push([head, o.name.en + (isStand(o) && o.method === "area" ? ` (stand material ${standSize(o, "mm")}, ${o.factor} × label length)` : "") + (o.visual === "holes" ? ` · ${s.holeCount} holes, Ø${s.holeD} mm, centre ${fmt(s.holeInset)} mm from edge` : "") + (o.method === "quote" ? " (priced in quotation)" : "")]);
   }
   const inks = inksUsed(s);
   rows.push(["Colours", v.fullColour ? `Full colour print${inks.length ? ` (${inks.join(", ")} used in the layout)` : ""}` : inks.length ? inks.join(", ") + (inks.length > 1 ? ` (${inks.length} colours)` : "") : "Plate finish only"]);
@@ -612,7 +617,7 @@ function priceBasis(r) {
   return [`${fmtArea(r.area)} ${u(r.unit)} × ₹${r.rate} per ${u(r.unit)} = ₹${(+r.base.toFixed(2)).toLocaleString("en-IN")}`,
     ...r.lines.map((l) => l.kind === "colours" ? `+ ₹${(+l.add.toFixed(2)).toLocaleString("en-IN")} for ${l.n} extra colour(s) at ₹${l.rate} per ${u(l.unit)}`
       : l.kind === "quote" ? `+ ${l.option.name.en}: priced in quotation`
-      : `+ ₹${(+l.add.toFixed(2)).toLocaleString("en-IN")} ${l.option.name.en}`),
+      : `+ ₹${(+l.add.toFixed(2)).toLocaleString("en-IN")} ${l.option.name.en}${isStand(l.option) && l.option.method === "area" ? ` (${standSize(l.option, "mm")} at ₹${l.option.rate} per ${u(l.option.unit)})` : ""}`),
     r.minApplied ? `Minimum charge applied` : ""].filter(Boolean).join("; ") + `. Rounded to the nearest rupee. ${cat.settings.gstNote}`;
 }
 

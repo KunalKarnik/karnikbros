@@ -32,8 +32,8 @@
  ],
  "settings": {
   "priceQuantity": 1,
-  "maxLengthMm": 600,
-  "maxBreadthMm": 600,
+  "maxLengthMm": null,
+  "maxBreadthMm": null,
   "minSideMm": 10,
   "minChargeInr": null,
   "gstNote": "Prices exclude GST.",
@@ -165,7 +165,7 @@
    "method": "area",
    "rate": 6,
    "unit": "sqin",
-   "factor": 1.4,
+   "factor": 1.5,
    "default": false,
    "visual": "stand-acrylic"
   },
@@ -183,9 +183,9 @@
     "aluminium-sublimation-label"
    ],
    "method": "area",
-   "rate": 6,
+   "rate": 8,
    "unit": "sqin",
-   "factor": 1.4,
+   "factor": 1.5,
    "default": false,
    "visual": "stand-aluminium"
   },
