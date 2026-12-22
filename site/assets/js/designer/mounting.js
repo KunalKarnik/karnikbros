@@ -108,16 +108,15 @@ function installed(s, cat, product, variant, a) {
       ${hs.map(([hx, hy]) => `<circle cx="${hx}" cy="${hy}" r="2.2" fill="none" stroke="#6c7279" stroke-width="1.3"/>`).join("")}`;
   }
   if (a.mount.startsWith("stand")) {
+    // L-shaped stand: the label is stuck on the front of the back panel; the base runs behind it, out of sight.
     const acrylic = a.mount === "stand-acrylic";
-    const { w, h } = fitBox(s.L, s.B, 170, 92);
-    const x = (W - w) / 2, base = H - 40, y = base - h * 0.93;
-    const fill = acrylic ? "rgba(190,220,235,.55)" : "#c7ccd1", edge = acrylic ? "#86b4c9" : "#8d949b";
+    const { w, h } = fitBox(s.L, s.B, 170, 96);
+    const x = (W - w) / 2, base = H - 38, y = base - 3 - h * 0.95;
+    const fill = acrylic ? "rgba(190,220,235,.7)" : "#c7ccd1", edge = acrylic ? "#86b4c9" : "#8d949b";
     return `${background("desk", "bgd")}
-      <ellipse cx="${W / 2}" cy="${base + 13}" rx="${w / 2 + 16}" ry="6" fill="rgba(0,0,0,.12)"/>
-      <path d="M${x - 10} ${base + 12}L${x + w + 10} ${base + 12}L${x + w + 2} ${base}L${x - 2} ${base}Z" fill="${fill}" stroke="${edge}"/>
-      <g transform="translate(0 ${y}) scale(1 .93)" filter="drop-shadow(0 2px 2px rgba(0,0,0,.15))">${face(s, cat, pid, x, 0, w, h)}</g>
-      <rect x="${x - 3}" y="${base - 5}" width="${w + 6}" height="6" rx="1" fill="${fill}" stroke="${edge}"/>
-      ${acrylic ? `<path d="M${x - 1} ${base - 4}H${x + w * 0.4}" stroke="#fff" stroke-width="1" opacity=".9"/>` : ""}`;
+      <ellipse cx="${W / 2}" cy="${base + 1}" rx="${w / 2 + 6}" ry="3" fill="rgba(0,0,0,.16)"/>
+      <rect x="${x}" y="${base - 4}" width="${w}" height="4.5" rx="2" fill="${fill}" stroke="${edge}" stroke-width=".7"/>
+      <g transform="translate(0 ${y}) scale(1 .95)" filter="drop-shadow(0 1px 1.5px rgba(0,0,0,.18))">${face(s, cat, pid, x, 0, w, h)}</g>`;
   }
   const { w, h, k } = fitBox(s.L, s.B, 176, a.surface === "steel" ? 96 : 104);
   const x = (W - w) / 2 - (a.surface === "steel" ? 10 : 0), y = (a.surface === "panel" ? (H - 26 - h) / 2 : (H - 14 - h) / 2);
@@ -179,21 +178,27 @@ const DEFS = `<defs><linearGradient id="printfilm" x1="0" y1="0" x2="0" y2="1"><
 function side(s, product, variant, a) {
   const y0 = 22, y1 = 150;
   if (a.mount.startsWith("stand") && !a.chain) {
+    // One sheet bent into an L: back panel leaning back slightly, base behind on the desk, label on the front face.
     const acrylic = a.mount === "stand-acrylic";
-    const fill = acrylic ? "rgba(170,210,228,.75)" : "#c3c8cd", edge = acrylic ? "#6a9fb6" : "#80878e";
-    const plateW = Math.max(3.5, Math.min(8, (variant.thickness || 0.5) * 6));
-    const deg = 16, rad = deg * Math.PI / 180, len = 118, bx = 64, by = 146;
-    const tx = bx + Math.sin(rad) * len, ty = by - Math.cos(rad) * len;
+    const fill = acrylic ? "rgba(150,200,222,.9)" : "#b9bfc5", edge = acrylic ? "#5e94ab" : "#7a8188";
+    const plateW = Math.max(3, Math.min(7, (variant.thickness || 0.5) * 6));
+    const deg = 12, rad = deg * Math.PI / 180, len = 112, r = 7, th = 3.4;
+    const by = 146, yb = by - th / 2, bx = 104;
+    const baseLen = Math.max(26, Math.min(84, len * a.cut.base / Math.max(1, s.B)));
+    const tx = bx - Math.sin(rad) * len, ty = yb - Math.cos(rad) * len;
     const pf = (FINISHES[variant.finish] || FINISHES.print_board).edge;
-    return `${DEFS}<rect x="0" y="${by + 3}" width="${W}" height="${H - by - 3}" fill="#cfb38b"/>
-      <path d="M${bx - 26} ${by + 1.5}H${bx + 44}" stroke="${edge}" stroke-width="3"/>
-      <path d="M${bx} ${by}L${tx} ${ty}" stroke="${fill}" stroke-width="3.4"/><path d="M${bx} ${by}L${tx} ${ty}" stroke="${edge}" stroke-width=".6" fill="none"/>
-      <g transform="rotate(${deg} ${bx + 3} ${by})">
-        <rect x="${bx + 3}" y="${by - 104}" width="${plateW}" height="102" fill="${pf}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/>
-        <path d="M${bx + 3 + plateW + 2.5} ${by}V${by - 9}" stroke="${edge}" stroke-width="3"/>
+    const sheet = `M${bx - baseLen} ${yb}H${bx - r}Q${bx} ${yb} ${bx - Math.sin(rad) * r} ${yb - Math.cos(rad) * r}L${tx} ${ty}`;
+    const at = (d, off) => [bx - Math.sin(rad) * d + Math.cos(rad) * off, yb - Math.cos(rad) * d + Math.sin(rad) * off];
+    const [lx, ly] = at(len * 0.55, th / 2 + plateW / 2), [sx, sy] = at(len * 0.88, -th / 2);
+    return `${DEFS}<rect x="0" y="${by}" width="${W}" height="${H - by}" fill="#cfb38b"/>
+      <path d="${sheet}" fill="none" stroke="${edge}" stroke-width="${th + 1}" stroke-linejoin="round"/>
+      <path d="${sheet}" fill="none" stroke="${fill}" stroke-width="${th - 0.6}" stroke-linejoin="round"/>
+      <g transform="rotate(${-deg} ${bx} ${yb})">
+        <rect x="${bx + th / 2}" y="${yb - len + 1}" width="${plateW}" height="${len - r - 2}" fill="${pf}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/>
       </g>
-      ${callouts([{ x: tx - 1, y: ty + 6, text: optName(a, a.mount) }, { x: bx + 3 + plateW / 2 + Math.sin(rad) * 55, y: by - 55, text: plateLabel(product, variant) },
-        { x: bx + 20, y: by + 1.5, text: t("l.base", { n: +a.cut.base.toFixed(1), b: +a.cut.bend.toFixed(1) }) }, { x: bx + 52, y: by + 8, text: t("l.desk") }], 140, 30, 30)}`;
+      <path d="M${bx - baseLen} ${by + 7}V${by + 11}M${bx} ${by + 7}V${by + 11}M${bx - baseLen} ${by + 9}H${bx}" stroke="#6b5a40" stroke-width=".7"/>
+      ${callouts([{ x: sx, y: sy, text: optName(a, a.mount) }, { x: lx, y: ly, text: plateLabel(product, variant) },
+        { x: bx - baseLen / 2, y: yb, text: t("l.base", { n: +a.cut.base.toFixed(1), b: +a.cut.bend.toFixed(1) }) }, { x: bx + 24, y: by + 10, text: t("l.desk") }], 140, 34, 32)}`;
   }
   if (a.chain) {
     const layers = layerStack(s, product, variant, a, { withMount: false });
