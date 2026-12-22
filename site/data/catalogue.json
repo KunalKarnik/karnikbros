@@ -32,12 +32,15 @@
  ],
  "settings": {
   "priceQuantity": 1,
-  "maxLengthMm": 600,
-  "maxBreadthMm": 600,
+  "maxLengthMm": null,
+  "maxBreadthMm": null,
   "minSideMm": 10,
   "minChargeInr": null,
   "gstNote": "Prices exclude GST.",
-  "sqcmPerSqin": 6.4516
+  "sqcmPerSqin": 6.4516,
+  "standBaseMinMm": 40,
+  "standBendMm": 5,
+  "standBasePct": 35
  },
  "units": [
   {
@@ -162,10 +165,10 @@
     "metallic-label",
     "aluminium-sublimation-label"
    ],
-   "method": "area",
+   "method": "stand",
    "rate": 6,
    "unit": "sqin",
-   "factor": 1.4,
+   "factor": 1,
    "default": false,
    "visual": "stand-acrylic"
   },
@@ -182,10 +185,10 @@
     "metallic-label",
     "aluminium-sublimation-label"
    ],
-   "method": "area",
+   "method": "stand",
    "rate": 8,
    "unit": "sqin",
-   "factor": 1.4,
+   "factor": 1,
    "default": false,
    "visual": "stand-aluminium"
   },
