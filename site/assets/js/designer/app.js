@@ -2,7 +2,7 @@ import { t, pick, esc, inr, lang, LANGS } from "../i18n.js";
 import { initChrome } from "../common.js";
 import { CONTACT, mailto, whatsapp } from "../config.js";
 import { TEMPLATES, DEFAULT_TEMPLATE, label } from "./templates.js";
-import { FONTS, FINISHES, checkLayout, price, itemName, uid, fmt, fmtArea, inksUsed, optionGroups, chosen, optionCost, areaIn } from "./model.js";
+import { FONTS, FINISHES, checkLayout, price, itemName, uid, fmt, fmtArea, inksUsed, optionGroups, chosen, optionCost, areaIn, standCut } from "./model.js";
 import { svgMarkup, padFor, unitLabel } from "./render.js";
 import { icon, views } from "./mounting.js";
 
@@ -162,14 +162,17 @@ function priceHint(o) {
   if (o.method === "free") return t("d.noCharge");
   if (o.method === "quote") return t("d.quoted");
   if (o.method === "length") return t("d.perUnit", { p: inr2(o.rate), u: unitName(o.unit) });
-  return "+" + inr(optionCost(o, s));
+  return "+" + inr(optionCost(o, s, cat.settings));
 }
 const inr2 = (n) => "₹" + (Number.isInteger(n) ? n.toLocaleString("en-IN") : n.toFixed(2));
 
 // Stand material is the label's length stretched by the option's factor, at the label's breadth.
-const isStand = (o) => o.visual?.startsWith("stand");
-const standSize = (o, u = s.unit) => (isStand(o) && o.method === "area"
-  ? `${unitLabel(s.L * o.factor, u).replace(/ \w+$/, "")} × ${unitLabel(s.B, u)}` : "");
+const isStand = (o) => o.method === "stand";
+const standSize = (o, u = s.unit) => {
+  if (!isStand(o)) return "";
+  const c = standCut(s, cat.settings);
+  return `${unitLabel(c.w, u).replace(/ \w+$/, "")} × ${unitLabel(c.h, u)}`;
+};
 
 function renderPrice() {
   const box = $("#price");
@@ -181,7 +184,7 @@ function renderPrice() {
     for (const l of r.lines) {
       if (l.kind === "colours") lines.push(`<span>+ ${inr(l.add)} · ${t("d.extraColoursRate", { n: l.n, r: inr2(l.rate), u: unitName(l.unit) })}</span>`);
       else if (l.kind === "quote") lines.push(`<span>+ ${esc(optName(l.option))}: ${t("d.quoted").toLowerCase()}</span>`);
-      else lines.push(`<span>+ ${inr(l.add)} · ${esc(optName(l.option))}${l.option.method === "length" ? ` (${fmt(s.chain.length)} ${unitName(l.option.unit)})` : ""}${standSize(l.option) ? ` (${t("d.material")} ${standSize(l.option)})` : ""}</span>`);
+      else lines.push(`<span>+ ${inr(l.add)} · ${esc(optName(l.option))}${l.option.method === "length" ? ` (${fmt(s.chain.length)} ${unitName(l.option.unit)})` : ""}${standSize(l.option) ? ` (${t("d.cut")} ${standSize(l.option)})` : ""}</span>`);
     }
     if (r.minApplied) lines.push(`<span>${t("d.minCharge")}</span>`);
     box.innerHTML = `<div><span class="amount">${inr(r.total)}</span><span class="per">${t("d.perPlate")}${r.hasQuote ? " " + t("d.plusQuoted") : ""}</span></div>
@@ -321,6 +324,8 @@ function renderPanel() {
       <label class="field"><span>${t("d.breadth")} (${u})</span>${num("B", toUnit(s.B), `min="${toUnit(cat.settings.minSideMm)}" step="${u === "mm" ? 1 : u === "cm" ? 0.1 : 0.05}" ${fixed ? "disabled" : ""}`)}</label>
       ${v.thickness ? `<div class="field"><span>${t("d.thickness")}</span><output class="ro">${+v.thickness.toFixed(3)} mm</output></div>` : ""}
     </div>
+    ${fixed ? "" : `<div class="field"><span>${t("d.orientation")}</span><div class="seg" id="orient">
+        <button data-v="landscape" aria-pressed="${s.L >= s.B}">${t("d.landscape")}</button><button data-v="portrait" aria-pressed="${s.B > s.L}">${t("d.portrait")}</button></div></div>`}
     ${fixed ? `<p class="hint" style="margin:-4px 0 12px">${t("d.fixedSize")}</p>` : `<label class="check"><input type="checkbox" id="scale-content" ${s.scaleContent !== false ? "checked" : ""}> ${t("d.scaleContent")}</label>`}
     <div class="${s.corner ? "row" : ""}">
       <div class="field"><span>${t("d.corners")}</span><div class="seg" id="corners">
@@ -443,6 +448,7 @@ panel.addEventListener("input", (ev) => {
     if (s.scaleContent !== false) scaleElements(oL, oB);
     if (s.corner) s.corner = Math.min(s.corner, Math.min(s.L, s.B) / 2);
     refreshOptionHints(); refreshEditor();
+    panel.querySelectorAll("#orient button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === "portrait" ? s.B > s.L : s.L >= s.B));
   }
   else if (id === "chainLen") { s.chain.length = Math.max(0, Math.min(100, v)); }
   else if (id === "corner") s.corner = Math.max(0.5, Math.min(v, Math.min(s.L, s.B) / 2));
@@ -485,6 +491,15 @@ panel.addEventListener("click", (ev) => {
   if (b.dataset.add) return addItem(b.dataset.add);
   if (b.dataset.opt) { s.choices[b.closest("[data-group]").dataset.group] = b.dataset.opt; return renderPanel(); }
   if (b.dataset.chain) { s.chain.on = !s.chain.on; return renderPanel(); }
+  if (b.closest("#orient")) {
+    const want = b.dataset.v, isPortrait = s.B > s.L;
+    if ((want === "portrait") !== isPortrait && s.L !== s.B) {
+      const oL = s.L, oB = s.B;
+      s.L = oB; s.B = oL;
+      if (s.scaleContent !== false) scaleElements(oL, oB);
+    }
+    return renderPanel();
+  }
   if (b.closest("#hole-count")) { s.holeCount = +b.dataset.v; return renderPanel(); }
   if (b.closest("#corners")) { s.corner = b.dataset.v === "1" ? Math.min(3, Math.min(s.L, s.B) / 2) : 0; return renderPanel(); }
   if (b.dataset.nudge && e) {
@@ -599,7 +614,7 @@ function spec() {
     const sel = ch.filter((o) => o.group === g.id);
     const head = { installation: "Installation", mounting: "Mounting", backup: "Back-up", finish: "Finish", chain: "Chain" }[g.id] || g.id;
     if (g.options[0].selection === "optional") { rows.push([head, s.chain.on ? `${sel.map((o) => o.name.en).join(", ")}, ${fmt(s.chain.length)} ${chainUnit().id} (two holes at the top)` : "None"]); continue; }
-    for (const o of sel) rows.push([head, o.name.en + (isStand(o) && o.method === "area" ? ` (stand material ${standSize(o, "mm")}, ${o.factor} × label length)` : "") + (o.visual === "holes" ? ` · ${s.holeCount} holes, Ø${s.holeD} mm, centre ${fmt(s.holeInset)} mm from edge` : "") + (o.method === "quote" ? " (priced in quotation)" : "")]);
+    for (const o of sel) rows.push([head, o.name.en + (isStand(o) ? (() => { const c = standCut(s, cat.settings); return ` (cut ${standSize(o, "mm")}: label height ${fmt(s.B)} + ${fmt(c.bend)} mm bend + ${fmt(c.base)} mm base; stands on the ${fmt(s.L)} mm edge)`; })() : "") + (o.visual === "holes" ? ` · ${s.holeCount} holes, Ø${s.holeD} mm, centre ${fmt(s.holeInset)} mm from edge` : "") + (o.method === "quote" ? " (priced in quotation)" : "")]);
   }
   const inks = inksUsed(s);
   rows.push(["Colours", v.fullColour ? `Full colour print${inks.length ? ` (${inks.join(", ")} used in the layout)` : ""}` : inks.length ? inks.join(", ") + (inks.length > 1 ? ` (${inks.length} colours)` : "") : "Plate finish only"]);
@@ -617,7 +632,7 @@ function priceBasis(r) {
   return [`${fmtArea(r.area)} ${u(r.unit)} × ₹${r.rate} per ${u(r.unit)} = ₹${(+r.base.toFixed(2)).toLocaleString("en-IN")}`,
     ...r.lines.map((l) => l.kind === "colours" ? `+ ₹${(+l.add.toFixed(2)).toLocaleString("en-IN")} for ${l.n} extra colour(s) at ₹${l.rate} per ${u(l.unit)}`
       : l.kind === "quote" ? `+ ${l.option.name.en}: priced in quotation`
-      : `+ ₹${(+l.add.toFixed(2)).toLocaleString("en-IN")} ${l.option.name.en}${isStand(l.option) && l.option.method === "area" ? ` (${standSize(l.option, "mm")} at ₹${l.option.rate} per ${u(l.option.unit)})` : ""}`),
+      : `+ ₹${(+l.add.toFixed(2)).toLocaleString("en-IN")} ${l.option.name.en}${isStand(l.option) ? ` (cut ${standSize(l.option, "mm")} at ₹${l.option.rate} per ${u(l.option.unit)})` : ""}`),
     r.minApplied ? `Minimum charge applied` : ""].filter(Boolean).join("; ") + `. Rounded to the nearest rupee. ${cat.settings.gstNote}`;
 }
 

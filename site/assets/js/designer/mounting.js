@@ -2,7 +2,7 @@
 // and an "as installed" scene that uses the buyer's own plate face. Plus small option icons.
 // Everything is plain SVG built from the current design, so it redraws instantly.
 import { svgMarkup } from "./render.js";
-import { FINISHES } from "./model.js";
+import { FINISHES, standCut } from "./model.js";
 import { t, pick, esc } from "../i18n.js";
 
 const W = 260, H = 170;
@@ -192,7 +192,8 @@ function side(s, product, variant, a) {
         <rect x="${bx + 3}" y="${by - 104}" width="${plateW}" height="102" fill="${pf}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/>
         <path d="M${bx + 3 + plateW + 2.5} ${by}V${by - 9}" stroke="${edge}" stroke-width="3"/>
       </g>
-      ${callouts([{ x: tx - 1, y: ty + 6, text: optName(a, a.mount) }, { x: bx + 3 + plateW / 2 + Math.sin(rad) * 55, y: by - 55, text: plateLabel(product, variant) }, { x: bx + 30, y: by + 2, text: t("l.desk") }], 140, 40, 34)}`;
+      ${callouts([{ x: tx - 1, y: ty + 6, text: optName(a, a.mount) }, { x: bx + 3 + plateW / 2 + Math.sin(rad) * 55, y: by - 55, text: plateLabel(product, variant) },
+        { x: bx + 20, y: by + 1.5, text: t("l.base", { n: +a.cut.base.toFixed(1), b: +a.cut.bend.toFixed(1) }) }, { x: bx + 52, y: by + 8, text: t("l.desk") }], 140, 30, 30)}`;
   }
   if (a.chain) {
     const layers = layerStack(s, product, variant, a, { withMount: false });
@@ -237,6 +238,7 @@ function side(s, product, variant, a) {
 
 export function views(s, cat, product, variant, chosenOpts) {
   const a = analyse(s, product, variant, chosenOpts);
+  a.cut = standCut(s, cat.settings);
   const svg = (inner, title) => `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${inner}</svg>`;
   return {
     side: svg(side(s, product, variant, a), t("v.side")),

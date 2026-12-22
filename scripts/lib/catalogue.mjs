@@ -18,7 +18,7 @@ export const FINISHES = ["metallic_bs", "sublimation_aluminium", "polycarbonate_
 export const VISUALS = ["adhesive", "stand-acrylic", "stand-aluminium", "magnet-back", "magnet-double", "none", "sunboard",
   "acp", "gloss", "matt", "holes", "studs", "chain"];
 const RATE_UNITS = ["sqcm", "sqin", "quote"];
-const METHODS = ["free", "area", "length", "quote"];
+const METHODS = ["free", "area", "length", "stand", "quote"];
 const FULL = "full-colour";
 const DEFAULT_COLOURS = { black: "#111111", red: "#C62828", blue: "#1F4E9C", green: "#1E7A3C",
   "dark-green": "#1B4D2E", yellow: "#F2C200", white: "#FFFFFF" };
@@ -77,9 +77,9 @@ export async function buildCatalogue(buffer) {
 
   // Settings
   const settings = { priceQuantity: 1, maxLengthMm: 600, maxBreadthMm: 600, minSideMm: 10, minChargeInr: null,
-    gstNote: "Prices exclude GST.", sqcmPerSqin: 6.4516 };
+    gstNote: "Prices exclude GST.", sqcmPerSqin: 6.4516, standBaseMinMm: 40, standBendMm: 5, standBasePct: 35 };
   const keyMap = { price_quantity: "priceQuantity", max_length_mm: "maxLengthMm", max_breadth_mm: "maxBreadthMm",
-    min_side_mm: "minSideMm", min_charge_inr: "minChargeInr", gst_note: "gstNote", sqcm_per_sqin: "sqcmPerSqin" };
+    min_side_mm: "minSideMm", stand_base_min_mm: "standBaseMinMm", stand_bend_mm: "standBendMm", stand_base_pct: "standBasePct", min_charge_inr: "minChargeInr", gst_note: "gstNote", sqcm_per_sqin: "sqcmPerSqin" };
   for (const r of sheetRows(wb.getWorksheet("Settings"))) {
     const key = cellText(r.key), k = keyMap[key];
     if (!k) continue;
@@ -187,8 +187,8 @@ export async function buildCatalogue(buffer) {
     const method = cellText(r.pricing_method).toLowerCase() || "free";
     if (!METHODS.includes(method)) { errors.push(`${where}: pricing_method must be free, area, length or quote.`); continue; }
     const rate = num(r.rate_inr), unit = cellText(r.rate_unit).toLowerCase() || null;
-    if ((method === "area" || method === "length") && (rate == null || Number.isNaN(rate) || rate < 0)) { errors.push(`${where}: rate_inr is needed for '${id}'.`); continue; }
-    if (method === "area" && !["sqcm", "sqin"].includes(unit)) { errors.push(`${where}: rate_unit must be sqcm or sqin for area pricing.`); continue; }
+    if (["area", "length", "stand"].includes(method) && (rate == null || Number.isNaN(rate) || rate < 0)) { errors.push(`${where}: rate_inr is needed for '${id}'.`); continue; }
+    if ((method === "area" || method === "stand") && !["sqcm", "sqin"].includes(unit)) { errors.push(`${where}: rate_unit must be sqcm or sqin for area pricing.`); continue; }
     if (method === "length" && !units.some((u) => u.id === unit)) { errors.push(`${where}: rate_unit '${unit}' is not in the Units tab.`); continue; }
     const factor = num(r.area_factor);
     const appliesTo = list(r.applies_to);
@@ -197,7 +197,7 @@ export async function buildCatalogue(buffer) {
     if (!VISUALS.includes(visual)) { warnings.push(`${where}: unknown visual_key '${visual}'.`); visual = "none"; }
     options.push({
       id, name: tr(r, "option_name"), group: cellText(r.group), selection: /optional/i.test(cellText(r.selection)) ? "optional" : "single",
-      appliesTo, method, rate: method === "area" || method === "length" ? rate : null, unit: method === "free" || method === "quote" ? null : unit,
+      appliesTo, method, rate: ["area", "length", "stand"].includes(method) ? rate : null, unit: method === "free" || method === "quote" ? null : unit,
       factor: factor && !Number.isNaN(factor) ? factor : 1, default: yes(r.is_default), visual,
     });
   }

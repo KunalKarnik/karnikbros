@@ -144,7 +144,15 @@ export function chosen(s, product, variant, cat) {
   }
   return out;
 }
-export function optionCost(o, s) {
+// Stand cut size: as wide as the label, and as deep as the label's height + the moulded bend + the base.
+// The label sits on its bottom edge, so in portrait the height is the longer side.
+export function standCut(s, st = {}) {
+  const bend = st.standBendMm ?? 5, min = st.standBaseMinMm ?? 40, pct = st.standBasePct ?? 35;
+  const base = Math.max(min, (pct / 100) * s.B);
+  return { w: s.L, h: s.B + bend + base, base, bend };
+}
+export function optionCost(o, s, st) {
+  if (o.method === "stand") { const c = standCut(s, st); return o.rate * (c.w * c.h) / SQMM[o.unit]; }
   if (o.method === "area") return o.rate * areaIn(s, o.unit) * o.factor;
   if (o.method === "length") return o.rate * Math.max(0, +s.chain?.length || 0);
   return 0;
@@ -165,7 +173,7 @@ export function price(s, product, variant, cat) {
   }
   for (const o of chosen(s, product, variant, cat)) {
     if (o.method === "quote") lines.push({ kind: "quote", option: o, add: 0 });
-    else if (o.method !== "free") lines.push({ kind: "option", option: o, area: o.unit && SQMM[o.unit] ? areaIn(s, o.unit) * o.factor : null, add: optionCost(o, s) });
+    else if (o.method !== "free") lines.push({ kind: "option", option: o, area: o.unit && SQMM[o.unit] ? areaIn(s, o.unit) * o.factor : null, add: optionCost(o, s, st), cut: o.method === "stand" ? standCut(s, st) : null });
   }
   let total = Math.round(base + lines.reduce((a, l) => a + l.add, 0));
   const min = st.minChargeInr;
