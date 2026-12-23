@@ -44,6 +44,9 @@ fs.writeFileSync(path.join(fontsOut, "designer-fonts.css"), designerCss + "\n");
 const vendorOut = path.join(root, "site/assets/vendor");
 fs.mkdirSync(vendorOut, { recursive: true });
 fs.copyFileSync(path.join(nm, "jspdf/dist/jspdf.umd.min.js"), path.join(vendorOut, "jspdf.umd.min.js"));
+// HarfBuzz (text shaping for Devanagari-to-curves in the CorelDRAW artwork); loaded only when a PDF is made.
+fs.mkdirSync(path.join(vendorOut, "harfbuzz"), { recursive: true });
+for (const f of ["index.mjs", "harfbuzz.js", "harfbuzz.wasm"]) fs.copyFileSync(path.join(nm, "harfbuzzjs/dist", f), path.join(vendorOut, "harfbuzz", f));
 
 console.log("fonts:", fs.readdirSync(fontsOut).length, "files; jsPDF copied");
 

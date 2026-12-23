@@ -69,10 +69,16 @@ export async function buildCatalogue(buffer) {
   if (!ws) return { errors: ["No 'Products' tab found."], warnings };
 
   // Colours (Lists tab: colour + hex).
-  const colours = { ...DEFAULT_COLOURS };
+  const colours = { ...DEFAULT_COLOURS }, cmyk = {};
   for (const r of sheetRows(wb.getWorksheet("Lists"))) {
     const n = cellText(r.colour).toLowerCase(), h = cellText(r.hex);
     if (n && /^#[0-9a-f]{6}$/i.test(h)) colours[n] = h.toUpperCase();
+    const k = cellText(r.cmyk);
+    if (n && k) {
+      const v = k.split(/[,/ ]+/).map(Number);
+      if (v.length === 4 && v.every((x) => x >= 0 && x <= 100)) cmyk[n] = v;
+      else warnings.push(`Lists: cmyk for '${n}' should be four numbers 0-100, like 0,100,100,0.`);
+    }
   }
 
   // Settings
@@ -207,6 +213,6 @@ export async function buildCatalogue(buffer) {
 
   return {
     errors, warnings,
-    catalogue: { version: 2, families: FAMILIES, settings, units, hsn, colours, options, products: [...products.values()] },
+    catalogue: { version: 2, families: FAMILIES, settings, units, hsn, colours, cmyk, options, products: [...products.values()] },
   };
 }

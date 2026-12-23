@@ -194,11 +194,21 @@ export async function buildBrief({ s, cat, product, variant, spec, priceText, pr
     const fmtL = logoEl.file.type === "image/png" ? "PNG" : "JPEG";
     pdf.addImage(logoEl.src, fmtL, logoBox.x, logoBox.y, logoBox.w, logoBox.h, undefined, fmtL === "PNG" ? "FAST" : undefined);
   }
+  // Page 3: production artwork at 1:1 for CorelDRAW, and the same artwork as an SVG file.
+  let svgFile = null;
+  try {
+    const { buildArtwork, addArtworkPage, toSVG } = await import("./artwork.js");
+    const art = await buildArtwork(s, cat, ref);
+    await addArtworkPage(pdf, art);
+    svgFile = new File([toSVG(art)], `${ref}-artwork.svg`, { type: "image/svg+xml" });
+  } catch (err) {
+    console.warn("Production artwork not added:", err);
+  }
   const pdfFile = new File([pdf.output("blob")], `${ref}-${kind === "order" ? "order" : "preview"}.pdf`, { type: "application/pdf" });
   let logoFile = null;
   if (logoEl) {
     const ext = logoEl.file.type === "image/png" ? "png" : "jpg";
     logoFile = new File([await dataUrlToBlob(logoEl.src)], `${ref}-logo.${ext}`, { type: logoEl.file.type });
   }
-  return { ref, pdf: pdfFile, logo: logoFile };
+  return { ref, pdf: pdfFile, svg: svgFile, logo: logoFile };
 }

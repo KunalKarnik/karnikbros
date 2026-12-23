@@ -667,14 +667,15 @@ function orderMessage(ref, r, files) {
   return [
     "Hello Karnik Brothers,", "", "Please quote for this plate design.", "",
     `Ref: ${ref}`, ...spec().map(([k, v]) => `${k}: ${v}`), `Quantity: ${s.qty}`, `Price: ${priceText(r)}`, "",
-    `Attached: ${files.map((f) => f.name).join(", ")}`, "",
+    `Attached: ${files.map((f) => f.name).join(", ")}`,
+    ...(files.some((f) => f.name.endsWith(".svg")) ? ["(Page 3 of the PDF and the .svg are the 1:1 production artwork for CorelDRAW.)"] : []), "",
     ...[d.name, d.company, d.phone, d.email].filter(Boolean), ...(d.notes ? ["", d.notes] : []),
   ].join("\n");
 }
 
 function openOrder(out, r) {
   const dlg = $("#order-dialog");
-  const files = [out.pdf, out.logo].filter(Boolean);
+  const files = [out.pdf, out.svg, out.logo].filter(Boolean);
   const msg = orderMessage(out.ref, r, files);
   const subject = `Order request ${out.ref} · ${product().name.en}`;
   const canShare = !!(navigator.canShare && navigator.canShare({ files }));

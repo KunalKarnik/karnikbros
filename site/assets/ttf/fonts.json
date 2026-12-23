@@ -1,0 +1,82 @@
+{
+ "plex": {
+  "400": {
+   "latin": "plex-400-latin.ttf",
+   "deva": "plex-400-deva.ttf",
+   "ps": "IBMPlexSans-Regular",
+   "family": "IBM Plex Sans",
+   "style": "Regular",
+   "winFamily": "IBM Plex Sans",
+   "winBold": false
+  },
+  "700": {
+   "latin": "plex-700-latin.ttf",
+   "deva": "plex-700-deva.ttf",
+   "ps": "IBMPlexSans-Bold",
+   "family": "IBM Plex Sans",
+   "style": "Bold",
+   "winFamily": "IBM Plex Sans",
+   "winBold": true
+  }
+ },
+ "mukta": {
+  "400": {
+   "latin": "mukta-400-latin.ttf",
+   "deva": "mukta-400-deva.ttf",
+   "ps": "Mukta-Regular",
+   "family": "Mukta",
+   "style": "Regular",
+   "winFamily": "Mukta",
+   "winBold": false
+  },
+  "700": {
+   "latin": "mukta-700-latin.ttf",
+   "deva": "mukta-700-deva.ttf",
+   "ps": "Mukta-Bold",
+   "family": "Mukta",
+   "style": "Bold",
+   "winFamily": "Mukta",
+   "winBold": true
+  }
+ },
+ "rajdhani": {
+  "400": {
+   "latin": "rajdhani-400-latin.ttf",
+   "deva": "rajdhani-400-deva.ttf",
+   "ps": "Rajdhani-Medium",
+   "family": "Rajdhani",
+   "style": "Medium",
+   "winFamily": "Rajdhani Medium",
+   "winBold": false
+  },
+  "700": {
+   "latin": "rajdhani-700-latin.ttf",
+   "deva": "rajdhani-700-deva.ttf",
+   "ps": "Rajdhani-Bold",
+   "family": "Rajdhani",
+   "style": "Bold",
+   "winFamily": "Rajdhani",
+   "winBold": true
+  }
+ },
+ "teko": {
+  "400": {
+   "latin": "teko-400-latin.ttf",
+   "deva": "teko-400-deva.ttf",
+   "ps": "Teko-Regular",
+   "family": "Teko",
+   "style": "Regular",
+   "winFamily": "Teko",
+   "winBold": false
+  },
+  "700": {
+   "latin": "teko-700-latin.ttf",
+   "deva": "teko-700-deva.ttf",
+   "ps": "Teko-SemiBold",
+   "family": "Teko",
+   "style": "SemiBold",
+   "winFamily": "Teko SemiBold",
+   "winBold": false
+  }
+ }
+}

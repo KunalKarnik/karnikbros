@@ -176,3 +176,15 @@ Files:
 `site/vinsan/assets/js/config.js` holds the contact details: email karnikbros@gmail.com, G-75 MIDC Ambad.
 - Phone and WhatsApp are **blank on purpose**. The number found online (080 4385 1005, ext. 6128) is an IndiaMART call-forwarding line and can't take WhatsApp.
 - When Vinsan confirms a real mobile, set `phone` and `whatsapp` there. The footer number and a WhatsApp button then appear automatically.
+
+## Production artwork for CorelDRAW (X7 and later)
+
+Every PDF from the designer has a **page 3**: the plate at true size (1:1, millimetres) for production. Orders also attach the same artwork as **`<ref>-artwork.svg`**.
+
+- **Colours are CMYK** (from the `cmyk` column in the Lists tab; standard values are used if it is blank). White objects mean "no ink" (for example, wording cut out of a black bar).
+- **Cut line:** magenta hairline (0.1 mm, C0 M100 Y0 K0) around the plate and around each hole. It is not printed.
+- **English wording is editable text.** The fonts are embedded in the PDF. For the text to stay editable and match exactly, install these fonts on the CorelDRAW PC (free, from fonts.google.com, use the "static" files): **IBM Plex Sans** (Regular, Bold), **Mukta** (Regular, Bold), **Rajdhani** (Medium, Bold), **Teko** (Regular, SemiBold).
+- **Hindi/Marathi wording is converted to curves**, because CorelDRAW X7 cannot import Devanagari text correctly. Any line that contains Devanagari becomes curves; retype it in CorelDRAW if it needs changing (the wording is listed on page 2).
+- **Importing:** File → Import → choose the PDF → pick **page 3** → "Import text as: Text". For the SVG: File → Import, then check the size reads in mm.
+
+The fonts for this are built by `python3 scripts/build-ttf.py` into `site/assets/ttf/` (already in the repo). HarfBuzz (`site/assets/vendor/harfbuzz/`) shapes the Devanagari; it only loads when a PDF is made.
