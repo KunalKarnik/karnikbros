@@ -60,6 +60,16 @@ textarea { min-height: 70px; resize: vertical; }
 .items .kind { width: 22px; height: 22px; flex: 0 0 22px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 2px; font-size: 12px; font-weight: 600; color: var(--muted); background: #fff; }
 .items li button span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .items .warn { margin-left: auto; color: var(--accent); }
+.items li { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); background: #fff; }
+.items li:last-child { border-bottom: 0; }
+.items li button { border-bottom: 0; flex: 1; min-width: 0; }
+.items li:last-child button { border-bottom: 0; }
+.items .grip { flex: 0 0 34px; cursor: grab; touch-action: none; background: radial-gradient(circle, #9aa0a6 1.2px, transparent 1.6px) center/6px 6px no-repeat;
+  background-image: radial-gradient(circle, #9aa0a6 1.2px, transparent 1.6px); background-size: 6px 5px; background-position: center; background-repeat: repeat; background-clip: content-box; padding: 13px 11px; }
+.items .grip:hover { background-color: var(--surface); }
+.items.sorting, .items.sorting * { cursor: grabbing !important; user-select: none; }
+.items li.dragging { position: relative; z-index: 1; box-shadow: 0 4px 14px rgba(0,0,0,.18); outline: 1px solid var(--ink); }
+.items li.dragging button { background: var(--surface); }
 .editor { background: var(--surface); padding: 14px; margin-top: 4px; }
 .nudge { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 40px); gap: 4px; }
 .nudge button { border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 16px; }

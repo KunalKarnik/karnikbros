@@ -201,9 +201,82 @@ function syncItemList(issues = checkLayout(s)) {
   if (!ul) return;
   const bad = new Set(issues.map((i) => i.id));
   const kind = { text: "T", rect: "▭", line: "—", logo: "◩" };
-  ul.innerHTML = s.elements.filter((e) => !e.aux || e.id === selectedId || bad.has(e.id)).map((e) => `<li><button data-select="${e.id}" aria-current="${e.id === selectedId}">
-    <span class="kind">${kind[e.type]}</span><span>${esc(itemName(e, t))}</span>${bad.has(e.id) ? `<span class="warn">!</span>` : ""}</button></li>`).join("");
+  if (dragging) return;   // don't rebuild the list under the pointer
+  ul.innerHTML = visibleLayers().reverse().map((e) => `<li data-id="${e.id}"><button data-select="${e.id}" aria-current="${e.id === selectedId}">
+    <span class="kind">${kind[e.type]}</span><span class="nm">${esc(itemName(e, t))}</span>${bad.has(e.id) ? `<span class="warn">!</span>` : ""}</button>
+    <span class="grip" aria-hidden="true" title="${esc(t("d.dragLayer"))}"></span></li>`).join("");
 }
+// Layers shown in the list (helper colons and rules stay hidden unless selected or flagged), back to front.
+function visibleLayers() {
+  const bad = new Set(checkLayout(s).map((i) => i.id));
+  return s.elements.filter((e) => !e.aux || e.id === selectedId || bad.has(e.id));
+}
+// Move element `id` so it sits just in front of `behindId` (or at the very back when null).
+function placeLayer(id, behindId) {
+  const el = s.elements.find((e) => e.id === id);
+  if (!el || id === behindId) return;
+  const rest = s.elements.filter((e) => e !== el);
+  const at = behindId == null ? 0 : rest.findIndex((e) => e.id === behindId) + 1;
+  rest.splice(at, 0, el);
+  s.elements = rest;
+}
+// One step forward/back among the layers in the list.
+function stepLayer(id, dir) {
+  const vis = visibleLayers(), i = vis.findIndex((e) => e.id === id);
+  if (i < 0) return;
+  if (dir > 0 && i < vis.length - 1) placeLayer(id, vis[i + 1].id);
+  if (dir < 0 && i > 0) placeLayer(id, i - 2 >= 0 ? vis[i - 2].id : null);
+}
+
+// Drag to reorder: rows follow the pointer; on release the layer order is rewritten.
+let dragging = null;
+panel.addEventListener("pointerdown", (ev) => {
+  const li = ev.target.closest("#items li[data-id]");
+  if (!li || ev.button > 0) return;
+  const onGrip = !!ev.target.closest(".grip");
+  if (!onGrip && ev.pointerType !== "mouse") return;      // touch: drag by the grip, so the list can still scroll
+  const ul = li.parentElement;
+  dragging = { li, ul, id: li.dataset.id, y0: ev.clientY, started: false, pid: ev.pointerId, grip: onGrip };
+  if (onGrip) ev.preventDefault();
+});
+addEventListener("pointermove", (ev) => {
+  const d = dragging;
+  if (!d || ev.pointerId !== d.pid) return;
+  if (!d.started) {
+    if (Math.abs(ev.clientY - d.y0) < 5) return;
+    d.started = true;
+    d.li.classList.add("dragging"); d.ul.classList.add("sorting");
+    try { d.li.setPointerCapture?.(ev.pointerId); } catch {}
+  }
+  ev.preventDefault();
+  const r = d.ul.getBoundingClientRect();
+  if (ev.clientY < r.top + 24) d.ul.scrollTop -= 8; else if (ev.clientY > r.bottom - 24) d.ul.scrollTop += 8;
+  for (const other of d.ul.children) {
+    if (other === d.li) continue;
+    const b = other.getBoundingClientRect();
+    if (ev.clientY > b.top && ev.clientY < b.bottom) {
+      const after = ev.clientY > b.top + b.height / 2;
+      d.ul.insertBefore(d.li, after ? other.nextSibling : other);
+      break;
+    }
+  }
+}, { passive: false });
+function endLayerDrag(ev) {
+  const d = dragging;
+  if (!d || (ev && ev.pointerId !== d.pid)) return;
+  dragging = null;
+  d.li.classList.remove("dragging"); d.ul.classList.remove("sorting");
+  if (!d.started) return;
+  suppressClick = true; setTimeout(() => (suppressClick = false), 0);
+  // The list is front-first: the row below the dragged one is the layer it now sits in front of.
+  const below = d.li.nextElementSibling?.dataset.id ?? null;
+  placeLayer(d.id, below);
+  selectedId = d.id;
+  refreshEditor(); renderStage();
+}
+let suppressClick = false;
+addEventListener("pointerup", endLayerDrag);
+addEventListener("pointercancel", endLayerDrag);
 
 // ---------------------------------------------------------------- panel
 const num = (id, v, attrs = "") => `<input type="number" inputmode="decimal" id="${id}" value="${fmt(v)}" ${attrs}>`;
@@ -226,7 +299,8 @@ function editorHTML() {
       <label class="field" style="margin:0;flex:1"><span>${t("d.step")}</span><select id="e-step">${[0.5, 1, 5].map((v) => `<option ${v === step ? "selected" : ""} value="${v}">${v} mm</option>`).join("")}</select></label>
     </div>`;
   const pos = (a, b) => `<div class="row"><label class="field"><span>X (mm)</span>${num("e-" + a, e[a], 'step="0.5"')}</label><label class="field"><span>Y (mm)</span>${num("e-" + b, e[b], 'step="0.5"')}</label></div>`;
-  const tail = `<div class="btn-row"><button class="btn small ghost" id="e-dup">${t("d.duplicate")}</button><button class="btn small ghost" id="e-del">${t("d.delete")}</button></div>`;
+  const layerBtns = `<button class="btn small ghost" id="e-fwd" title="${esc(t("d.forward"))}">${t("d.forward")}</button><button class="btn small ghost" id="e-back" title="${esc(t("d.backward"))}">${t("d.backward")}</button>`;
+  const tail = `<div class="btn-row">${layerBtns}<button class="btn small ghost" id="e-dup">${t("d.duplicate")}</button><button class="btn small ghost" id="e-del">${t("d.delete")}</button></div>`;
 
   if (e.type === "text") {
     return `<div class="editor">
@@ -265,7 +339,7 @@ function editorHTML() {
     return `<div class="editor">${pos("x", "y")}
       <label class="field"><span>${t("d.width")}</span>${num("e-lw", e.w, 'step="0.5" min="2"')}</label>
       <p class="hint">${esc(e.file.name)} · ${e.file.w} × ${e.file.h} px</p>
-      ${nudge}<div class="btn-row"><button class="btn small ghost" id="e-del">${t("d.delete")}</button></div></div>`;
+      ${nudge}<div class="btn-row">${layerBtns}<button class="btn small ghost" id="e-del">${t("d.delete")}</button></div></div>`;
   }
   return "";
 }
@@ -343,6 +417,7 @@ function renderPanel() {
       <button class="btn small ghost" data-add="text">${t("d.addText")}</button><button class="btn small ghost" data-add="bar">${t("d.addBar")}</button>
       <button class="btn small ghost" data-add="box">${t("d.addBox")}</button><button class="btn small ghost" data-add="line">${t("d.addLine")}</button>
     </div>
+    <p class="hint" style="margin:0 0 6px">${t("d.layersHint")}</p>
     <ul class="items" id="items" aria-label="${t("d.items")}"></ul>
     <div id="editor">${editorHTML()}</div>
   </section>
@@ -478,6 +553,7 @@ panel.addEventListener("change", async (ev) => {
 });
 
 panel.addEventListener("click", (ev) => {
+  if (suppressClick) return;
   const b = ev.target.closest("button, li[data-select]");
   if (!b) return;
   const e = sel();
@@ -522,6 +598,7 @@ panel.addEventListener("click", (ev) => {
     if (e.type === "logo") return renderPanel();
     refreshEditor(); return renderStage();
   }
+  if ((b.id === "e-fwd" || b.id === "e-back") && e) { stepLayer(e.id, b.id === "e-fwd" ? 1 : -1); return renderStage(); }
   if (b.id === "e-dup" && e) {
     const c = { ...structuredClone(e), id: uid() }; moveBy(c, 2, 2); s.elements.push(c); selectedId = c.id; refreshEditor(); return renderStage();
   }
