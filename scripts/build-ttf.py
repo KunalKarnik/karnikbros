@@ -109,5 +109,41 @@ for key, weights in FACES.items():
         print(base, os.path.getsize(os.path.join(OUT, f"{base}-latin.ttf")) // 1024, "KB latin,",
               os.path.getsize(os.path.join(OUT, f"{base}-deva.ttf")) // 1024, "KB deva")
 
+# ------------------------------------------------------------------ look-alikes for commercial fonts
+# The website draws these free fonts (same letter widths as the real ones); the SVG names the real
+# font so CorelDRAW uses the copy installed on the production PC. They have no Devanagari: Hindi/Marathi
+# in these fonts falls back to Mukta (and becomes curves in the artwork).
+LSN = "/usr/share/fonts/truetype/liberation/"   # Liberation Sans Narrow (GPLv2 + font exception), Debian fonts-liberation
+
+def local(path):
+    return TTFont(path)
+
+EXTRA = {
+    # key: (real Windows family, look-alike family, {weight: (loader, look-alike style)})
+    "calibri": ("Calibri", "Carlito", {400: (lambda: fetch("carlito/Carlito-Regular.ttf"), "Regular"), 700: (lambda: fetch("carlito/Carlito-Bold.ttf"), "Bold")}),
+    "times": ("Times New Roman", "Tinos", {400: (lambda: fetch("tinos/Tinos-Regular.ttf"), "Regular"), 700: (lambda: fetch("tinos/Tinos-Bold.ttf"), "Bold")}),
+    "arialn": ("Arial Narrow", "Liberation Sans Narrow", {400: (lambda: local(LSN + "LiberationSansNarrow-Regular.ttf"), "Regular"), 700: (lambda: local(LSN + "LiberationSansNarrow-Bold.ttf"), "Bold")}),
+    "swiss": ("Switzerland", "Arimo", {400: (lambda: instance("arimo/Arimo[wght].ttf", 400, "Arimo", "Regular"), "Regular"), 700: (lambda: instance("arimo/Arimo[wght].ttf", 700, "Arimo", "Bold"), "Bold")}),
+    "zurich": ("Zurich Cn BT", "Archivo Narrow", {400: (lambda: instance("archivonarrow/ArchivoNarrow[wght].ttf", 400, "Archivo Narrow", "Regular"), "Regular"), 700: (lambda: instance("archivonarrow/ArchivoNarrow[wght].ttf", 700, "Archivo Narrow", "Bold"), "Bold")}),
+}
+css = []
+for key, (real, alike, weights) in EXTRA.items():
+    for w, (load, style) in weights.items():
+        base = f"{key}-{w}"
+        f = load()
+        if key in ("calibri", "times", "arialn"):
+            set_names(f, alike, style)
+        save_subset(f, LATIN, os.path.join(OUT, f"{base}-latin.ttf"), False)
+        woff = TTFont(os.path.join(OUT, f"{base}-latin.ttf")); woff.flavor = "woff2"; woff.save(os.path.join(OUT, f"{base}.woff2"))
+        manifest.setdefault(key, {})[str(w)] = {
+            "latin": f"{base}-latin.ttf", "deva": None, "devaFallback": f"mukta-{w}-deva.ttf",
+            "ps": f"{alike.replace(' ', '')}-{style}", "family": alike, "style": style,
+            "winFamily": real, "winBold": w == 700, "real": real,
+        }
+        css.append(f"@font-face{{font-family:'{alike}';font-style:normal;font-weight:{w};font-display:swap;src:url(./{base}.woff2) format('woff2')}}")
+        print(base, "->", real, os.path.getsize(os.path.join(OUT, f"{base}.woff2")) // 1024, "KB woff2")
+with open(os.path.join(OUT, "extra-fonts.css"), "w") as fh:
+    fh.write("/* Free look-alikes for commercial fonts (built by scripts/build-ttf.py). Licences: OFL (Carlito, Tinos, Arimo, Archivo Narrow), GPLv2 + font exception (Liberation Sans Narrow). */\n" + "\n".join(css) + "\n")
+
 with open(os.path.join(OUT, "fonts.json"), "w") as fh:
     json.dump(manifest, fh, indent=1)

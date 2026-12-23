@@ -2,7 +2,7 @@
 // a magenta hairline cut line, English wording as editable text (font embedded in the PDF),
 // and any line containing Devanagari converted to curves with HarfBuzz (so conjuncts are exact).
 // Loaded only when a PDF is made. Fonts: /assets/ttf (built by scripts/build-ttf.py).
-import { holes } from "./model.js";
+import { holes, FONTS } from "./model.js";
 
 const TTF = "/assets/ttf/";
 const MARGIN = 10, FOOT = 8;                       // mm around the plate; extra space below for the note
@@ -40,42 +40,57 @@ function hexToCmyk(hex) {
 let mctx;
 function advance(el) {
   mctx ??= document.createElement("canvas").getContext("2d");
-  const css = { plex: "'IBM Plex Sans',sans-serif", mukta: "'Mukta',sans-serif", rajdhani: "'Rajdhani',sans-serif", teko: "'Teko',sans-serif" }[el.font] || "'IBM Plex Sans',sans-serif";
+  const css = (FONTS[el.font] || FONTS.plex).css;
   mctx.font = `${el.bold ? 700 : 400} 100px ${css}`;
   return (mctx.measureText(el.text).width * el.size) / 100;
 }
 const startX = (el, w) => (el.align === "middle" ? el.x - w / 2 : el.align === "end" ? el.x - w : el.x);
 
-// Shape a string with HarfBuzz and return its outline as path commands in mm (y down).
-async function outline(el, face) {
+// Shape text with HarfBuzz and return its outline as path commands in mm (y down).
+// Fonts without Devanagari (the look-alikes) shape their Devanagari runs with Mukta instead.
+const DEVA_RUN = /([\u0900-\u097F\u1CD0-\u1CFF\uA8E0-\uA8FF\u200C\u200D]+(?:[\s\u0964\u0965]+[\u0900-\u097F\u1CD0-\u1CFF\uA8E0-\uA8FF\u200C\u200D]+)*)/;
+async function hbFont(file) {
   const hb = await harfbuzz();
-  const buf = await loadBin(face.deva);
-  const key = face.deva;
-  outline.fonts ??= new Map();
-  if (!outline.fonts.has(key)) {
-    const f = new hb.Face(new hb.Blob(buf));
-    outline.fonts.set(key, { face: f, font: new hb.Font(f) });
+  hbFont.cache ??= new Map();
+  if (!hbFont.cache.has(file)) {
+    const face = new hb.Face(new hb.Blob(await loadBin(file)));
+    hbFont.cache.set(file, { hb, face, font: new hb.Font(face) });
   }
-  const { face: hface, font } = outline.fonts.get(key);
+  return hbFont.cache.get(file);
+}
+async function shapeRun(text, file, size) {
+  const { hb, face, font } = await hbFont(file);
   const b = new hb.Buffer();
-  b.addText(el.text);
+  b.addText(text);
   b.guessSegmentProperties();
   hb.shape(font, b);
-  const infos = b.getGlyphInfos(), pos = b.getGlyphPositions();
-  const k = el.size / hface.upem;
+  const k = size / face.upem, infos = b.getGlyphInfos(), pos = b.getGlyphPositions();
+  const glyphs = [];
   let pen = 0;
-  const total = pos.reduce((a, p) => a + p.xAdvance, 0) * k;
-  const x0 = startX(el, total), y0 = el.y;
-  const cmds = [];
   infos.forEach((g, i) => {
-    const p = pos[i], ox = pen + p.xOffset, oy = p.yOffset;
-    for (const c of font.glyphToJson(g.codepoint)) {
-      const v = c.values, pts = [];
-      for (let j = 0; j < v.length; j += 2) pts.push(x0 + (ox + v[j]) * k, y0 - (oy + v[j + 1]) * k);
-      cmds.push({ type: c.type, pts });
-    }
+    const p = pos[i];
+    glyphs.push({ x: (pen + p.xOffset) * k, y: p.yOffset * k, cmds: font.glyphToJson(g.codepoint), k });
     pen += p.xAdvance;
   });
+  return { glyphs, width: pen * k };
+}
+async function outline(el, face) {
+  const runs = face.deva
+    ? [{ text: el.text, file: face.deva }]
+    : el.text.split(DEVA_RUN).filter(Boolean).map((t) => ({ text: t, file: DEVA.test(t) ? face.devaFallback : face.latin }));
+  const shaped = [];
+  for (const r of runs) shaped.push(await shapeRun(r.text, r.file, el.size));
+  const total = shaped.reduce((a, r) => a + r.width, 0);
+  let x = startX(el, total);
+  const cmds = [];
+  for (const r of shaped) {
+    for (const g of r.glyphs) for (const c of g.cmds) {
+      const v = c.values, pts = [];
+      for (let j = 0; j < v.length; j += 2) pts.push(x + g.x + v[j] * g.k, el.y - (g.y + v[j + 1] * g.k));
+      cmds.push({ type: c.type, pts });
+    }
+    x += r.width;
+  }
   return cmds;
 }
 

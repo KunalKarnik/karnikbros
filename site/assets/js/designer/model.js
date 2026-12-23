@@ -4,7 +4,20 @@ export const FONTS = {
   mukta: { name: "Mukta", css: "'Mukta',sans-serif" },
   rajdhani: { name: "Rajdhani", css: "'Rajdhani',sans-serif" },
   teko: { name: "Teko", css: "'Teko',sans-serif" },
+  // Commercial fonts: drawn on screen with free look-alikes that have the same letter widths;
+  // the production SVG names the real font, which is installed on the CorelDRAW PC.
+  calibri: { name: "Calibri", css: "'Carlito','Mukta',sans-serif", extra: true },
+  times: { name: "Times New Roman", css: "'Tinos','Mukta',serif", extra: true },
+  arialn: { name: "Arial Narrow", css: "'Liberation Sans Narrow','Mukta',sans-serif", extra: true },
+  swiss: { name: "Switzerland", css: "'Arimo','Mukta',sans-serif", extra: true },
+  zurich: { name: "Zurich Cn BT", css: "'Archivo Narrow','Mukta',sans-serif", extra: true },
 };
+// Make sure the fonts a design uses are loaded (the extra fonts load on demand).
+export function loadFonts(elements) {
+  const want = new Set();
+  for (const e of elements) if (e.type === "text") want.add(`${e.bold ? 700 : 400} 16px ${(FONTS[e.font] || FONTS.plex).css}`);
+  return Promise.allSettled([...want].map((f) => document.fonts.load(f, "Aaक")));
+}
 
 // Plate looks. `base` is the colour used when an item is set to "Plate (no ink)".
 // `gloss` adds a sheen; `edge` is the colour of the plate's cut edge in the side views.

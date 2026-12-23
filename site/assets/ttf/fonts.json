@@ -78,5 +78,125 @@
    "winFamily": "Teko SemiBold",
    "winBold": false
   }
+ },
+ "calibri": {
+  "400": {
+   "latin": "calibri-400-latin.ttf",
+   "deva": null,
+   "devaFallback": "mukta-400-deva.ttf",
+   "ps": "Carlito-Regular",
+   "family": "Carlito",
+   "style": "Regular",
+   "winFamily": "Calibri",
+   "winBold": false,
+   "real": "Calibri"
+  },
+  "700": {
+   "latin": "calibri-700-latin.ttf",
+   "deva": null,
+   "devaFallback": "mukta-700-deva.ttf",
+   "ps": "Carlito-Bold",
+   "family": "Carlito",
+   "style": "Bold",
+   "winFamily": "Calibri",
+   "winBold": true,
+   "real": "Calibri"
+  }
+ },
+ "times": {
+  "400": {
+   "latin": "times-400-latin.ttf",
+   "deva": null,
+   "devaFallback": "mukta-400-deva.ttf",
+   "ps": "Tinos-Regular",
+   "family": "Tinos",
+   "style": "Regular",
+   "winFamily": "Times New Roman",
+   "winBold": false,
+   "real": "Times New Roman"
+  },
+  "700": {
+   "latin": "times-700-latin.ttf",
+   "deva": null,
+   "devaFallback": "mukta-700-deva.ttf",
+   "ps": "Tinos-Bold",
+   "family": "Tinos",
+   "style": "Bold",
+   "winFamily": "Times New Roman",
+   "winBold": true,
+   "real": "Times New Roman"
+  }
+ },
+ "arialn": {
+  "400": {
+   "latin": "arialn-400-latin.ttf",
+   "deva": null,
+   "devaFallback": "mukta-400-deva.ttf",
+   "ps": "LiberationSansNarrow-Regular",
+   "family": "Liberation Sans Narrow",
+   "style": "Regular",
+   "winFamily": "Arial Narrow",
+   "winBold": false,
+   "real": "Arial Narrow"
+  },
+  "700": {
+   "latin": "arialn-700-latin.ttf",
+   "deva": null,
+   "devaFallback": "mukta-700-deva.ttf",
+   "ps": "LiberationSansNarrow-Bold",
+   "family": "Liberation Sans Narrow",
+   "style": "Bold",
+   "winFamily": "Arial Narrow",
+   "winBold": true,
+   "real": "Arial Narrow"
+  }
+ },
+ "swiss": {
+  "400": {
+   "latin": "swiss-400-latin.ttf",
+   "deva": null,
+   "devaFallback": "mukta-400-deva.ttf",
+   "ps": "Arimo-Regular",
+   "family": "Arimo",
+   "style": "Regular",
+   "winFamily": "Switzerland",
+   "winBold": false,
+   "real": "Switzerland"
+  },
+  "700": {
+   "latin": "swiss-700-latin.ttf",
+   "deva": null,
+   "devaFallback": "mukta-700-deva.ttf",
+   "ps": "Arimo-Bold",
+   "family": "Arimo",
+   "style": "Bold",
+   "winFamily": "Switzerland",
+   "winBold": true,
+   "real": "Switzerland"
+  }
+ },
+ "zurich": {
+  "400": {
+   "latin": "zurich-400-latin.ttf",
+   "deva": null,
+   "devaFallback": "mukta-400-deva.ttf",
+   "ps": "ArchivoNarrow-Regular",
+   "family": "Archivo Narrow",
+   "style": "Regular",
+   "winFamily": "Zurich Cn BT",
+   "winBold": false,
+   "real": "Zurich Cn BT"
+  },
+  "700": {
+   "latin": "zurich-700-latin.ttf",
+   "deva": null,
+   "devaFallback": "mukta-700-deva.ttf",
+   "ps": "ArchivoNarrow-Bold",
+   "family": "Archivo Narrow",
+   "style": "Bold",
+   "winFamily": "Zurich Cn BT",
+   "winBold": true,
+   "real": "Zurich Cn BT"
+  }
  }
 }

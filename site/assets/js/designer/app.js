@@ -2,7 +2,7 @@ import { t, pick, esc, inr, lang, LANGS } from "../i18n.js";
 import { initChrome } from "../common.js";
 import { CONTACT, mailto, whatsapp } from "../config.js";
 import { TEMPLATES, DEFAULT_TEMPLATE, label } from "./templates.js";
-import { FONTS, FINISHES, checkLayout, price, itemName, uid, fmt, fmtArea, inksUsed, optionGroups, chosen, optionCost, areaIn, standCut } from "./model.js";
+import { FONTS, loadFonts, FINISHES, checkLayout, price, itemName, uid, fmt, fmtArea, inksUsed, optionGroups, chosen, optionCost, areaIn, standCut } from "./model.js";
 import { svgMarkup, padFor, unitLabel } from "./render.js";
 import { icon, views } from "./mounting.js";
 
@@ -641,6 +641,7 @@ async function makeBrief(kind, btn) {
   btn.disabled = true; btn.textContent = t("d.preparing");
   try {
     const { buildBrief } = await import("./brief.js");
+    await loadFonts(s.elements);
     const r = price(s, product(), variant(), cat);
     const v = views(s, cat, product(), variant(), picked());
     const out = await buildBrief({ s, cat, product: product(), variant: variant(), spec: spec(), priceText: priceText(r), priceBasis: priceBasis(r),
@@ -714,7 +715,7 @@ document.addEventListener("langchange", () => { if (cat) { setPlateLang(lang());
 
 async function boot() {
   cat = await (await fetch("/data/catalogue.json")).json();
-  const fontLoads = Object.values(FONTS).flatMap((f) => [400, 700].map((w) => document.fonts.load(`${w} 16px ${f.css}`, "Aaक")));
+  const fontLoads = Object.values(FONTS).filter((f) => !f.extra).flatMap((f) => [400, 700].map((w) => document.fonts.load(`${w} 16px ${f.css}`, "Aaक")));
   await Promise.race([Promise.allSettled(fontLoads), new Promise((r) => setTimeout(r, 2500))]);
 
   const q = new URLSearchParams(location.search);
@@ -727,5 +728,8 @@ async function boot() {
   fitSize();
   renderPanel();
   document.fonts.ready.then(() => renderStage());
+  // Fonts that load later (look-alikes picked by the user) change text widths: redraw when they arrive.
+  document.fonts.addEventListener("loadingdone", () => renderStage());
+  loadFonts(s.elements);
 }
 boot().catch((e) => { console.error(e); panel.innerHTML = `<p class="loading">The designer could not load. Please refresh.</p>`; });

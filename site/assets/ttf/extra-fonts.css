@@ -1,0 +1,11 @@
+/* Free look-alikes for commercial fonts (built by scripts/build-ttf.py). Licences: OFL (Carlito, Tinos, Arimo, Archivo Narrow), GPLv2 + font exception (Liberation Sans Narrow). */
+@font-face{font-family:'Carlito';font-style:normal;font-weight:400;font-display:swap;src:url(./calibri-400.woff2) format('woff2')}
+@font-face{font-family:'Carlito';font-style:normal;font-weight:700;font-display:swap;src:url(./calibri-700.woff2) format('woff2')}
+@font-face{font-family:'Tinos';font-style:normal;font-weight:400;font-display:swap;src:url(./times-400.woff2) format('woff2')}
+@font-face{font-family:'Tinos';font-style:normal;font-weight:700;font-display:swap;src:url(./times-700.woff2) format('woff2')}
+@font-face{font-family:'Liberation Sans Narrow';font-style:normal;font-weight:400;font-display:swap;src:url(./arialn-400.woff2) format('woff2')}
+@font-face{font-family:'Liberation Sans Narrow';font-style:normal;font-weight:700;font-display:swap;src:url(./arialn-700.woff2) format('woff2')}
+@font-face{font-family:'Arimo';font-style:normal;font-weight:400;font-display:swap;src:url(./swiss-400.woff2) format('woff2')}
+@font-face{font-family:'Arimo';font-style:normal;font-weight:700;font-display:swap;src:url(./swiss-700.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-style:normal;font-weight:400;font-display:swap;src:url(./zurich-400.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-style:normal;font-weight:700;font-display:swap;src:url(./zurich-700.woff2) format('woff2')}
