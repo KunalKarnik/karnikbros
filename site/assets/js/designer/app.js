@@ -1,4 +1,4 @@
-import { t, pick, esc, inr, lang, LANGS } from "../i18n.js";
+import { t, tIn, pick, esc, inr, lang, LANGS } from "../i18n.js";
 import { initChrome } from "../common.js";
 import { CONTACT, mailto, whatsapp } from "../config.js";
 import { TEMPLATES, DEFAULT_TEMPLATE, label } from "./templates.js";
@@ -35,7 +35,7 @@ function applyTemplate(id, keepSize = false) {
   if (!keepSize) { s.L = tpl.size.L; s.B = tpl.size.B; }
   s.corner = tpl.corners;
   if (/^holes-(\d)/.test(tpl.mounting)) s.holeCount = +tpl.mounting.slice(6);
-  s.elements = tpl.build().map((e) => ({ ...e, id: uid(), text: e.key ? label(e.key, s.plateLang) : e.text }));
+  s.elements = tpl.build().map((e) => ({ ...e, id: uid(), ...(e.type === "text" ? { lang: s.plateLang, text: e.key ? label(e.key, s.plateLang) : e.text } : {}) }));
   fitSize(); fitColours();
   selectedId = null;
 }
@@ -304,10 +304,10 @@ function editorHTML() {
 
   if (e.type === "text") {
     return `<div class="editor">
-      <label class="field"><span>${t("d.text")}</span><input type="text" id="e-text" value="${esc(e.text)}" lang="${s.plateLang}"></label>
+      <label class="field"><span>${t("d.text")}</span><input type="text" id="e-text" value="${esc(e.text)}" lang="${e.lang || s.plateLang}"></label>
       <div class="row">
         <label class="field"><span>${t("d.font")}</span><select id="e-font">${Object.entries(FONTS).map(([k, f]) => `<option value="${k}" ${k === e.font ? "selected" : ""}>${f.name}</option>`).join("")}</select></label>
-        <label class="field"><span>${t("d.plateLang")}</span><select id="plate-lang">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${k === s.plateLang ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+        <label class="field"><span>${t("d.textLang")}</span><select id="e-lang">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${k === (e.lang || s.plateLang) ? "selected" : ""}>${v}</option>`).join("")}</select></label>
       </div>
       <div class="row">
         <label class="field"><span>${t("d.textSize")}</span>${num("e-size", e.size, 'step="0.5" min="1"')}</label>
@@ -388,6 +388,8 @@ function renderPanel() {
     <h2>${t("d.template")}</h2>
     <div class="chips tiles">${TEMPLATES.map((x) => `<button class="chip" data-template="${x.id}" aria-pressed="${s.templateId === x.id}">${esc(x.name[L10N[lang()]])}</button>`).join("")}
       <button class="chip" data-template="" aria-pressed="${s.templateId === ""}">${t("d.blank")}</button></div>
+    <label class="field" style="margin:14px 0 4px"><span>${t("d.tplLang")}</span><select id="plate-lang">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${k === s.plateLang ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+    <p class="hint" style="margin:0">${t("d.tplLangHint")}</p>
   </section>
 
   <section class="sec">
@@ -494,7 +496,7 @@ function addItem(kind) {
   const ink = palette()[0];
   const cx = s.L / 2, cy = s.B / 2;
   let e;
-  if (kind === "text") e = { type: "text", text: t("d.newText"), x: cx, y: cy, size: Math.max(3, +(s.B * 0.1).toFixed(1)), font: "plex", bold: false, align: "middle", colour: ink };
+  if (kind === "text") e = { type: "text", lang: s.plateLang, text: tIn(s.plateLang, "d.newText"), x: cx, y: cy, size: Math.max(3, +(s.B * 0.1).toFixed(1)), font: "plex", bold: false, align: "middle", colour: ink };
   if (kind === "bar") e = { type: "rect", x: 3, y: 3, w: s.L - 6, h: +(s.B * 0.18).toFixed(1), fill: ink, stroke: null, sw: 0.5 };
   if (kind === "box") e = { type: "rect", x: 3, y: 3, w: s.L - 6, h: s.B - 6, fill: null, stroke: ink, sw: 0.5 };
   if (kind === "line") e = { type: "line", x1: 6, y1: cy, x2: s.L - 6, y2: cy, sw: 0.4, colour: ink };
@@ -505,9 +507,16 @@ function addItem(kind) {
   refreshEditor(); renderStage();
 }
 
+// Template language: re-labels every untouched template label (and sets the language for new text).
 function setPlateLang(l) {
   s.plateLang = l;
-  for (const e of s.elements) if (e.type === "text" && e.key && !e.edited) e.text = label(e.key, l);
+  for (const e of s.elements) if (e.type === "text" && e.key && !e.edited) { e.lang = l; e.text = label(e.key, l); }
+  refreshEditor(); renderStage();
+}
+// One text's language: translates it if it is an untouched template label, otherwise just tags it.
+function setTextLang(e, l) {
+  e.lang = l;
+  if (e.key && !e.edited) e.text = label(e.key, l);
   refreshEditor(); renderStage();
 }
 
@@ -548,6 +557,7 @@ panel.addEventListener("change", async (ev) => {
   if (id === "holeD") { s.holeD = +el.value; return renderStage(); }
   if (id === "e-font" && e) { e.font = el.value; return renderStage(); }
   if (id === "plate-lang") return setPlateLang(el.value);
+  if (id === "e-lang" && e) return setTextLang(e, el.value);
   if (id === "e-step") { step = +el.value; return; }
   if (id === "logo-file" && el.files[0]) return addLogo(el.files[0]);
 });
@@ -788,7 +798,8 @@ function openOrder(out, r) {
 }
 
 // ---------------------------------------------------------------- boot
-document.addEventListener("langchange", () => { if (cat) { setPlateLang(lang()); renderPanel(); } });
+// The website language only changes the interface; the plate's wording keeps its own languages.
+document.addEventListener("langchange", () => { if (cat) renderPanel(); });
 
 async function boot() {
   cat = await (await fetch("/data/catalogue.json")).json();
@@ -800,7 +811,10 @@ async function boot() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(STORE)); } catch {}
   const valid = (d) => d && d.v === 2 && designProducts().some((p) => p.id === d.productId && p.variants.some((v) => v.id === d.variantId && v.designer));
-  if (valid(saved) && (!want || want === saved.productId)) s = saved;
+  if (valid(saved) && (!want || want === saved.productId)) {
+    s = saved;
+    for (const e of s.elements) if (e.type === "text" && !e.lang) e.lang = s.plateLang;   // designs saved before per-text languages
+  }
   else newDesign(want, q.get("variant"));
   fitSize();
   renderPanel();

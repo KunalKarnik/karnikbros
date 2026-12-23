@@ -117,7 +117,7 @@ export async function buildBrief({ s, cat, product, variant, spec, priceText, pr
   const nIssues = issues.length + (colourIssue ? 1 : 0);
   let y = rows(x, [
     ...spec,
-    ["Plate language", LANGS[s.plateLang] || "English"],
+    ["Plate language", [...new Set(s.elements.filter((e) => e.type === "text" && e.text?.trim()).map((e) => ({ en: "English", hi: "Hindi", mr: "Marathi" })[e.lang || s.plateLang] || "English"))].join(", ") || "English"],
     ["Quantity", String(s.qty)],
     ["Indicative price", priceText, { bold: true }],
     ["Price basis", priceBasis, { color: MUTED }],

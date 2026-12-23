@@ -78,6 +78,9 @@ const S = {
   "d.text": ["Text", "टेक्स्ट", "मजकूर"],
   "d.font": ["Font", "फ़ॉन्ट", "फॉन्ट"],
   "d.plateLang": ["Plate language", "प्लेट की भाषा", "प्लेटची भाषा"],
+  "d.textLang": ["Language of this text", "इस टेक्स्ट की भाषा", "या मजकुराची भाषा"],
+  "d.tplLang": ["Template wording in", "टेम्पलेट का लेखन", "टेम्पलेटचा मजकूर"],
+  "d.tplLangHint": ["Sets the language of the template's labels and of new text. Each text can then be changed on its own.", "टेम्पलेट के लेबल और नए टेक्स्ट की भाषा। हर टेक्स्ट की भाषा अलग से भी बदली जा सकती है।", "टेम्पलेटची लेबल व नवीन मजकुराची भाषा. प्रत्येक मजकुराची भाषा स्वतंत्रपणेही बदलता येते."],
   "d.textSize": ["Size (mm)", "आकार (mm)", "आकार (mm)"],
   "d.bold": ["Bold", "बोल्ड", "ठळक"],
   "d.regular": ["Regular", "सामान्य", "साधा"],
@@ -233,6 +236,13 @@ try { current = localStorage.getItem("kb-lang") || "en"; } catch {}
 if (!IDX[current] && current !== "en") current = "en";
 
 export const lang = () => current;
+// Translate into a given language (used for plate wording, which has its own language).
+export const tIn = (l, key, vars = {}) => {
+  const row = S[key];
+  let s = row ? (row[IDX[l]] || row[0]) : key;
+  for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
+  return s;
+};
 export function t(key, vars = {}) {
   const row = S[key];
   let s = row ? (row[IDX[current]] || row[0]) : key;
