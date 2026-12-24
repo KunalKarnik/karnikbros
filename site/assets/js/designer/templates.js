@@ -90,7 +90,7 @@ export const TEMPLATES = [
     ],
   },
   {
-    id: "maintenance", name: ["Preventive / under maintenance label", "निवारक / अंडर मेंटेनेंस लेबल", "प्रतिबंधात्मक / देखभालीखाली लेबल"],
+    id: "maintenance", name: ["Maintenance status label", "मेंटेनेंस स्थिति लेबल", "देखभाल स्थिती लेबल"],
     size: { L: 100, B: 55 }, corners: 2, mounting: "adhesive-standard",
     build: () => [
       rect(2, 2, 96, 51, { sw: 0.4 }),
@@ -102,7 +102,7 @@ export const TEMPLATES = [
     ],
   },
   {
-    id: "equipment-id", name: ["Process equipment ID label", "प्रोसेस उपकरण पहचान लेबल", "प्रक्रिया उपकरण ओळख लेबल"],
+    id: "equipment-id", name: ["Machine / equipment ID label", "मशीन / उपकरण पहचान लेबल", "मशीन / उपकरण ओळख लेबल"],
     size: { L: 150, B: 75 }, corners: 3, mounting: "holes-4",
     build: () => [
       rect(9, 3, 132, 69, { sw: 0.5 }),
@@ -117,7 +117,7 @@ export const TEMPLATES = [
     ],
   },
   {
-    id: "room", name: ["Room label", "कक्ष लेबल", "खोली लेबल"],
+    id: "room", name: ["Room name label", "कमरे के नाम का लेबल", "खोलीच्या नावाचे लेबल"],
     size: { L: 290, B: 150 }, corners: 4, mounting: "holes-2",
     build: () => [
       rect(20, 20, 250, 110, { sw: 1.2 }),
