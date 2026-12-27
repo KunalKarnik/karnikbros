@@ -1,0 +1,41 @@
+/* Products page: group tabs, then one product per card. */
+.tabs { position: sticky; top: 64px; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tabs .wrap { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-top: 10px; padding-bottom: 10px; }
+.tabs .wrap::-webkit-scrollbar { display: none; }
+.tabs a { flex: 0 0 auto; padding: 7px 14px; border-radius: 99px; text-decoration: none; font-size: 14px; color: var(--muted); border: 1px solid transparent; white-space: nowrap; }
+.tabs a:hover { color: var(--ink); border-color: var(--line); }
+.tabs a[aria-current] { background: var(--ink); color: #fff; }
+@media (max-width: 720px) { .tabs { top: 56px; } }
+
+.phead { padding: clamp(40px, 7vh, 72px) 0 clamp(24px, 4vh, 40px); }
+.phead h1 { font-size: clamp(32px, 4.4vw, 54px); letter-spacing: -0.03em; line-height: 1.08; font-weight: 600; margin: 0 0 12px; }
+.phead p:last-child { color: var(--muted); font-size: 18px; max-width: 56ch; margin: 0; }
+
+.pcard { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(28px, 5vh, 56px) 0; border-top: 1px solid var(--line);
+  min-height: min(78vh, 640px); }
+.pcard.flip .pimg { order: 2; }
+.pimg { aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--surface); display: grid; place-items: center; }
+.pimg img { width: 100%; height: 100%; object-fit: cover; }
+.pimg .art { width: 55%; height: 55%; }
+.ptext h2 { font-size: clamp(26px, 2.8vw, 36px); letter-spacing: -0.02em; line-height: 1.12; font-weight: 600; margin: 0 0 12px; }
+.pnote { color: var(--muted); font-size: 17px; margin: 0 0 18px; max-width: 48ch; }
+.pprice { font-size: 20px; font-weight: 600; margin: 0 0 14px; }
+.pprice span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.ptax { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+.pvars { margin: 0 0 22px; border-top: 1px solid var(--line); }
+.pvars summary { cursor: pointer; padding: 10px 0; font-size: 14px; font-weight: 600; }
+.pvars ul { list-style: none; margin: 0; padding: 0; }
+.pvars li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.pvars li span { display: flex; flex-direction: column; }
+.pvars small { color: var(--muted); font-size: 12.5px; }
+.pvars b { font-weight: 600; white-space: nowrap; }
+.pnext { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 32px 0 72px; border-top: 1px solid var(--ink); text-decoration: none; color: var(--ink); }
+.pnext span { color: var(--muted); font-size: 14px; }
+.pnext strong { font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; }
+.pnext:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) {
+  .pcard, .pcard.flip { grid-template-columns: 1fr; min-height: 0; }
+  .pcard.flip .pimg { order: 0; }
+  .pcard .btn-row .btn { flex: 1 1 auto; }
+}
