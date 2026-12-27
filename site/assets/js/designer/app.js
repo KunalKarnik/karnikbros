@@ -375,7 +375,7 @@ function renderPanel() {
   derive();
   panel.innerHTML = `
   <section class="sec">
-    <a href="/" class="hint" style="text-decoration:none">${t("d.back")}</a>
+    <a href="/products" class="hint" style="text-decoration:none">${t("d.back")}</a>
     <label class="field" style="margin-top:14px"><span>${t("d.product")}</span>
       <select id="product">${designProducts().map((x) => `<option value="${x.id}" ${x.id === p.id ? "selected" : ""}>${esc(pick(x.name))}</option>`).join("")}</select></label>
     ${vs.length > 1 ? `<label class="field"><span>${t("d.variant")}</span>
