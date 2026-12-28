@@ -230,7 +230,7 @@
     "aluminium-sublimation-label"
    ],
    "method": "stand",
-   "rate": 8,
+   "rate": 6.5,
    "unit": "sqin",
    "factor": 1,
    "default": false,
