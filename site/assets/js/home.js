@@ -61,6 +61,7 @@ const PLATES = [
 ];
 const PLATE_MS = 1800, LIT_MS = 1900, SLIDE_MS = 4500;
 let workTimer = 0, plateTimer = 0;
+const IMG_V = 3;
 
 // Draws the designer plates into the designer slide (needs the catalogue for finishes and colours).
 async function drawPlates(box) {
@@ -80,7 +81,9 @@ async function drawPlates(box) {
 
 function workPhotos() {
   const box = document.getElementById("work"), cap = document.getElementById("work-cap");
-  const src = (n) => `src="/img/work/${n}-640.webp" srcset="/img/work/${n}-640.webp 480w, /img/work/${n}.webp 825w" sizes="(max-width: 860px) 92vw, 44vw"`;
+  // IMG_V: bump when photos change, so no browser keeps an old or missing copy.
+  const u = (n) => `/img/work/${n}.webp?v=${IMG_V}`;
+  const src = (n) => `src="${u(n + "-640")}" srcset="${u(n + "-640")} 480w, ${u(n)} 825w" sizes="(max-width: 860px) 92vw, 44vw"`;
   const capOf = (w) => w.designer ? t("h2.made") : tr(w.cap);
   let i = 0, plateI = 0;
   const slide = (w, j) => {
@@ -91,7 +94,7 @@ function workPhotos() {
       `<img class="ph${k === 0 ? " now" : ""}" ${src(n)} alt="${esc(tr(w.caps[k]))}" width="480" height="640" loading="lazy" decoding="async">`).join("")}</a>`;
     const still = `<img class="ph" ${src(w.img)} alt="${esc(tr(w.cap))}" width="480" height="640"${j === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
     const media = w.video && !reduce
-      ? `<video class="ph" muted playsinline loop preload="none" poster="/img/work/${w.img}-640.webp" aria-label="${esc(tr(w.cap))}">
+      ? `<video class="ph" muted playsinline loop preload="none" poster="/img/work/${w.img}-640.webp?v=${IMG_V}" aria-label="${esc(tr(w.cap))}">
            <source src="/img/work/${w.video}.webm" type="video/webm"><source src="/img/work/${w.video}.mp4" type="video/mp4"></video>`
       : still;
     return `<a class="shot${w.wide ? " wide" : ""}${on ? " on" : ""}" href="/products?s=${w.sign}" ${attrs}>
@@ -147,6 +150,17 @@ function workPhotos() {
   };
   draw();
   document.addEventListener("langchange", draw);
+  // If a photo fails (e.g. opened during a deploy), try it once more after a moment, bypassing caches.
+  box.addEventListener("error", (e) => {
+    const im = e.target;
+    if (im.tagName !== "IMG" || im.dataset.retry) return;
+    im.dataset.retry = "1";
+    setTimeout(() => {
+      const bust = "&r=" + Date.now();
+      im.srcset = im.srcset.replace(/\.webp\?v=\d+/g, (m) => m + bust);
+      im.src = im.src + bust;
+    }, 3000);
+  }, true);
   catP.then(() => { const pb = document.getElementById("hero-plates"); if (pb) drawPlates(pb).catch((e) => console.warn("plates", e)); });
   box.addEventListener("click", (e) => { const b = e.target.closest(".dots button"); if (b) { e.preventDefault(); go(+b.dataset.j); restart(); } });
   // Swipe on phones.
