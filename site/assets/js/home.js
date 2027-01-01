@@ -38,6 +38,12 @@ function clients() {
 const WORK = [
   { img: "led-letters", sign: "signboards", cap: ["Lit 3D letters on a building front", "बिल्डिंग पर रोशनी वाले 3D अक्षर", "इमारतीवर प्रकाशित 3D अक्षरे"] },
   { designer: true },
+  { lit: ["lit-s-red", "lit-t-halo", "lit-b-white", "lit-runwal-box"], sign: "signboards",
+    cap: ["Lit letters and light boxes, switched on", "रोशनी वाले अक्षर और लाइट बॉक्स, चालू", "प्रकाशित अक्षरे व लाइट बॉक्स, चालू"],
+    caps: [["Face-lit red letter", "सामने से रोशन लाल अक्षर", "समोरून प्रकाशित लाल अक्षर"],
+      ["Gold letter with a glowing edge", "चमकते किनारे वाला गोल्ड अक्षर", "चमकत्या कडेचे गोल्ड अक्षर"],
+      ["White face-lit letter", "सामने से रोशन सफ़ेद अक्षर", "समोरून प्रकाशित पांढरे अक्षर"],
+      ["Printed light box sign", "प्रिंटेड लाइट बॉक्स साइन", "प्रिंटेड लाइट बॉक्स साइन"]] },
   { img: "status-label-stand", sign: "metallic", cap: ["Instrument status label on an acrylic stand", "ऐक्रेलिक स्टैंड पर इंस्ट्रूमेंट स्टेटस लेबल", "ॲक्रेलिक स्टँडवर इन्स्ट्रुमेंट स्टेटस लेबल"] },
   { img: "glow-refuge-sign", sign: "glow", cap: ["Glow-in-the-dark refuge area sign, lights on and off", "अंधेरे में चमकने वाला रेफ्यूज एरिया साइन", "अंधारात चमकणारा रिफ्यूज एरिया साइन"] },
   { img: "meeting-room-slider", sign: "signboards", cap: ["Meeting room sign with a Vacant / Occupied slider", "खाली / व्यस्त स्लाइडर वाला मीटिंग रूम साइन", "रिकामी / व्यस्त स्लायडरसह मीटिंग रूम साइन"] },
@@ -52,7 +58,7 @@ const PLATES = [
   { tpl: "status-board", finish: "aluminium_etched", product: "aluminium-nameplate" },
   { tpl: "room", finish: "vinyl_print", product: "vinyl-uv" },
 ];
-const PLATE_MS = 1800, SLIDE_MS = 4500;
+const PLATE_MS = 1800, LIT_MS = 1900, SLIDE_MS = 4500;
 let workTimer = 0, plateTimer = 0;
 
 // Draws the designer plates into the designer slide (needs the catalogue for finishes and colours).
@@ -79,6 +85,9 @@ function workPhotos() {
   const slide = (w, j) => {
     const on = j === i, attrs = `role="group" aria-roledescription="slide" aria-label="${j + 1} / ${WORK.length}: ${esc(capOf(w))}"${on ? "" : ' tabindex="-1" aria-hidden="true"'}`;
     if (w.designer) return `<a class="shot designer${on ? " on" : ""}" href="/design" ${attrs}><div class="plates" id="hero-plates"></div></a>`;
+    // Lit signs: each photo "switches on" in turn.
+    if (w.lit) return `<a class="shot lit${on ? " on" : ""}" href="/products?s=${w.sign}" ${attrs}>${w.lit.map((n, k) =>
+      `<img class="ph${k === 0 ? " now" : ""}" ${src(n)} alt="${esc(tr(w.caps[k]))}" width="480" height="640" loading="lazy" decoding="async">`).join("")}</a>`;
     const still = `<img class="ph" ${src(w.img)} alt="${esc(tr(w.cap))}" width="480" height="640"${j === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
     const media = w.video && !reduce
       ? `<video class="ph" muted playsinline loop preload="none" poster="/img/work/${w.img}-640.webp" aria-label="${esc(tr(w.cap))}">
@@ -107,6 +116,18 @@ function workPhotos() {
       if (v.closest(".shot").classList.contains("on")) { v.preload = "auto"; v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
     });
     clearInterval(plateTimer);
+    const lit = box.querySelector(".shot.lit");
+    if (lit) {
+      const imgs = lit.querySelectorAll("img"); let k = 0;
+      imgs.forEach((im, m) => im.classList.toggle("now", m === 0));
+      if (WORK[i].lit) {
+        // Restart the switch-on animation on the first photo.
+        imgs[0].classList.remove("now"); void imgs[0].offsetWidth; imgs[0].classList.add("now");
+        if (!reduce) plateTimer = setInterval(() => {
+          imgs[k].classList.remove("now"); k = (k + 1) % imgs.length; imgs[k].classList.add("now");
+        }, LIT_MS);
+      }
+    }
     if (WORK[i].designer && !reduce) {
       plateTimer = setInterval(() => {
         const svgs = box.querySelectorAll("#hero-plates svg"); if (!svgs.length) return;
@@ -141,7 +162,7 @@ function workPhotos() {
   box.addEventListener("focusin", () => { paused = true; });
   box.addEventListener("focusout", () => { paused = false; });
   // The designer slide stays long enough to show every plate once.
-  const dwell = () => WORK[i].designer ? PLATE_MS * PLATES.length : SLIDE_MS;
+  const dwell = () => WORK[i].designer ? PLATE_MS * PLATES.length : WORK[i].lit ? LIT_MS * WORK[i].lit.length : SLIDE_MS;
   const restart = () => {
     clearTimeout(workTimer);
     if (reduce) return;
