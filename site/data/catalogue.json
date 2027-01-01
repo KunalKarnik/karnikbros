@@ -1598,6 +1598,47 @@
    ]
   },
   {
+   "id": "acrylic-stands",
+   "family": "frames",
+   "designer": false,
+   "name": {
+    "en": "Acrylic stands",
+    "hi": "एक्रिलिक स्टैंड",
+    "mr": "ॲक्रेलिक स्टँड"
+   },
+   "images": [
+    "photo-acrylic-stands.webp"
+   ],
+   "variants": [
+    {
+     "id": "standard",
+     "name": "As per your need",
+     "designer": false,
+     "finish": "acrylic_sandwich",
+     "thickness": null,
+     "fixed": null,
+     "print": "As specified",
+     "hsn": "3926",
+     "gst": 18,
+     "rate": null,
+     "rateUnit": "quote",
+     "extraColourRate": 0,
+     "includedColours": 1,
+     "maxColours": null,
+     "groups": [],
+     "fullColour": false,
+     "colours": [
+      "black"
+     ],
+     "note": {
+      "en": "Table and desk stands in clear, black or white acrylic, made to the size of your label, sign or certificate.",
+      "hi": "आपके लेबल, साइन या प्रमाणपत्र के आकार में बने पारदर्शी, काले या सफ़ेद एक्रिलिक के टेबल और डेस्क स्टैंड।",
+      "mr": "तुमच्या लेबल, फलक किंवा प्रमाणपत्राच्या आकारात बनवलेले पारदर्शक, काळे किंवा पांढरे ॲक्रेलिकचे टेबल व डेस्क स्टँड."
+     }
+    }
+   ]
+  },
+  {
    "id": "outdoor-led-sign",
    "family": "frames",
    "designer": false,
