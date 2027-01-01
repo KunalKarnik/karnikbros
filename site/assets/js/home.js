@@ -5,6 +5,7 @@ import { t, esc, lang } from "./i18n.js";
 import { initChrome } from "./common.js";
 import { SIGNS, MORE, CLIENTS, productsFor } from "./signs.js";
 import { enrich, photo } from "./extras.js";
+import { cover } from "./pack-art.js";
 import { art } from "./art.js";
 import { mountNav } from "./nav.js";
 import { buildIndex, mountSearch, searchBox } from "./search.js";
@@ -268,3 +269,20 @@ catP.then((c) => {
   signpost();
   
 });
+
+// ------------------------------------------------------------------ ready packs band
+const packsP = fetch("/data/packs.json").then((r) => r.json()).catch(() => null);
+function packsBand() {
+  packsP.then((d) => {
+    const ul = document.getElementById("home-packs"), all = document.getElementById("home-packs-all");
+    if (!d || !ul) { document.querySelector(".packs-band")?.remove(); return; }
+    const pk = (o) => (o && (o[lang()] || o.en)) || "";
+    ul.innerHTML = d.packs.slice(0, 4).map((p) => `
+      <li><a class="pk-card" href="/packs?p=${p.id}">${cover(p)}
+        <span class="pk-for">${esc(pk(p.for))}</span><strong>${esc(pk(p.name))}</strong>
+        <span class="pk-go">${t("pk.build")} →</span></a></li>`).join("");
+    all.textContent = `${t("h2.packsAll", { n: d.packs.length })} →`;
+  });
+}
+packsBand();
+document.addEventListener("langchange", packsBand);

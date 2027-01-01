@@ -208,3 +208,23 @@ show whole over a blurred copy instead of being cropped. When you replace a phot
 
 Sections (the signs on the home page) and which products sit under each are in `site/assets/js/signs.js`;
 `cover` there is the photo shown beside the sign.
+
+## Ready packs (/packs)
+
+Packs come from four tabs in the same Products workbook, synced hourly into `site/data/packs.json`:
+
+- **Pack items**: everything a pack can hold. `approx_rate_inr` is an approximate price per unit (owner edits).
+  Items with a `product_id` are existing products: their price is worked out from the Products tab
+  (rate × size from the option, plus `addon_option` such as sunboard/ACP), so no existing price is repeated.
+  `options`: `Label=extra ₹; …` for new items, or `Label@LxB; …` (mm) for product items. `supplied = yes`
+  marks items we resell as authorised resellers. `print`: logo / name / both.
+- **Packs**: name, who it is for, description, the names-list label, cover icons and colour.
+- **Pack inputs**: the numbers each pack asks for, with defaults. The first input is what the names list counts.
+- **Pack contents**: items per pack, `quantity_rule` (`per:people:1`, `per:wings*wingfloors:1`, `every:racks:10`,
+  `fixed:2`), `included` (no = suggested, off until the buyer adds it), default option and print.
+
+If the workbook has no pack tabs, or they have errors, `packs.json` is left as it is (the catalogue still publishes).
+The builder saves per pack in the browser, shares as a link (`/packs?p=<id>#s=…`, includes the names list),
+and downloads Excel (ExcelJS, loaded only on click) and PDF (jsPDF). Outputs are always in English for the office.
+Pack and item pictures are drawn placeholders (`site/assets/js/pack-art.js`) until real photos are added.
+`scripts/make_packs.py` is the generator used to create the first version of these tabs.

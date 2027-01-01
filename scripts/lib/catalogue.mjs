@@ -2,6 +2,7 @@
 // Workbook v2: Products (one row per variant), Options, Units, Settings, HSN & GST, Lists.
 // The site only ever sees the fields built here.
 import ExcelJS from "exceljs";
+import { buildPacks } from "./packs.mjs";
 
 export const FAMILIES = [
   { id: "nameplates", name: "Nameplates, labels & equipment tags" },
@@ -23,7 +24,7 @@ const FULL = "full-colour";
 const DEFAULT_COLOURS = { black: "#111111", red: "#C62828", blue: "#1F4E9C", green: "#1E7A3C",
   "dark-green": "#1B4D2E", yellow: "#F2C200", white: "#FFFFFF" };
 
-const cellText = (v) => {
+export const cellText = (v) => {
   if (v == null) return "";
   if (typeof v === "object") {
     if (v.richText) return v.richText.map((r) => r.text).join("").trim();
@@ -33,21 +34,21 @@ const cellText = (v) => {
   }
   return String(v).trim();
 };
-const num = (v) => {
+export const num = (v) => {
   const t = cellText(v).replace(/[₹,\s%]/g, "");
   if (t === "") return null;
   const n = Number(t);
   return Number.isFinite(n) ? n : NaN;
 };
-const list = (v) => cellText(v).split(/[;,]/).map((s) => s.trim()).filter(Boolean);
-const yes = (v) => /^(yes|y|true|1)$/i.test(cellText(v));
-const tr = (r, base) => {
+export const list = (v) => cellText(v).split(/[;,]/).map((s) => s.trim()).filter(Boolean);
+export const yes = (v) => /^(yes|y|true|1)$/i.test(cellText(v));
+export const tr = (r, base) => {
   const o = { en: cellText(r[base]) };
   for (const l of ["hi", "mr"]) { const s = cellText(r[`${base}_${l}`]); if (s) o[l] = s; }
   return o;
 };
 
-function sheetRows(ws) {
+export function sheetRows(ws) {
   if (!ws) return [];
   const header = [];
   ws.getRow(1).eachCell({ includeEmpty: true }, (c, i) => (header[i] = cellText(c.value).toLowerCase()));
@@ -211,8 +212,8 @@ export async function buildCatalogue(buffer) {
   for (const p of products.values()) for (const v of p.variants) for (const g of v.groups)
     if (!options.some((o) => o.group === g && o.appliesTo.includes(p.id))) warnings.push(`'${p.id}/${v.id}' lists option group '${g}' but no active option applies to it.`);
 
-  return {
-    errors, warnings,
-    catalogue: { version: 2, families: FAMILIES, settings, units, hsn, colours, cmyk, options, products: [...products.values()] },
-  };
+  const catalogue = { version: 2, families: FAMILIES, settings, units, hsn, colours, cmyk, options, products: [...products.values()] };
+  // Packs are optional: only when the workbook has the pack tabs. Their problems never block the catalogue.
+  const packs = wb.getWorksheet("Packs") ? buildPacks(wb, catalogue) : null;
+  return { errors, warnings, catalogue, packs };
 }

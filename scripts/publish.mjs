@@ -30,10 +30,25 @@ async function fromDrive() {
   return Buffer.from(res.data);
 }
 
+// packs.json: only when the workbook has the pack tabs and they have no errors; otherwise the last one stays live.
+function writePacks(res) {
+  if (!res) { console.log("No pack tabs in the workbook - packs.json left as it is."); return; }
+  for (const w of res.warnings) console.warn("pack warning:", w);
+  if (res.errors.length) {
+    for (const e of res.errors) console.error("pack error:", e);
+    console.error(`Packs not updated: ${res.errors.length} problem(s). The previous packs stay live.`);
+    return;
+  }
+  const out = path.join(root, "site/data/packs.json"), json = JSON.stringify(res.packs, null, 1) + "\n";
+  if (fs.existsSync(out) && fs.readFileSync(out, "utf8") === json) { console.log("Packs unchanged."); return; }
+  fs.writeFileSync(out + ".tmp", json); fs.renameSync(out + ".tmp", out);
+  console.log(`Published ${res.packs.packs.length} packs (${res.packs.items.length} items) to site/data/packs.json`);
+}
+
 async function main() {
   const i = process.argv.indexOf("--xlsx");
   const buffer = i > -1 ? fs.readFileSync(path.resolve(process.argv[i + 1])) : await fromDrive();
-  const { catalogue, errors, warnings } = await buildCatalogue(buffer);
+  const { catalogue, errors, warnings, packs } = await buildCatalogue(buffer);
   for (const w of warnings) console.warn("warning:", w);
   if (errors.length) {
     for (const e of errors) console.error("error:", e);
@@ -46,6 +61,8 @@ async function main() {
   for (const p of catalogue.products)
     for (const img of p.images)
       if (!fs.existsSync(path.join(imgDir, img))) console.warn(`warning: image '${img}' for '${p.id}' not found in site/img/products.`);
+
+  writePacks(packs);
 
   const json = JSON.stringify(catalogue, null, 1) + "\n";
   const before = fs.existsSync(outFile) ? fs.readFileSync(outFile, "utf8") : "";

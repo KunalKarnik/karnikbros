@@ -1,0 +1,4404 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "mug",
+   "cat": "gifts",
+   "name": {
+    "en": "Printed mug (11 oz)",
+    "hi": "प्रिंटेड मग (11 oz)",
+    "mr": "प्रिंटेड मग (11 oz)"
+   },
+   "unit": "pc",
+   "rate": 180,
+   "supplied": false,
+   "print": "both",
+   "options": [
+    {
+     "label": "White",
+     "add": 0
+    },
+    {
+     "label": "Magic mug (shows print when hot)",
+     "add": 100
+    },
+    {
+     "label": "Colour inside",
+     "add": 40
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "mug",
+   "photo": null
+  },
+  {
+   "id": "bottle",
+   "cat": "gifts",
+   "name": {
+    "en": "Steel bottle (750 ml)",
+    "hi": "स्टील बोतल (750 ml)",
+    "mr": "स्टील बाटली (750 ml)"
+   },
+   "unit": "pc",
+   "rate": 350,
+   "supplied": false,
+   "print": "both",
+   "options": [
+    {
+     "label": "Silver",
+     "add": 0
+    },
+    {
+     "label": "Colour",
+     "add": 50
+    },
+    {
+     "label": "Hot & cold (insulated)",
+     "add": 250
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "bottle",
+   "photo": null
+  },
+  {
+   "id": "tshirt-round",
+   "cat": "gifts",
+   "name": {
+    "en": "Round-neck T-shirt",
+    "hi": "राउंड-नेक टी-शर्ट",
+    "mr": "राउंड-नेक टी-शर्ट"
+   },
+   "unit": "pc",
+   "rate": 280,
+   "supplied": false,
+   "print": "both",
+   "options": [
+    {
+     "label": "Polyester, full print",
+     "add": 0
+    },
+    {
+     "label": "Cotton, logo print",
+     "add": 70
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "shirt",
+   "photo": null
+  },
+  {
+   "id": "tshirt-polo",
+   "cat": "gifts",
+   "name": {
+    "en": "Polo T-shirt",
+    "hi": "पोलो टी-शर्ट",
+    "mr": "पोलो टी-शर्ट"
+   },
+   "unit": "pc",
+   "rate": 450,
+   "supplied": false,
+   "print": "logo",
+   "options": [
+    {
+     "label": "Logo print",
+     "add": 0
+    },
+    {
+     "label": "Logo embroidery",
+     "add": 80
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "shirt",
+   "photo": null
+  },
+  {
+   "id": "cap",
+   "cat": "gifts",
+   "name": {
+    "en": "Cap",
+    "hi": "टोपी",
+    "mr": "टोपी"
+   },
+   "unit": "pc",
+   "rate": 180,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "cap",
+   "photo": null
+  },
+  {
+   "id": "backpack",
+   "cat": "gifts",
+   "name": {
+    "en": "Laptop backpack",
+    "hi": "लैपटॉप बैग",
+    "mr": "लॅपटॉप बॅग"
+   },
+   "unit": "pc",
+   "rate": 850,
+   "supplied": false,
+   "print": "logo",
+   "options": [
+    {
+     "label": "Standard",
+     "add": 0
+    },
+    {
+     "label": "Premium",
+     "add": 600
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "bag",
+   "photo": null
+  },
+  {
+   "id": "tote",
+   "cat": "gifts",
+   "name": {
+    "en": "Tote bag",
+    "hi": "टोट बैग",
+    "mr": "टोट बॅग"
+   },
+   "unit": "pc",
+   "rate": 180,
+   "supplied": false,
+   "print": "both",
+   "options": [
+    {
+     "label": "Canvas",
+     "add": 0
+    },
+    {
+     "label": "Jute",
+     "add": 60
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "tote",
+   "photo": null
+  },
+  {
+   "id": "keychain",
+   "cat": "gifts",
+   "name": {
+    "en": "Keychain",
+    "hi": "चाबी का छल्ला",
+    "mr": "किचेन"
+   },
+   "unit": "pc",
+   "rate": 80,
+   "supplied": false,
+   "print": "both",
+   "options": [
+    {
+     "label": "Acrylic",
+     "add": 0
+    },
+    {
+     "label": "Metal",
+     "add": 60
+    },
+    {
+     "label": "Printed wood",
+     "add": 10
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "key",
+   "photo": null
+  },
+  {
+   "id": "mousepad",
+   "cat": "gifts",
+   "name": {
+    "en": "Mouse pad",
+    "hi": "माउस पैड",
+    "mr": "माउस पॅड"
+   },
+   "unit": "pc",
+   "rate": 150,
+   "supplied": false,
+   "print": "both",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "mousepad",
+   "photo": null
+  },
+  {
+   "id": "coasters",
+   "cat": "gifts",
+   "name": {
+    "en": "Coaster set (4)",
+    "hi": "कोस्टर सेट (4)",
+    "mr": "कोस्टर सेट (4)"
+   },
+   "unit": "set",
+   "rate": 240,
+   "supplied": false,
+   "print": "both",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "coaster",
+   "photo": null
+  },
+  {
+   "id": "cushion",
+   "cat": "gifts",
+   "name": {
+    "en": "Photo cushion",
+    "hi": "फोटो कुशन",
+    "mr": "फोटो उशी"
+   },
+   "unit": "pc",
+   "rate": 350,
+   "supplied": false,
+   "print": "name",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "cushion",
+   "photo": null
+  },
+  {
+   "id": "photo-frame",
+   "cat": "gifts",
+   "name": {
+    "en": "Printed photo frame",
+    "hi": "प्रिंटेड फोटो फ़्रेम",
+    "mr": "छापील फोटो फ्रेम"
+   },
+   "unit": "pc",
+   "rate": 350,
+   "supplied": false,
+   "print": "name",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "frame",
+   "photo": null
+  },
+  {
+   "id": "welcome-card",
+   "cat": "gifts",
+   "name": {
+    "en": "Welcome / greeting card",
+    "hi": "स्वागत / शुभकामना कार्ड",
+    "mr": "स्वागत / शुभेच्छा कार्ड"
+   },
+   "unit": "pc",
+   "rate": 40,
+   "supplied": false,
+   "print": "both",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "card",
+   "photo": null
+  },
+  {
+   "id": "calendar",
+   "cat": "gifts",
+   "name": {
+    "en": "Desk calendar",
+    "hi": "डेस्क कैलेंडर",
+    "mr": "डेस्क कॅलेंडर"
+   },
+   "unit": "pc",
+   "rate": 180,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "calendar",
+   "photo": null
+  },
+  {
+   "id": "hamper",
+   "cat": "gifts",
+   "name": {
+    "en": "Gift box packing",
+    "hi": "गिफ़्ट बॉक्स पैकिंग",
+    "mr": "गिफ्ट बॉक्स पॅकिंग"
+   },
+   "unit": "pc",
+   "rate": 250,
+   "supplied": false,
+   "print": "logo",
+   "options": [
+    {
+     "label": "Kraft box",
+     "add": 0
+    },
+    {
+     "label": "Premium box",
+     "add": 200
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "gift",
+   "photo": null
+  },
+  {
+   "id": "dryfruit",
+   "cat": "gifts",
+   "name": {
+    "en": "Dry fruit box",
+    "hi": "ड्राई फ्रूट बॉक्स",
+    "mr": "सुका मेवा बॉक्स"
+   },
+   "unit": "pc",
+   "rate": 650,
+   "supplied": true,
+   "print": "logo",
+   "options": [
+    {
+     "label": "250 g",
+     "add": 0
+    },
+    {
+     "label": "500 g",
+     "add": 550
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "gift",
+   "photo": null
+  },
+  {
+   "id": "diary",
+   "cat": "stationery",
+   "name": {
+    "en": "Diary (A5)",
+    "hi": "डायरी (A5)",
+    "mr": "डायरी (A5)"
+   },
+   "unit": "pc",
+   "rate": 250,
+   "supplied": false,
+   "print": "both",
+   "options": [
+    {
+     "label": "Standard",
+     "add": 0
+    },
+    {
+     "label": "Leather finish",
+     "add": 200
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "diary",
+   "photo": null
+  },
+  {
+   "id": "folder",
+   "cat": "stationery",
+   "name": {
+    "en": "Folder",
+    "hi": "फ़ोल्डर",
+    "mr": "फोल्डर"
+   },
+   "unit": "pc",
+   "rate": 60,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "folder",
+   "photo": null
+  },
+  {
+   "id": "pen",
+   "cat": "stationery",
+   "name": {
+    "en": "Pen",
+    "hi": "पेन",
+    "mr": "पेन"
+   },
+   "unit": "pc",
+   "rate": 40,
+   "supplied": false,
+   "print": "logo",
+   "options": [
+    {
+     "label": "Plastic",
+     "add": 0
+    },
+    {
+     "label": "Metal",
+     "add": 80
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "pen",
+   "photo": null
+  },
+  {
+   "id": "visiting-cards",
+   "cat": "stationery",
+   "name": {
+    "en": "Visiting cards (box of 100)",
+    "hi": "विज़िटिंग कार्ड (100 का बॉक्स)",
+    "mr": "व्हिजिटिंग कार्ड (100 चा बॉक्स)"
+   },
+   "unit": "box",
+   "rate": 400,
+   "supplied": false,
+   "print": "both",
+   "options": [
+    {
+     "label": "Standard",
+     "add": 0
+    },
+    {
+     "label": "Premium textured",
+     "add": 300
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "card",
+   "photo": null
+  },
+  {
+   "id": "letterhead",
+   "cat": "stationery",
+   "name": {
+    "en": "Letterheads (pack of 100)",
+    "hi": "लेटरहेड (100 का पैक)",
+    "mr": "लेटरहेड (100 चा पॅक)"
+   },
+   "unit": "pack",
+   "rate": 600,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "folder",
+   "photo": null
+  },
+  {
+   "id": "id-card",
+   "cat": "identity",
+   "name": {
+    "en": "ID card",
+    "hi": "पहचान पत्र (ID कार्ड)",
+    "mr": "ओळखपत्र (ID कार्ड)"
+   },
+   "unit": "pc",
+   "rate": 60,
+   "supplied": false,
+   "print": "both",
+   "options": [
+    {
+     "label": "PVC",
+     "add": 0
+    },
+    {
+     "label": "With RFID chip",
+     "add": 90
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "idcard",
+   "photo": null
+  },
+  {
+   "id": "lanyard",
+   "cat": "identity",
+   "name": {
+    "en": "Lanyard with card holder",
+    "hi": "कार्ड होल्डर के साथ लैनयार्ड",
+    "mr": "कार्ड होल्डरसह लॅनयार्ड"
+   },
+   "unit": "pc",
+   "rate": 70,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "lanyard",
+   "photo": null
+  },
+  {
+   "id": "badge",
+   "cat": "identity",
+   "name": {
+    "en": "Name badge",
+    "hi": "नाम बैज",
+    "mr": "नाव बॅज"
+   },
+   "unit": "pc",
+   "rate": 90,
+   "supplied": false,
+   "print": "both",
+   "options": [
+    {
+     "label": "Pin",
+     "add": 0
+    },
+    {
+     "label": "Magnet",
+     "add": 40
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "badge",
+   "photo": null
+  },
+  {
+   "id": "desk-plate",
+   "cat": "identity",
+   "name": {
+    "en": "Desk name plate (acrylic)",
+    "hi": "डेस्क नेम प्लेट (एक्रिलिक)",
+    "mr": "डेस्क नेम प्लेट (ॲक्रेलिक)"
+   },
+   "unit": "pc",
+   "rate": 450,
+   "supplied": false,
+   "print": "name",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "deskplate",
+   "photo": null
+  },
+  {
+   "id": "upi-stand",
+   "cat": "identity",
+   "name": {
+    "en": "UPI QR stand (vinyl on acrylic)",
+    "hi": "UPI QR स्टैंड (एक्रिलिक पर विनाइल)",
+    "mr": "UPI QR स्टँड (ॲक्रेलिकवर व्हिनाइल)"
+   },
+   "unit": "pc",
+   "rate": 250,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "qr",
+   "photo": null
+  },
+  {
+   "id": "cabin-plate",
+   "cat": "identity",
+   "name": {
+    "en": "Cabin name plate (stainless steel)",
+    "hi": "केबिन नेम प्लेट (स्टेनलेस स्टील)",
+    "mr": "केबिन नेम प्लेट (स्टेनलेस स्टील)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "name",
+   "options": [
+    {
+     "label": "250 × 75 mm",
+     "L": 250,
+     "B": 75
+    },
+    {
+     "label": "300 × 100 mm",
+     "L": 300,
+     "B": 100
+    }
+   ],
+   "product": "ss-nameplate",
+   "variant": "21-swg",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "nameplate",
+   "photo": null
+  },
+  {
+   "id": "door-plate",
+   "cat": "identity",
+   "name": {
+    "en": "Room name plate (aluminium)",
+    "hi": "रूम नेम प्लेट (एल्युमिनियम)",
+    "mr": "खोली नेम प्लेट (ॲल्युमिनियम)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "name",
+   "options": [
+    {
+     "label": "200 × 75 mm",
+     "L": 200,
+     "B": 75
+    },
+    {
+     "label": "250 × 100 mm",
+     "L": 250,
+     "B": 100
+    }
+   ],
+   "product": "aluminium-nameplate",
+   "variant": "21-swg",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "nameplate",
+   "photo": null
+  },
+  {
+   "id": "flat-plate",
+   "cat": "identity",
+   "name": {
+    "en": "Flat door name plate (stainless steel)",
+    "hi": "फ़्लैट दरवाज़ा नेम प्लेट (स्टेनलेस स्टील)",
+    "mr": "सदनिका दरवाजा नेम प्लेट (स्टेनलेस स्टील)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "name",
+   "options": [
+    {
+     "label": "250 × 100 mm",
+     "L": 250,
+     "B": 100
+    },
+    {
+     "label": "300 × 125 mm",
+     "L": 300,
+     "B": 125
+    }
+   ],
+   "product": "ss-nameplate",
+   "variant": "21-swg",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "nameplate",
+   "photo": null
+  },
+  {
+   "id": "safety-sign",
+   "cat": "signs",
+   "name": {
+    "en": "Safety sign (printed, on sunboard)",
+    "hi": "सुरक्षा साइन (सनबोर्ड पर प्रिंट)",
+    "mr": "सुरक्षा फलक (सनबोर्डवर छपाई)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "A4",
+     "L": 210,
+     "B": 297
+    },
+    {
+     "label": "A3",
+     "L": 297,
+     "B": 420
+    },
+    {
+     "label": "300 × 150 mm",
+     "L": 300,
+     "B": 150
+    }
+   ],
+   "product": "vinyl-uv",
+   "variant": "standard",
+   "addon": "sunboard-3mm",
+   "hsn": null,
+   "gst": null,
+   "icon": "sign",
+   "photo": null
+  },
+  {
+   "id": "glow-sign",
+   "cat": "signs",
+   "name": {
+    "en": "Glow-in-the-dark sign (exit, fire, arrows)",
+    "hi": "अंधेरे में चमकने वाला साइन (निकास, आग, तीर)",
+    "mr": "अंधारात चमकणारा फलक (बाहेर पडा, आग, बाण)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "300 × 150 mm",
+     "L": 300,
+     "B": 150
+    },
+    {
+     "label": "200 × 100 mm",
+     "L": 200,
+     "B": 100
+    },
+    {
+     "label": "A4",
+     "L": 210,
+     "B": 297
+    }
+   ],
+   "product": "glow-in-dark-label",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "glow",
+   "photo": null
+  },
+  {
+   "id": "evac-plan",
+   "cat": "signs",
+   "name": {
+    "en": "Evacuation plan (glow, on ACP)",
+    "hi": "निकासी योजना (चमकने वाली, ACP पर)",
+    "mr": "सुटका आराखडा (चमकणारा, ACP वर)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "A3",
+     "L": 297,
+     "B": 420
+    },
+    {
+     "label": "A2",
+     "L": 420,
+     "B": 594
+    }
+   ],
+   "product": "glow-in-dark-label",
+   "variant": "standard",
+   "addon": "acp-3mm",
+   "hsn": null,
+   "gst": null,
+   "icon": "plan",
+   "photo": null
+  },
+  {
+   "id": "fire-numbers",
+   "cat": "signs",
+   "name": {
+    "en": "Emergency numbers board (on ACP)",
+    "hi": "आपातकालीन नंबर बोर्ड (ACP पर)",
+    "mr": "आपत्कालीन क्रमांक फलक (ACP वर)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "logo",
+   "options": [
+    {
+     "label": "A3",
+     "L": 297,
+     "B": 420
+    },
+    {
+     "label": "A2",
+     "L": 420,
+     "B": 594
+    }
+   ],
+   "product": "vinyl-uv",
+   "variant": "standard",
+   "addon": "acp-3mm",
+   "hsn": null,
+   "gst": null,
+   "icon": "board",
+   "photo": null
+  },
+  {
+   "id": "parking-sign",
+   "cat": "signs",
+   "name": {
+    "en": "Parking sign (reflective, on ACP)",
+    "hi": "पार्किंग साइन (रिफ़्लेक्टिव, ACP पर)",
+    "mr": "पार्किंग फलक (रिफ्लेक्टिव्ह, ACP वर)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "300 × 450 mm",
+     "L": 300,
+     "B": 450
+    },
+    {
+     "label": "450 × 600 mm",
+     "L": 450,
+     "B": 600
+    }
+   ],
+   "product": "radium-print",
+   "variant": "standard",
+   "addon": "acp-3mm",
+   "hsn": null,
+   "gst": null,
+   "icon": "sign",
+   "photo": null
+  },
+  {
+   "id": "lift-sign",
+   "cat": "signs",
+   "name": {
+    "en": "Lift safety sticker",
+    "hi": "लिफ़्ट सुरक्षा स्टिकर",
+    "mr": "लिफ्ट सुरक्षा स्टिकर"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "150 × 100 mm",
+     "L": 150,
+     "B": 100
+    },
+    {
+     "label": "200 × 150 mm",
+     "L": 200,
+     "B": 150
+    }
+   ],
+   "product": "vinyl-uv",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "sign",
+   "photo": null
+  },
+  {
+   "id": "forklift-sign",
+   "cat": "signs",
+   "name": {
+    "en": "Forklift route / speed sign (reflective)",
+    "hi": "फ़ोर्कलिफ़्ट रूट / स्पीड साइन (रिफ़्लेक्टिव)",
+    "mr": "फोर्कलिफ्ट मार्ग / वेग फलक (रिफ्लेक्टिव्ह)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "300 × 450 mm",
+     "L": 300,
+     "B": 450
+    }
+   ],
+   "product": "radium-print",
+   "variant": "standard",
+   "addon": "acp-3mm",
+   "hsn": null,
+   "gst": null,
+   "icon": "sign",
+   "photo": null
+  },
+  {
+   "id": "dock-board",
+   "cat": "signs",
+   "name": {
+    "en": "Dock number board (on ACP)",
+    "hi": "डॉक नंबर बोर्ड (ACP पर)",
+    "mr": "डॉक क्रमांक फलक (ACP वर)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "600 × 450 mm",
+     "L": 600,
+     "B": 450
+    }
+   ],
+   "product": "vinyl-uv",
+   "variant": "standard",
+   "addon": "acp-3mm",
+   "hsn": null,
+   "gst": null,
+   "icon": "board",
+   "photo": null
+  },
+  {
+   "id": "status-label",
+   "cat": "signs",
+   "name": {
+    "en": "Status label (metallic)",
+    "hi": "स्टेटस लेबल (मेटैलिक)",
+    "mr": "स्टेटस लेबल (मेटॅलिक)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "100 × 50 mm",
+     "L": 100,
+     "B": 50
+    },
+    {
+     "label": "150 × 100 mm",
+     "L": 150,
+     "B": 100
+    }
+   ],
+   "product": "metallic-label",
+   "variant": "0.3-bs",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "label",
+   "photo": null
+  },
+  {
+   "id": "calibration-label",
+   "cat": "signs",
+   "name": {
+    "en": "Calibration label (metallic)",
+    "hi": "कैलिब्रेशन लेबल (मेटैलिक)",
+    "mr": "कॅलिब्रेशन लेबल (मेटॅलिक)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "75 × 50 mm",
+     "L": 75,
+     "B": 50
+    },
+    {
+     "label": "100 × 50 mm",
+     "L": 100,
+     "B": 50
+    }
+   ],
+   "product": "metallic-label",
+   "variant": "0.3-bs",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "label",
+   "photo": null
+  },
+  {
+   "id": "equipment-plate",
+   "cat": "signs",
+   "name": {
+    "en": "Equipment nameplate (stainless steel)",
+    "hi": "उपकरण नेमप्लेट (स्टेनलेस स्टील)",
+    "mr": "उपकरण नेमप्लेट (स्टेनलेस स्टील)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "150 × 75 mm",
+     "L": 150,
+     "B": 75
+    },
+    {
+     "label": "200 × 100 mm",
+     "L": 200,
+     "B": 100
+    }
+   ],
+   "product": "ss-nameplate",
+   "variant": "21-swg",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "nameplate",
+   "photo": null
+  },
+  {
+   "id": "rack-label",
+   "cat": "signs",
+   "name": {
+    "en": "Rack / bin label",
+    "hi": "रैक / बिन लेबल",
+    "mr": "रॅक / बिन लेबल"
+   },
+   "unit": "pc",
+   "rate": 25,
+   "supplied": false,
+   "print": "",
+   "options": [
+    {
+     "label": "Printed",
+     "add": 0
+    },
+    {
+     "label": "With barcode",
+     "add": 10
+    },
+    {
+     "label": "Magnetic",
+     "add": 30
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "label",
+   "photo": null
+  },
+  {
+   "id": "directory",
+   "cat": "signs",
+   "name": {
+    "en": "Floor directory board",
+    "hi": "फ़्लोर डायरेक्टरी बोर्ड",
+    "mr": "मजला माहिती फलक"
+   },
+   "unit": "pc",
+   "rate": 3500,
+   "supplied": false,
+   "print": "logo",
+   "options": [
+    {
+     "label": "Acrylic",
+     "add": 0
+    },
+    {
+     "label": "With aluminium frame",
+     "add": 1500
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "board",
+   "photo": null
+  },
+  {
+   "id": "notice-board",
+   "cat": "signs",
+   "name": {
+    "en": "Notice board (glass door, lockable)",
+    "hi": "नोटिस बोर्ड (काँच का दरवाज़ा, ताले वाला)",
+    "mr": "सूचना फलक (काचेचा दरवाजा, कुलूपबंद)"
+   },
+   "unit": "pc",
+   "rate": 6500,
+   "supplied": false,
+   "print": "logo",
+   "options": [
+    {
+     "label": "3 × 2 ft",
+     "add": 0
+    },
+    {
+     "label": "4 × 3 ft",
+     "add": 2500
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "board",
+   "photo": null
+  },
+  {
+   "id": "direction-board",
+   "cat": "signs",
+   "name": {
+    "en": "Direction board (departments)",
+    "hi": "दिशा बोर्ड (विभाग)",
+    "mr": "दिशादर्शक फलक (विभाग)"
+   },
+   "unit": "pc",
+   "rate": 900,
+   "supplied": false,
+   "print": "logo",
+   "options": [
+    {
+     "label": "2 ft",
+     "add": 0
+    },
+    {
+     "label": "3 ft",
+     "add": 400
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "sign",
+   "photo": null
+  },
+  {
+   "id": "patient-board",
+   "cat": "signs",
+   "name": {
+    "en": "Patient information board",
+    "hi": "मरीज़ सूचना बोर्ड",
+    "mr": "रुग्ण माहिती फलक"
+   },
+   "unit": "pc",
+   "rate": 1200,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "board",
+   "photo": null
+  },
+  {
+   "id": "timings-board",
+   "cat": "signs",
+   "name": {
+    "en": "Shop timings board",
+    "hi": "दुकान समय बोर्ड",
+    "mr": "दुकानाच्या वेळांचा फलक"
+   },
+   "unit": "pc",
+   "rate": 650,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "board",
+   "photo": null
+  },
+  {
+   "id": "open-closed",
+   "cat": "signs",
+   "name": {
+    "en": "Open / Closed sign",
+    "hi": "खुला / बंद साइन",
+    "mr": "उघडे / बंद फलक"
+   },
+   "unit": "pc",
+   "rate": 350,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "sign",
+   "photo": null
+  },
+  {
+   "id": "window-vinyl",
+   "cat": "signs",
+   "name": {
+    "en": "Window / glass graphics (vinyl)",
+    "hi": "खिड़की / काँच ग्राफ़िक्स (विनाइल)",
+    "mr": "खिडकी / काच ग्राफिक्स (व्हिनाइल)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "logo",
+   "options": [
+    {
+     "label": "2 × 3 ft",
+     "L": 610,
+     "B": 914
+    },
+    {
+     "label": "3 × 4 ft",
+     "L": 914,
+     "B": 1219
+    }
+   ],
+   "product": "vinyl-eco-solvent",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "window",
+   "photo": null
+  },
+  {
+   "id": "society-board",
+   "cat": "signs",
+   "name": {
+    "en": "Society name board (lit)",
+    "hi": "सोसायटी नाम बोर्ड (रोशनी वाला)",
+    "mr": "सोसायटी नाव फलक (प्रकाशित)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": "outdoor-led-sign",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "led",
+   "photo": null
+  },
+  {
+   "id": "led-sign",
+   "cat": "signs",
+   "name": {
+    "en": "Outdoor LED sign",
+    "hi": "आउटडोर LED साइन",
+    "mr": "आउटडोअर LED फलक"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": "outdoor-led-sign",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "led",
+   "photo": null
+  },
+  {
+   "id": "reception-letters",
+   "cat": "signs",
+   "name": {
+    "en": "Reception logo (acrylic letters)",
+    "hi": "रिसेप्शन लोगो (एक्रिलिक अक्षर)",
+    "mr": "रिसेप्शन लोगो (ॲक्रेलिक अक्षरे)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": "acrylic-cut-letters",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "letters",
+   "photo": null
+  },
+  {
+   "id": "clip-frame",
+   "cat": "signs",
+   "name": {
+    "en": "Clip-on poster frame (A3)",
+    "hi": "क्लिप-ऑन पोस्टर फ़्रेम (A3)",
+    "mr": "क्लिप-ऑन पोस्टर फ्रेम (A3)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [],
+   "product": "clip-on-frame",
+   "variant": "a3-non-led",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "frame",
+   "photo": null
+  },
+  {
+   "id": "ppe-signs",
+   "cat": "signs",
+   "name": {
+    "en": "Danger & PPE signs",
+    "hi": "खतरा व PPE साइन",
+    "mr": "धोका व PPE फलक"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [],
+   "product": "hazard-ppe-signs",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "sign",
+   "photo": null
+  },
+  {
+   "id": "chemical-board",
+   "cat": "signs",
+   "name": {
+    "en": "Chemical handling board",
+    "hi": "रसायन हैंडलिंग बोर्ड",
+    "mr": "रसायन हाताळणी फलक"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [],
+   "product": "chemical-boards",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "board",
+   "photo": null
+  },
+  {
+   "id": "pipeline-codes",
+   "cat": "signs",
+   "name": {
+    "en": "Pipeline colour-code markers",
+    "hi": "पाइपलाइन कलर-कोड मार्कर",
+    "mr": "पाइपलाइन रंग-संकेत मार्कर"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [],
+   "product": "utility-color-codes",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "pipe",
+   "photo": null
+  },
+  {
+   "id": "mimic",
+   "cat": "signs",
+   "name": {
+    "en": "Process flow / mimic diagram board",
+    "hi": "प्रोसेस फ़्लो / मिमिक डायग्राम बोर्ड",
+    "mr": "प्रोसेस फ्लो / मिमिक आकृती फलक"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": "mimic-diagram",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "plan",
+   "photo": null
+  },
+  {
+   "id": "safety-poster",
+   "cat": "signs",
+   "name": {
+    "en": "Safety poster",
+    "hi": "सुरक्षा पोस्टर",
+    "mr": "सुरक्षा पोस्टर"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [],
+   "product": "safety-posters",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "sign",
+   "photo": null
+  },
+  {
+   "id": "floor-tape",
+   "cat": "tapes",
+   "name": {
+    "en": "Floor marking tape (roll)",
+    "hi": "फ़्लोर मार्किंग टेप (रोल)",
+    "mr": "फ्लोअर मार्किंग टेप (रोल)"
+   },
+   "unit": "roll",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [],
+   "product": "floor-marking-tape",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "tape",
+   "photo": null
+  },
+  {
+   "id": "zebra",
+   "cat": "tapes",
+   "name": {
+    "en": "Zebra warning tape (roll)",
+    "hi": "ज़ेब्रा चेतावनी टेप (रोल)",
+    "mr": "झेब्रा इशारा टेप (रोल)"
+   },
+   "unit": "roll",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [],
+   "product": "zebra-tape",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "tape",
+   "photo": null
+  },
+  {
+   "id": "anti-skid",
+   "cat": "tapes",
+   "name": {
+    "en": "Anti-skid tape (roll)",
+    "hi": "एंटी-स्किड टेप (रोल)",
+    "mr": "अँटी-स्किड टेप (रोल)"
+   },
+   "unit": "roll",
+   "rate": null,
+   "supplied": false,
+   "print": "",
+   "options": [],
+   "product": "anti-skid-tape",
+   "variant": "standard",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "tape",
+   "photo": null
+  },
+  {
+   "id": "standee",
+   "cat": "events",
+   "name": {
+    "en": "Roll-up standee (6 × 3 ft)",
+    "hi": "रोल-अप स्टैंडी (6 × 3 ft)",
+    "mr": "रोल-अप स्टँडी (6 × 3 ft)"
+   },
+   "unit": "pc",
+   "rate": 2200,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "standee",
+   "photo": null
+  },
+  {
+   "id": "backdrop",
+   "cat": "events",
+   "name": {
+    "en": "Stage backdrop (satin print)",
+    "hi": "स्टेज बैकड्रॉप (सैटिन प्रिंट)",
+    "mr": "स्टेज बॅकड्रॉप (सॅटिन प्रिंट)"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": "satin-printing",
+   "variant": "custom",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "backdrop",
+   "photo": null
+  },
+  {
+   "id": "banner",
+   "cat": "events",
+   "name": {
+    "en": "Flex banner",
+    "hi": "फ़्लेक्स बैनर",
+    "mr": "फ्लेक्स बॅनर"
+   },
+   "unit": "pc",
+   "rate": null,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": "flags-banners",
+   "variant": "flex-banner",
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "banner",
+   "photo": null
+  },
+  {
+   "id": "table-tent",
+   "cat": "events",
+   "name": {
+    "en": "Table tent card",
+    "hi": "टेबल टेंट कार्ड",
+    "mr": "टेबल टेंट कार्ड"
+   },
+   "unit": "pc",
+   "rate": 40,
+   "supplied": false,
+   "print": "both",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "card",
+   "photo": null
+  },
+  {
+   "id": "wristband",
+   "cat": "events",
+   "name": {
+    "en": "Event wristband",
+    "hi": "इवेंट रिस्टबैंड",
+    "mr": "इव्हेंट रिस्टबँड"
+   },
+   "unit": "pc",
+   "rate": 15,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "badge",
+   "photo": null
+  },
+  {
+   "id": "trophy",
+   "cat": "events",
+   "name": {
+    "en": "Acrylic trophy",
+    "hi": "एक्रिलिक ट्रॉफ़ी",
+    "mr": "ॲक्रेलिक ट्रॉफी"
+   },
+   "unit": "pc",
+   "rate": 650,
+   "supplied": false,
+   "print": "both",
+   "options": [
+    {
+     "label": "Clear",
+     "add": 0
+    },
+    {
+     "label": "With gold mirror",
+     "add": 250
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "trophy",
+   "photo": null
+  },
+  {
+   "id": "memento",
+   "cat": "events",
+   "name": {
+    "en": "Gold mirror memento plaque",
+    "hi": "गोल्ड मिरर स्मृति चिह्न",
+    "mr": "गोल्ड मिरर स्मृतिचिन्ह"
+   },
+   "unit": "pc",
+   "rate": 900,
+   "supplied": false,
+   "print": "both",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "trophy",
+   "photo": null
+  },
+  {
+   "id": "medal",
+   "cat": "events",
+   "name": {
+    "en": "Medal with ribbon",
+    "hi": "रिबन सहित पदक",
+    "mr": "रिबनसह पदक"
+   },
+   "unit": "pc",
+   "rate": 120,
+   "supplied": false,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "medal",
+   "photo": null
+  },
+  {
+   "id": "certificate",
+   "cat": "events",
+   "name": {
+    "en": "Certificate (printed)",
+    "hi": "प्रमाणपत्र (प्रिंटेड)",
+    "mr": "प्रमाणपत्र (छापील)"
+   },
+   "unit": "pc",
+   "rate": 30,
+   "supplied": false,
+   "print": "name",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "certificate",
+   "photo": null
+  },
+  {
+   "id": "cert-frame",
+   "cat": "events",
+   "name": {
+    "en": "Certificate frame (gold)",
+    "hi": "प्रमाणपत्र फ़्रेम (गोल्ड)",
+    "mr": "प्रमाणपत्र फ्रेम (गोल्ड)"
+   },
+   "unit": "pc",
+   "rate": 350,
+   "supplied": false,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "frame",
+   "photo": null
+  },
+  {
+   "id": "extinguisher",
+   "cat": "supplied",
+   "name": {
+    "en": "Fire extinguisher (ISI)",
+    "hi": "अग्निशामक यंत्र (ISI)",
+    "mr": "अग्निशामक यंत्र (ISI)"
+   },
+   "unit": "pc",
+   "rate": 2600,
+   "supplied": true,
+   "print": "",
+   "options": [
+    {
+     "label": "ABC powder 4 kg",
+     "add": 0
+    },
+    {
+     "label": "ABC powder 6 kg",
+     "add": 700
+    },
+    {
+     "label": "CO₂ 4.5 kg",
+     "add": 3900
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "extinguisher",
+   "photo": null
+  },
+  {
+   "id": "fire-ball",
+   "cat": "supplied",
+   "name": {
+    "en": "Fire extinguisher ball",
+    "hi": "फ़ायर एक्सटिंग्विशर बॉल",
+    "mr": "फायर एक्स्टिंग्विशर बॉल"
+   },
+   "unit": "pc",
+   "rate": 2400,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "fireball",
+   "photo": null
+  },
+  {
+   "id": "fire-blanket",
+   "cat": "supplied",
+   "name": {
+    "en": "Fire blanket",
+    "hi": "फ़ायर ब्लैंकेट",
+    "mr": "फायर ब्लँकेट"
+   },
+   "unit": "pc",
+   "rate": 1200,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "blanket",
+   "photo": null
+  },
+  {
+   "id": "fire-bucket",
+   "cat": "supplied",
+   "name": {
+    "en": "Fire bucket set with stand (4)",
+    "hi": "फ़ायर बकेट सेट, स्टैंड सहित (4)",
+    "mr": "फायर बकेट संच, स्टँडसह (4)"
+   },
+   "unit": "set",
+   "rate": 4500,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "bucket",
+   "photo": null
+  },
+  {
+   "id": "hooter",
+   "cat": "supplied",
+   "name": {
+    "en": "Fire alarm hooter",
+    "hi": "फ़ायर अलार्म हूटर",
+    "mr": "फायर अलार्म हूटर"
+   },
+   "unit": "pc",
+   "rate": 1800,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "hooter",
+   "photo": null
+  },
+  {
+   "id": "emergency-light",
+   "cat": "supplied",
+   "name": {
+    "en": "Emergency light",
+    "hi": "इमरजेंसी लाइट",
+    "mr": "इमर्जन्सी लाइट"
+   },
+   "unit": "pc",
+   "rate": 1200,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "light",
+   "photo": null
+  },
+  {
+   "id": "torch",
+   "cat": "supplied",
+   "name": {
+    "en": "Rechargeable torch",
+    "hi": "रिचार्जेबल टॉर्च",
+    "mr": "रिचार्जेबल टॉर्च"
+   },
+   "unit": "pc",
+   "rate": 650,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "torch",
+   "photo": null
+  },
+  {
+   "id": "megaphone",
+   "cat": "supplied",
+   "name": {
+    "en": "Megaphone",
+    "hi": "मेगाफ़ोन",
+    "mr": "मेगाफोन"
+   },
+   "unit": "pc",
+   "rate": 2200,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "megaphone",
+   "photo": null
+  },
+  {
+   "id": "walkie",
+   "cat": "supplied",
+   "name": {
+    "en": "Walkie-talkie (pair)",
+    "hi": "वॉकी-टॉकी (जोड़ी)",
+    "mr": "वॉकी-टॉकी (जोडी)"
+   },
+   "unit": "pair",
+   "rate": 6000,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "radio",
+   "photo": null
+  },
+  {
+   "id": "cone",
+   "cat": "supplied",
+   "name": {
+    "en": "Safety cone (750 mm)",
+    "hi": "सेफ़्टी कोन (750 mm)",
+    "mr": "सेफ्टी कोन (750 mm)"
+   },
+   "unit": "pc",
+   "rate": 450,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "cone",
+   "photo": null
+  },
+  {
+   "id": "barricade-tape",
+   "cat": "supplied",
+   "name": {
+    "en": "Barricade tape (roll)",
+    "hi": "बैरिकेड टेप (रोल)",
+    "mr": "बॅरिकेड टेप (रोल)"
+   },
+   "unit": "roll",
+   "rate": 350,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "tape",
+   "photo": null
+  },
+  {
+   "id": "barricade",
+   "cat": "supplied",
+   "name": {
+    "en": "Portable barricade",
+    "hi": "पोर्टेबल बैरिकेड",
+    "mr": "पोर्टेबल बॅरिकेड"
+   },
+   "unit": "pc",
+   "rate": 2800,
+   "supplied": true,
+   "print": "",
+   "options": [
+    {
+     "label": "Plastic",
+     "add": 0
+    },
+    {
+     "label": "Steel, folding",
+     "add": 1700
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "barricade",
+   "photo": null
+  },
+  {
+   "id": "wheel-lock",
+   "cat": "supplied",
+   "name": {
+    "en": "Wheel lock (jammer)",
+    "hi": "व्हील लॉक (जैमर)",
+    "mr": "व्हील लॉक (जॅमर)"
+   },
+   "unit": "pc",
+   "rate": 3500,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "jammer",
+   "photo": null
+  },
+  {
+   "id": "mirror",
+   "cat": "supplied",
+   "name": {
+    "en": "Convex blind-spot mirror",
+    "hi": "कन्वेक्स ब्लाइंड-स्पॉट मिरर",
+    "mr": "कॉन्व्हेक्स ब्लाइंड-स्पॉट आरसा"
+   },
+   "unit": "pc",
+   "rate": 3200,
+   "supplied": true,
+   "print": "",
+   "options": [
+    {
+     "label": "24 inch",
+     "add": 0
+    },
+    {
+     "label": "32 inch",
+     "add": 1800
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "mirror",
+   "photo": null
+  },
+  {
+   "id": "stretcher",
+   "cat": "supplied",
+   "name": {
+    "en": "Folding stretcher",
+    "hi": "फ़ोल्डिंग स्ट्रेचर",
+    "mr": "फोल्डिंग स्ट्रेचर"
+   },
+   "unit": "pc",
+   "rate": 4500,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "stretcher",
+   "photo": null
+  },
+  {
+   "id": "wheelchair",
+   "cat": "supplied",
+   "name": {
+    "en": "Folding wheelchair",
+    "hi": "फ़ोल्डिंग व्हीलचेयर",
+    "mr": "फोल्डिंग व्हीलचेअर"
+   },
+   "unit": "pc",
+   "rate": 7500,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "wheelchair",
+   "photo": null
+  },
+  {
+   "id": "first-aid",
+   "cat": "supplied",
+   "name": {
+    "en": "First-aid kit",
+    "hi": "प्राथमिक चिकित्सा किट",
+    "mr": "प्रथमोपचार पेटी"
+   },
+   "unit": "pc",
+   "rate": 1500,
+   "supplied": true,
+   "print": "",
+   "options": [
+    {
+     "label": "Small",
+     "add": 0
+    },
+    {
+     "label": "Large wall box",
+     "add": 1500
+    }
+   ],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "firstaid",
+   "photo": null
+  },
+  {
+   "id": "spill-kit",
+   "cat": "supplied",
+   "name": {
+    "en": "Chemical spill kit",
+    "hi": "केमिकल स्पिल किट",
+    "mr": "रासायनिक गळती किट"
+   },
+   "unit": "pc",
+   "rate": 6500,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "firstaid",
+   "photo": null
+  },
+  {
+   "id": "key-box",
+   "cat": "supplied",
+   "name": {
+    "en": "Key box (wall, lockable)",
+    "hi": "चाबी बॉक्स (दीवार पर, ताले वाला)",
+    "mr": "चावी पेटी (भिंतीवर, कुलूपबंद)"
+   },
+   "unit": "pc",
+   "rate": 1800,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "box",
+   "photo": null
+  },
+  {
+   "id": "letter-box",
+   "cat": "supplied",
+   "name": {
+    "en": "Letter box (per flat)",
+    "hi": "लेटर बॉक्स (प्रति फ़्लैट)",
+    "mr": "पत्रपेटी (प्रति सदनिका)"
+   },
+   "unit": "pc",
+   "rate": 900,
+   "supplied": true,
+   "print": "name",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "box",
+   "photo": null
+  },
+  {
+   "id": "cabinet",
+   "cat": "supplied",
+   "name": {
+    "en": "Steel storage cabinet",
+    "hi": "स्टील स्टोरेज कैबिनेट",
+    "mr": "स्टील साठवण कपाट"
+   },
+   "unit": "pc",
+   "rate": 14000,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "cabinet",
+   "photo": null
+  },
+  {
+   "id": "drum",
+   "cat": "supplied",
+   "name": {
+    "en": "Plastic drum (200 L)",
+    "hi": "प्लास्टिक ड्रम (200 L)",
+    "mr": "प्लास्टिक ड्रम (200 L)"
+   },
+   "unit": "pc",
+   "rate": 2500,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "drum",
+   "photo": null
+  },
+  {
+   "id": "helmet",
+   "cat": "supplied",
+   "name": {
+    "en": "Safety helmet",
+    "hi": "सेफ़्टी हेलमेट",
+    "mr": "सेफ्टी हेल्मेट"
+   },
+   "unit": "pc",
+   "rate": 350,
+   "supplied": true,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "helmet",
+   "photo": null
+  },
+  {
+   "id": "vest",
+   "cat": "supplied",
+   "name": {
+    "en": "Reflective safety jacket",
+    "hi": "रिफ़्लेक्टिव सेफ़्टी जैकेट",
+    "mr": "रिफ्लेक्टिव्ह सेफ्टी जॅकेट"
+   },
+   "unit": "pc",
+   "rate": 250,
+   "supplied": true,
+   "print": "logo",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "vest",
+   "photo": null
+  },
+  {
+   "id": "whiteboard",
+   "cat": "supplied",
+   "name": {
+    "en": "Whiteboard (4 × 3 ft)",
+    "hi": "व्हाइटबोर्ड (4 × 3 ft)",
+    "mr": "व्हाइटबोर्ड (4 × 3 ft)"
+   },
+   "unit": "pc",
+   "rate": 2500,
+   "supplied": true,
+   "print": "",
+   "options": [],
+   "product": null,
+   "variant": null,
+   "addon": null,
+   "hsn": null,
+   "gst": null,
+   "icon": "board",
+   "photo": null
+  }
+ ],
+ "packs": [
+  {
+   "id": "company-starter",
+   "order": 1,
+   "name": {
+    "en": "Company starter pack",
+    "hi": "कंपनी स्टार्टर पैक",
+    "mr": "कंपनी स्टार्टर पॅक"
+   },
+   "for": {
+    "en": "New companies and new teams",
+    "hi": "नई कंपनियों और नई टीमों के लिए",
+    "mr": "नवीन कंपन्या व नवीन टीमसाठी"
+   },
+   "line": {
+    "en": "Everything each person needs on day one: branded mug, bottle, shirt, bag, diary, ID card, visiting cards and cabin name plates.",
+    "hi": "हर व्यक्ति के लिए पहले दिन की हर चीज़: ब्रांडेड मग, बोतल, शर्ट, बैग, डायरी, ID कार्ड, विज़िटिंग कार्ड और केबिन नेम प्लेट।",
+    "mr": "प्रत्येक व्यक्तीसाठी पहिल्या दिवसाचे सर्व: ब्रँडेड मग, बाटली, शर्ट, बॅग, डायरी, ID कार्ड, व्हिजिटिंग कार्ड व केबिन नेम प्लेट."
+   },
+   "names": {
+    "en": "Employee names",
+    "hi": "कर्मचारियों के नाम",
+    "mr": "कर्मचाऱ्यांची नावे"
+   },
+   "icons": [
+    "mug",
+    "idcard",
+    "bag"
+   ],
+   "colour": "#1f4e9c",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "people",
+     "label": {
+      "en": "People",
+      "hi": "लोग",
+      "mr": "व्यक्ती"
+     },
+     "default": 25
+    },
+    {
+     "id": "cabins",
+     "label": {
+      "en": "Cabins",
+      "hi": "केबिन",
+      "mr": "केबिन"
+     },
+     "default": 5
+    }
+   ],
+   "contents": [
+    {
+     "item": "mug",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "bottle",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "tshirt-polo",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "backpack",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "diary",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "pen",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "folder",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "visiting-cards",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "id-card",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "lanyard",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "keychain",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "cabin-plate",
+     "rule": "per:cabins:1",
+     "on": true,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "desk-plate",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "upi-stand",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "mousepad",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "welcome-card",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "hamper",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "calendar",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    }
+   ]
+  },
+  {
+   "id": "office-relocation",
+   "order": 2,
+   "name": {
+    "en": "Office relocation pack",
+    "hi": "ऑफ़िस शिफ़्टिंग पैक",
+    "mr": "ऑफिस स्थलांतर पॅक"
+   },
+   "for": {
+    "en": "Moving into a new office building",
+    "hi": "नई ऑफ़िस बिल्डिंग में जाने पर",
+    "mr": "नवीन ऑफिस इमारतीत जाताना"
+   },
+   "line": {
+    "en": "Safety signs, evacuation plans, room name plates, ID cards, and branded mugs and shirts for the new office.",
+    "hi": "नए ऑफ़िस के लिए सुरक्षा साइन, निकासी योजना, रूम नेम प्लेट, ID कार्ड और ब्रांडेड मग व शर्ट।",
+    "mr": "नवीन ऑफिससाठी सुरक्षा फलक, सुटका आराखडा, खोली नेम प्लेट, ID कार्ड आणि ब्रँडेड मग व शर्ट."
+   },
+   "names": {
+    "en": "Employee names",
+    "hi": "कर्मचारियों के नाम",
+    "mr": "कर्मचाऱ्यांची नावे"
+   },
+   "icons": [
+    "plan",
+    "nameplate",
+    "extinguisher"
+   ],
+   "colour": "#c4161c",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "people",
+     "label": {
+      "en": "People",
+      "hi": "लोग",
+      "mr": "व्यक्ती"
+     },
+     "default": 50
+    },
+    {
+     "id": "floors",
+     "label": {
+      "en": "Floors",
+      "hi": "मंज़िलें",
+      "mr": "मजले"
+     },
+     "default": 2
+    },
+    {
+     "id": "rooms",
+     "label": {
+      "en": "Rooms",
+      "hi": "कमरे",
+      "mr": "खोल्या"
+     },
+     "default": 10
+    },
+    {
+     "id": "exits",
+     "label": {
+      "en": "Exits",
+      "hi": "निकास",
+      "mr": "बाहेर पडण्याचे मार्ग"
+     },
+     "default": 4
+    }
+   ],
+   "contents": [
+    {
+     "item": "glow-sign",
+     "rule": "per:exits:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "safety-sign",
+     "rule": "per:floors:6",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "evac-plan",
+     "rule": "per:floors:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "fire-numbers",
+     "rule": "per:floors:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "door-plate",
+     "rule": "per:rooms:1",
+     "on": true,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "directory",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "reception-letters",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "id-card",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "lanyard",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "mug",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "tshirt-round",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "extinguisher",
+     "rule": "per:floors:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "emergency-light",
+     "rule": "per:exits:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "first-aid",
+     "rule": "per:floors:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "clip-frame",
+     "rule": "per:floors:1",
+     "on": false,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "window-vinyl",
+     "rule": "fixed:2",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "whiteboard",
+     "rule": "per:floors:1",
+     "on": false,
+     "option": null,
+     "print": ""
+    }
+   ]
+  },
+  {
+   "id": "society-starter",
+   "order": 3,
+   "name": {
+    "en": "Society starter pack",
+    "hi": "सोसायटी स्टार्टर पैक",
+    "mr": "सोसायटी स्टार्टर पॅक"
+   },
+   "for": {
+    "en": "Builders: a welcome basket for every family",
+    "hi": "बिल्डर: हर परिवार के लिए स्वागत टोकरी",
+    "mr": "बिल्डर: प्रत्येक कुटुंबासाठी स्वागत भेट"
+   },
+   "line": {
+    "en": "For every flat: family-name mugs, keychains with your logo and door name plates. For the society: name board, notice boards and safety signs.",
+    "hi": "हर फ़्लैट के लिए: परिवार के नाम वाले मग, आपके लोगो वाले की-चेन और दरवाज़े की नेम प्लेट। सोसायटी के लिए: नाम बोर्ड, नोटिस बोर्ड और सुरक्षा साइन।",
+    "mr": "प्रत्येक सदनिकेसाठी: कुटुंबाच्या नावाचे मग, तुमच्या लोगोचे किचेन व दरवाजाची नेम प्लेट. सोसायटीसाठी: नाव फलक, सूचना फलक व सुरक्षा फलक."
+   },
+   "names": {
+    "en": "Family names",
+    "hi": "परिवारों के नाम",
+    "mr": "कुटुंबांची नावे"
+   },
+   "icons": [
+    "mug",
+    "key",
+    "nameplate"
+   ],
+   "colour": "#1e7a3c",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "flats",
+     "label": {
+      "en": "Flats (families)",
+      "hi": "फ़्लैट (परिवार)",
+      "mr": "सदनिका (कुटुंबे)"
+     },
+     "default": 100
+    },
+    {
+     "id": "wings",
+     "label": {
+      "en": "Wings",
+      "hi": "विंग",
+      "mr": "विंग"
+     },
+     "default": 2
+    }
+   ],
+   "contents": [
+    {
+     "item": "mug",
+     "rule": "per:flats:2",
+     "on": true,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "keychain",
+     "rule": "per:flats:2",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "flat-plate",
+     "rule": "per:flats:1",
+     "on": true,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "welcome-card",
+     "rule": "per:flats:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "hamper",
+     "rule": "per:flats:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "photo-frame",
+     "rule": "per:flats:1",
+     "on": false,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "cushion",
+     "rule": "per:flats:1",
+     "on": false,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "tote",
+     "rule": "per:flats:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "calendar",
+     "rule": "per:flats:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "letter-box",
+     "rule": "per:flats:1",
+     "on": false,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "society-board",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "notice-board",
+     "rule": "per:wings:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "safety-sign",
+     "rule": "per:wings:4",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "glow-sign",
+     "rule": "per:wings:4",
+     "on": false,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "parking-sign",
+     "rule": "per:wings:2",
+     "on": false,
+     "option": null,
+     "print": ""
+    }
+   ]
+  },
+  {
+   "id": "society-safety",
+   "order": 4,
+   "name": {
+    "en": "Society safety essentials",
+    "hi": "सोसायटी सुरक्षा ज़रूरी सामान",
+    "mr": "सोसायटी सुरक्षा आवश्यक साहित्य"
+   },
+   "for": {
+    "en": "Builders and housing societies",
+    "hi": "बिल्डर और हाउसिंग सोसायटी",
+    "mr": "बिल्डर व गृहनिर्माण सोसायटी"
+   },
+   "line": {
+    "en": "Fire extinguishers, emergency lights, stretcher and wheelchair, cones, barricades, mirrors, evacuation plans and safety signs, worked out for your wings and floors.",
+    "hi": "आपकी विंग और मंज़िलों के हिसाब से अग्निशामक, इमरजेंसी लाइट, स्ट्रेचर व व्हीलचेयर, कोन, बैरिकेड, मिरर, निकासी योजना और सुरक्षा साइन।",
+    "mr": "तुमच्या विंग व मजल्यांनुसार अग्निशामक, इमर्जन्सी लाइट, स्ट्रेचर व व्हीलचेअर, कोन, बॅरिकेड, आरसे, सुटका आराखडा व सुरक्षा फलक."
+   },
+   "names": null,
+   "icons": [
+    "extinguisher",
+    "cone",
+    "wheelchair"
+   ],
+   "colour": "#d35400",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "wings",
+     "label": {
+      "en": "Wings",
+      "hi": "विंग",
+      "mr": "विंग"
+     },
+     "default": 2
+    },
+    {
+     "id": "wingfloors",
+     "label": {
+      "en": "Floors in each wing",
+      "hi": "हर विंग में मंज़िलें",
+      "mr": "प्रत्येक विंगमधील मजले"
+     },
+     "default": 12
+    },
+    {
+     "id": "parking",
+     "label": {
+      "en": "Parking levels",
+      "hi": "पार्किंग लेवल",
+      "mr": "पार्किंग स्तर"
+     },
+     "default": 2
+    },
+    {
+     "id": "lifts",
+     "label": {
+      "en": "Lifts",
+      "hi": "लिफ़्ट",
+      "mr": "लिफ्ट"
+     },
+     "default": 2
+    }
+   ],
+   "contents": [
+    {
+     "item": "extinguisher",
+     "rule": "per:wings*wingfloors:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "fire-ball",
+     "rule": "per:wings:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "fire-blanket",
+     "rule": "per:wings:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "fire-bucket",
+     "rule": "per:parking:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "hooter",
+     "rule": "per:wings:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "emergency-light",
+     "rule": "per:wings*wingfloors:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "torch",
+     "rule": "per:wings:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "megaphone",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "walkie",
+     "rule": "per:wings:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "stretcher",
+     "rule": "per:wings:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "wheelchair",
+     "rule": "per:wings:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "first-aid",
+     "rule": "per:wings:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "cone",
+     "rule": "per:parking:6",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "barricade-tape",
+     "rule": "per:wings:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "barricade",
+     "rule": "per:parking:4",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "wheel-lock",
+     "rule": "per:parking:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "mirror",
+     "rule": "per:parking:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "evac-plan",
+     "rule": "per:wings*wingfloors:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "glow-sign",
+     "rule": "per:wings*wingfloors:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "safety-sign",
+     "rule": "per:wings:6",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "lift-sign",
+     "rule": "per:lifts:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "parking-sign",
+     "rule": "per:parking:6",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "fire-numbers",
+     "rule": "per:wings:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "notice-board",
+     "rule": "per:wings:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "key-box",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "cabinet",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "drum",
+     "rule": "fixed:2",
+     "on": false,
+     "option": null,
+     "print": ""
+    }
+   ]
+  },
+  {
+   "id": "new-employee",
+   "order": 5,
+   "name": {
+    "en": "New employee welcome kit",
+    "hi": "नए कर्मचारी का स्वागत किट",
+    "mr": "नवीन कर्मचारी स्वागत किट"
+   },
+   "for": {
+    "en": "HR teams, for every new joiner",
+    "hi": "HR टीम, हर नए कर्मचारी के लिए",
+    "mr": "HR टीम, प्रत्येक नवीन कर्मचाऱ्यासाठी"
+   },
+   "line": {
+    "en": "A smaller kit for each new joiner: mug, bottle, T-shirt, diary, ID card and visiting cards. Easy to reorder every month.",
+    "hi": "हर नए कर्मचारी के लिए छोटा किट: मग, बोतल, टी-शर्ट, डायरी, ID कार्ड और विज़िटिंग कार्ड। हर महीने आसानी से दोबारा मँगाएँ।",
+    "mr": "प्रत्येक नवीन कर्मचाऱ्यासाठी छोटा किट: मग, बाटली, टी-शर्ट, डायरी, ID कार्ड व व्हिजिटिंग कार्ड. दर महिन्याला सहज पुन्हा मागवा."
+   },
+   "names": {
+    "en": "Employee names",
+    "hi": "कर्मचारियों के नाम",
+    "mr": "कर्मचाऱ्यांची नावे"
+   },
+   "icons": [
+    "idcard",
+    "shirt",
+    "diary"
+   ],
+   "colour": "#6a3fa0",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "joiners",
+     "label": {
+      "en": "New employees",
+      "hi": "नए कर्मचारी",
+      "mr": "नवीन कर्मचारी"
+     },
+     "default": 5
+    }
+   ],
+   "contents": [
+    {
+     "item": "mug",
+     "rule": "per:joiners:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "bottle",
+     "rule": "per:joiners:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "tshirt-polo",
+     "rule": "per:joiners:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "diary",
+     "rule": "per:joiners:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "pen",
+     "rule": "per:joiners:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "id-card",
+     "rule": "per:joiners:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "lanyard",
+     "rule": "per:joiners:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "visiting-cards",
+     "rule": "per:joiners:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "keychain",
+     "rule": "per:joiners:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "welcome-card",
+     "rule": "per:joiners:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "hamper",
+     "rule": "per:joiners:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "backpack",
+     "rule": "per:joiners:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "desk-plate",
+     "rule": "per:joiners:1",
+     "on": false,
+     "option": null,
+     "print": "name"
+    }
+   ]
+  },
+  {
+   "id": "plant-gmp",
+   "order": 6,
+   "name": {
+    "en": "Plant & GMP compliance pack",
+    "hi": "प्लांट व GMP अनुपालन पैक",
+    "mr": "प्लांट व GMP अनुपालन पॅक"
+   },
+   "for": {
+    "en": "Pharma and manufacturing plants",
+    "hi": "फ़ार्मा और मैन्युफ़ैक्चरिंग प्लांट",
+    "mr": "फार्मा व उत्पादन प्लांट"
+   },
+   "line": {
+    "en": "Equipment nameplates, status and calibration labels, pipeline colour codes, floor marking, PPE and chemical boards, and safety equipment.",
+    "hi": "उपकरण नेमप्लेट, स्टेटस व कैलिब्रेशन लेबल, पाइपलाइन कलर कोड, फ़्लोर मार्किंग, PPE व रसायन बोर्ड और सुरक्षा उपकरण।",
+    "mr": "उपकरण नेमप्लेट, स्टेटस व कॅलिब्रेशन लेबल, पाइपलाइन रंग संकेत, फ्लोअर मार्किंग, PPE व रसायन फलक आणि सुरक्षा साधने."
+   },
+   "names": null,
+   "icons": [
+    "label",
+    "pipe",
+    "tape"
+   ],
+   "colour": "#0b7285",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "equipment",
+     "label": {
+      "en": "Machines / equipment",
+      "hi": "मशीनें / उपकरण",
+      "mr": "मशीन / उपकरणे"
+     },
+     "default": 40
+    },
+    {
+     "id": "rooms",
+     "label": {
+      "en": "Rooms",
+      "hi": "कमरे",
+      "mr": "खोल्या"
+     },
+     "default": 15
+    },
+    {
+     "id": "pipelines",
+     "label": {
+      "en": "Pipelines",
+      "hi": "पाइपलाइन",
+      "mr": "पाइपलाइन"
+     },
+     "default": 20
+    },
+    {
+     "id": "floors",
+     "label": {
+      "en": "Floors",
+      "hi": "मंज़िलें",
+      "mr": "मजले"
+     },
+     "default": 2
+    }
+   ],
+   "contents": [
+    {
+     "item": "equipment-plate",
+     "rule": "per:equipment:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "status-label",
+     "rule": "per:equipment:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "calibration-label",
+     "rule": "per:equipment:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "pipeline-codes",
+     "rule": "per:pipelines:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "door-plate",
+     "rule": "per:rooms:1",
+     "on": true,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "ppe-signs",
+     "rule": "per:rooms:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "chemical-board",
+     "rule": "per:floors:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "safety-sign",
+     "rule": "per:floors:6",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "floor-tape",
+     "rule": "per:floors:4",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "zebra",
+     "rule": "per:floors:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "anti-skid",
+     "rule": "per:floors:1",
+     "on": false,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "evac-plan",
+     "rule": "per:floors:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "glow-sign",
+     "rule": "per:floors:6",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "mimic",
+     "rule": "fixed:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "spill-kit",
+     "rule": "per:floors:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "first-aid",
+     "rule": "per:floors:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "extinguisher",
+     "rule": "per:floors:4",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "safety-poster",
+     "rule": "per:floors:4",
+     "on": false,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "helmet",
+     "rule": "per:floors:10",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    }
+   ]
+  },
+  {
+   "id": "warehouse",
+   "order": 7,
+   "name": {
+    "en": "Warehouse pack",
+    "hi": "वेयरहाउस पैक",
+    "mr": "वेअरहाउस पॅक"
+   },
+   "for": {
+    "en": "Warehouses and stores",
+    "hi": "वेयरहाउस और स्टोर",
+    "mr": "वेअरहाउस व स्टोअर"
+   },
+   "line": {
+    "en": "Floor and zebra tape, rack and bin labels, forklift and dock signs, blind-spot mirrors and safety wear.",
+    "hi": "फ़्लोर व ज़ेब्रा टेप, रैक व बिन लेबल, फ़ोर्कलिफ़्ट व डॉक साइन, ब्लाइंड-स्पॉट मिरर और सुरक्षा पोशाक।",
+    "mr": "फ्लोअर व झेब्रा टेप, रॅक व बिन लेबल, फोर्कलिफ्ट व डॉक फलक, ब्लाइंड-स्पॉट आरसे आणि सुरक्षा पोशाख."
+   },
+   "names": null,
+   "icons": [
+    "tape",
+    "mirror",
+    "helmet"
+   ],
+   "colour": "#b8860b",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "racks",
+     "label": {
+      "en": "Racks",
+      "hi": "रैक",
+      "mr": "रॅक"
+     },
+     "default": 50
+    },
+    {
+     "id": "aisles",
+     "label": {
+      "en": "Aisles",
+      "hi": "गलियारे",
+      "mr": "मार्गिका"
+     },
+     "default": 10
+    },
+    {
+     "id": "docks",
+     "label": {
+      "en": "Loading docks",
+      "hi": "लोडिंग डॉक",
+      "mr": "लोडिंग डॉक"
+     },
+     "default": 4
+    },
+    {
+     "id": "forklifts",
+     "label": {
+      "en": "Forklifts",
+      "hi": "फ़ोर्कलिफ़्ट",
+      "mr": "फोर्कलिफ्ट"
+     },
+     "default": 2
+    }
+   ],
+   "contents": [
+    {
+     "item": "rack-label",
+     "rule": "per:racks:6",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "floor-tape",
+     "rule": "per:aisles:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "zebra",
+     "rule": "per:aisles:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "anti-skid",
+     "rule": "per:docks:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "forklift-sign",
+     "rule": "per:aisles:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "dock-board",
+     "rule": "per:docks:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "mirror",
+     "rule": "every:aisles:3",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "cone",
+     "rule": "per:docks:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "vest",
+     "rule": "per:forklifts:2",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "helmet",
+     "rule": "per:forklifts:2",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "safety-sign",
+     "rule": "per:aisles:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "glow-sign",
+     "rule": "per:aisles:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "extinguisher",
+     "rule": "every:racks:10",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "emergency-light",
+     "rule": "per:docks:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "first-aid",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "barricade",
+     "rule": "per:docks:1",
+     "on": false,
+     "option": null,
+     "print": ""
+    }
+   ]
+  },
+  {
+   "id": "shop-opening",
+   "order": 8,
+   "name": {
+    "en": "Shop & showroom opening pack",
+    "hi": "दुकान व शोरूम उद्घाटन पैक",
+    "mr": "दुकान व शोरूम उद्घाटन पॅक"
+   },
+   "for": {
+    "en": "New shops, showrooms and offices",
+    "hi": "नए दुकान, शोरूम और ऑफ़िस",
+    "mr": "नवीन दुकाने, शोरूम व ऑफिस"
+   },
+   "line": {
+    "en": "Lit sign, timings board, UPI stand, window graphics, staff ID cards and shirts.",
+    "hi": "रोशनी वाला साइन, समय बोर्ड, UPI स्टैंड, खिड़की ग्राफ़िक्स, स्टाफ़ ID कार्ड और शर्ट।",
+    "mr": "प्रकाशित फलक, वेळांचा फलक, UPI स्टँड, खिडकी ग्राफिक्स, कर्मचारी ID कार्ड व शर्ट."
+   },
+   "names": {
+    "en": "Staff names",
+    "hi": "स्टाफ़ के नाम",
+    "mr": "कर्मचाऱ्यांची नावे"
+   },
+   "icons": [
+    "led",
+    "qr",
+    "window"
+   ],
+   "colour": "#c2185b",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "staff",
+     "label": {
+      "en": "Staff",
+      "hi": "स्टाफ़",
+      "mr": "कर्मचारी"
+     },
+     "default": 5
+    },
+    {
+     "id": "counters",
+     "label": {
+      "en": "Billing counters",
+      "hi": "बिलिंग काउंटर",
+      "mr": "बिलिंग काउंटर"
+     },
+     "default": 1
+    }
+   ],
+   "contents": [
+    {
+     "item": "led-sign",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "timings-board",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "open-closed",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "upi-stand",
+     "rule": "per:counters:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "window-vinyl",
+     "rule": "fixed:2",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "id-card",
+     "rule": "per:staff:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "tshirt-polo",
+     "rule": "per:staff:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "cap",
+     "rule": "per:staff:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "visiting-cards",
+     "rule": "per:staff:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "reception-letters",
+     "rule": "fixed:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "clip-frame",
+     "rule": "fixed:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "standee",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "tote",
+     "rule": "fixed:100",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "keychain",
+     "rule": "fixed:100",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "extinguisher",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    }
+   ]
+  },
+  {
+   "id": "clinic",
+   "order": 9,
+   "name": {
+    "en": "Hospital & clinic pack",
+    "hi": "अस्पताल व क्लिनिक पैक",
+    "mr": "रुग्णालय व क्लिनिक पॅक"
+   },
+   "for": {
+    "en": "Hospitals, clinics and labs",
+    "hi": "अस्पताल, क्लिनिक और लैब",
+    "mr": "रुग्णालये, क्लिनिक व लॅब"
+   },
+   "line": {
+    "en": "Room and department signs, direction boards, patient information, evacuation plans and glow exit signs.",
+    "hi": "कमरे व विभाग के साइन, दिशा बोर्ड, मरीज़ सूचना, निकासी योजना और चमकने वाले निकास साइन।",
+    "mr": "खोली व विभाग फलक, दिशादर्शक फलक, रुग्ण माहिती, सुटका आराखडा व चमकणारे बाहेर पडण्याचे फलक."
+   },
+   "names": {
+    "en": "Staff names",
+    "hi": "स्टाफ़ के नाम",
+    "mr": "कर्मचाऱ्यांची नावे"
+   },
+   "icons": [
+    "nameplate",
+    "wheelchair",
+    "firstaid"
+   ],
+   "colour": "#00897b",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "staff",
+     "label": {
+      "en": "Staff",
+      "hi": "स्टाफ़",
+      "mr": "कर्मचारी"
+     },
+     "default": 10
+    },
+    {
+     "id": "rooms",
+     "label": {
+      "en": "Rooms",
+      "hi": "कमरे",
+      "mr": "खोल्या"
+     },
+     "default": 10
+    },
+    {
+     "id": "floors",
+     "label": {
+      "en": "Floors",
+      "hi": "मंज़िलें",
+      "mr": "मजले"
+     },
+     "default": 1
+    }
+   ],
+   "contents": [
+    {
+     "item": "door-plate",
+     "rule": "per:rooms:1",
+     "on": true,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "direction-board",
+     "rule": "per:floors:2",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "patient-board",
+     "rule": "per:floors:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "directory",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "glow-sign",
+     "rule": "per:floors:4",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "evac-plan",
+     "rule": "per:floors:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "fire-numbers",
+     "rule": "per:floors:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "safety-sign",
+     "rule": "per:floors:4",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "id-card",
+     "rule": "per:staff:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "lanyard",
+     "rule": "per:staff:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "desk-plate",
+     "rule": "per:staff:1",
+     "on": false,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "extinguisher",
+     "rule": "per:floors:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "wheelchair",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "stretcher",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "first-aid",
+     "rule": "per:floors:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "emergency-light",
+     "rule": "per:floors:2",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "upi-stand",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    }
+   ]
+  },
+  {
+   "id": "event",
+   "order": 10,
+   "name": {
+    "en": "Event & conference pack",
+    "hi": "इवेंट व कॉन्फ़्रेंस पैक",
+    "mr": "इव्हेंट व कॉन्फरन्स पॅक"
+   },
+   "for": {
+    "en": "Conferences, launches and annual days",
+    "hi": "कॉन्फ़्रेंस, लॉन्च और वार्षिक दिवस",
+    "mr": "कॉन्फरन्स, लाँच व वार्षिक दिवस"
+   },
+   "line": {
+    "en": "Badges with lanyards, delegate bags and diaries, standees, stage backdrop, banners and mementos.",
+    "hi": "लैनयार्ड सहित बैज, डेलीगेट बैग व डायरी, स्टैंडी, स्टेज बैकड्रॉप, बैनर और स्मृति चिह्न।",
+    "mr": "लॅनयार्डसह बॅज, प्रतिनिधी बॅग व डायरी, स्टँडी, स्टेज बॅकड्रॉप, बॅनर व स्मृतिचिन्हे."
+   },
+   "names": {
+    "en": "Guest names",
+    "hi": "मेहमानों के नाम",
+    "mr": "पाहुण्यांची नावे"
+   },
+   "icons": [
+    "badge",
+    "standee",
+    "tote"
+   ],
+   "colour": "#283593",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "guests",
+     "label": {
+      "en": "Guests",
+      "hi": "मेहमान",
+      "mr": "पाहुणे"
+     },
+     "default": 200
+    },
+    {
+     "id": "speakers",
+     "label": {
+      "en": "Speakers & VIPs",
+      "hi": "वक्ता व VIP",
+      "mr": "वक्ते व VIP"
+     },
+     "default": 5
+    }
+   ],
+   "contents": [
+    {
+     "item": "id-card",
+     "rule": "per:guests:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "lanyard",
+     "rule": "per:guests:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "wristband",
+     "rule": "per:guests:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "tote",
+     "rule": "per:guests:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "diary",
+     "rule": "per:guests:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "pen",
+     "rule": "per:guests:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "bottle",
+     "rule": "per:guests:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "standee",
+     "rule": "fixed:4",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "backdrop",
+     "rule": "fixed:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "banner",
+     "rule": "fixed:2",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "table-tent",
+     "rule": "per:speakers:1",
+     "on": true,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "memento",
+     "rule": "per:speakers:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "certificate",
+     "rule": "per:guests:1",
+     "on": false,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "mug",
+     "rule": "per:guests:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "tshirt-round",
+     "rule": "per:guests:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    }
+   ]
+  },
+  {
+   "id": "festival",
+   "order": 11,
+   "name": {
+    "en": "Festival gifting pack",
+    "hi": "त्योहार उपहार पैक",
+    "mr": "सण भेटवस्तू पॅक"
+   },
+   "for": {
+    "en": "Diwali, New Year and other festivals",
+    "hi": "दिवाली, नया साल और अन्य त्योहार",
+    "mr": "दिवाळी, नवीन वर्ष व इतर सण"
+   },
+   "line": {
+    "en": "Branded gift boxes for staff and clients: dry fruits, mugs, calendars and greeting cards.",
+    "hi": "स्टाफ़ और ग्राहकों के लिए ब्रांडेड गिफ़्ट बॉक्स: ड्राई फ्रूट, मग, कैलेंडर और शुभकामना कार्ड।",
+    "mr": "कर्मचारी व ग्राहकांसाठी ब्रँडेड गिफ्ट बॉक्स: सुका मेवा, मग, कॅलेंडर व शुभेच्छा कार्ड."
+   },
+   "names": {
+    "en": "Names",
+    "hi": "नाम",
+    "mr": "नावे"
+   },
+   "icons": [
+    "gift",
+    "mug",
+    "calendar"
+   ],
+   "colour": "#e65100",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "people",
+     "label": {
+      "en": "People",
+      "hi": "लोग",
+      "mr": "व्यक्ती"
+     },
+     "default": 50
+    }
+   ],
+   "contents": [
+    {
+     "item": "hamper",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "dryfruit",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "mug",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "calendar",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "welcome-card",
+     "rule": "per:people:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "bottle",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "diary",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "keychain",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "coasters",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "cushion",
+     "rule": "per:people:1",
+     "on": false,
+     "option": null,
+     "print": "name"
+    }
+   ]
+  },
+  {
+   "id": "awards",
+   "order": 12,
+   "name": {
+    "en": "Awards & recognition pack",
+    "hi": "पुरस्कार व सम्मान पैक",
+    "mr": "पुरस्कार व सन्मान पॅक"
+   },
+   "for": {
+    "en": "Annual awards and long-service days",
+    "hi": "वार्षिक पुरस्कार और लंबी सेवा सम्मान",
+    "mr": "वार्षिक पुरस्कार व दीर्घ सेवा सन्मान"
+   },
+   "line": {
+    "en": "Acrylic trophies, gold mirror plaques, medals, certificates and frames.",
+    "hi": "एक्रिलिक ट्रॉफ़ी, गोल्ड मिरर प्लाक, पदक, प्रमाणपत्र और फ़्रेम।",
+    "mr": "ॲक्रेलिक ट्रॉफी, गोल्ड मिरर प्लाक, पदके, प्रमाणपत्रे व फ्रेम."
+   },
+   "names": {
+    "en": "Award winner names",
+    "hi": "पुरस्कार विजेताओं के नाम",
+    "mr": "पुरस्कार विजेत्यांची नावे"
+   },
+   "icons": [
+    "trophy",
+    "medal",
+    "certificate"
+   ],
+   "colour": "#8d6e00",
+   "photo": null,
+   "inputs": [
+    {
+     "id": "awardees",
+     "label": {
+      "en": "Award winners",
+      "hi": "पुरस्कार विजेता",
+      "mr": "पुरस्कार विजेते"
+     },
+     "default": 20
+    },
+    {
+     "id": "participants",
+     "label": {
+      "en": "Participants",
+      "hi": "प्रतिभागी",
+      "mr": "सहभागी"
+     },
+     "default": 100
+    }
+   ],
+   "contents": [
+    {
+     "item": "trophy",
+     "rule": "per:awardees:1",
+     "on": true,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "memento",
+     "rule": "per:awardees:1",
+     "on": false,
+     "option": null,
+     "print": "both"
+    },
+    {
+     "item": "medal",
+     "rule": "per:awardees:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "certificate",
+     "rule": "per:participants:1",
+     "on": true,
+     "option": null,
+     "print": "name"
+    },
+    {
+     "item": "cert-frame",
+     "rule": "per:awardees:1",
+     "on": true,
+     "option": null,
+     "print": ""
+    },
+    {
+     "item": "backdrop",
+     "rule": "fixed:1",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    },
+    {
+     "item": "standee",
+     "rule": "fixed:2",
+     "on": false,
+     "option": null,
+     "print": "logo"
+    }
+   ]
+  }
+ ]
+}
