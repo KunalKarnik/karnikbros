@@ -23,6 +23,7 @@ export const PHOTOS = {
   "zebra-tape": ["photo-zebra-tape.webp"],
   "sandwich-acrylic": ["photo-sandwich-acrylic-letter.webp"],
   "gold-mirror-acrylic": ["photo-gold-mirror-letter.webp"],
+  "acrylic-stands": ["photo-acrylic-stands.webp"],
   "anti-skid-tape": ["photo-anti-skid-tape.webp"],
   "write-protect": ["photo-write-protect.webp"],
 };
@@ -58,6 +59,9 @@ export const EXTRA = [
     ["Letters cut from gold mirror acrylic, for a rich look on reception walls, name boards and doors.",
       "गोल्ड मिरर एक्रिलिक से कटे अक्षर, रिसेप्शन की दीवार, नाम बोर्ड और दरवाज़ों पर शानदार दिखने के लिए।",
       "गोल्ड मिरर ॲक्रेलिकमधून कापलेली अक्षरे, रिसेप्शनची भिंत, नावाचे फलक व दरवाज्यांवर आकर्षक दिसण्यासाठी."]),
+  quoted("acrylic-stands", "frames", "3926",
+    ["Acrylic stands", "एक्रिलिक स्टैंड", "ॲक्रेलिक स्टँड"],
+    ["Table and desk stands in clear, black or white acrylic, made to the size of your label, sign or certificate.", "आपके लेबल, साइन या प्रमाणपत्र के आकार में बने पारदर्शी, काले या सफ़ेद एक्रिलिक के टेबल और डेस्क स्टैंड।", "तुमच्या लेबल, फलक किंवा प्रमाणपत्राच्या आकारात बनवलेले पारदर्शक, काळे किंवा पांढरे ॲक्रेलिकचे टेबल व डेस्क स्टँड."]),
 ];
 
 const RENAME = {

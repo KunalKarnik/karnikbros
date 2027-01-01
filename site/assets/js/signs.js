@@ -42,11 +42,11 @@ export const SIGNS = [
     line: ["Display boards, backlit signs, poster frames and outdoor LED signs.",
       "डिस्प्ले बोर्ड, बैकलिट साइन, पोस्टर फ़्रेम और आउटडोर LED साइन।",
       "डिस्प्ले बोर्ड, बॅकलिट फलक, पोस्टर फ्रेम व आउटडोअर LED फलक."] },
-  { id: "acrylics", products: ["acrylic-reverse-print", "acrylic-cut-letters", "sandwich-acrylic", "gold-mirror-acrylic"], cover: "photo-gold-mirror-letter.webp",
+  { id: "acrylics", products: ["acrylic-reverse-print", "acrylic-cut-letters", "sandwich-acrylic", "gold-mirror-acrylic", "acrylic-stands"], cover: "photo-gold-mirror-letter.webp",
     name: ["Acrylics", "एक्रिलिक", "ॲक्रेलिक"],
-    line: ["Clear printed acrylic, cut letters, sandwich letters and golden mirror letters.",
-      "छपा हुआ क्लियर एक्रिलिक, कट अक्षर, सैंडविच अक्षर और गोल्डन मिरर अक्षर।",
-      "छापलेले क्लिअर ॲक्रेलिक, कट अक्षरे, सँडविच अक्षरे व गोल्डन मिरर अक्षरे."] },
+    line: ["Clear printed acrylic, cut letters, sandwich letters, golden mirror letters and stands.",
+      "छपा हुआ क्लियर एक्रिलिक, कट अक्षर, सैंडविच अक्षर, गोल्डन मिरर अक्षर और स्टैंड।",
+      "छापलेले क्लिअर ॲक्रेलिक, कट अक्षरे, सँडविच अक्षरे, गोल्डन मिरर अक्षरे व स्टँड."] },
 ];
 export const MORE = { id: "more", name: ["More products", "और प्रोडक्ट", "आणखी प्रॉडक्ट"],
   line: ["Floor and safety tapes, banners, flags, tamper-proof stickers and more.", "फ़्लोर व सुरक्षा टेप, बैनर, झंडे, टैम्पर-प्रूफ़ स्टिकर और भी।", "फ्लोअर व सुरक्षा टेप, बॅनर, झेंडे, टॅम्पर-प्रूफ स्टिकर व इतर."] };
