@@ -160,3 +160,8 @@
 .hero-search { margin: -8px 0 26px; }
 .hero-search .search { max-width: 520px; }
 @media (max-width: 860px) { .hero-search .search .go { padding: 0 14px; } }
+
+/* About strip (facts + a short paragraph about us) */
+.about-strip { padding: 40px 0 8px; }
+.about-strip .facts { margin: 0 0 16px; }
+.about-strip p { max-width: 80ch; color: var(--muted); line-height: 1.65; margin: 0; }

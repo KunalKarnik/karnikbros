@@ -1,6 +1,7 @@
 // Home page: real photos of our work in the hero, a scrolling client strip, and the "Under one roof"
 // signpost that shows one sign at a time as you scroll.
 import { CONTACT, mailto, whatsapp } from "./config.js";
+import { U } from "./urls.js";
 import { t, esc, lang } from "./i18n.js";
 import { initChrome } from "./common.js";
 import { SIGNS, MORE, CLIENTS, productsFor } from "./signs.js";
@@ -91,16 +92,16 @@ function workPhotos() {
   let i = 0, plateI = 0;
   const slide = (w, j) => {
     const on = j === i, attrs = `role="group" aria-roledescription="slide" aria-label="${j + 1} / ${WORK.length}: ${esc(capOf(w))}"${on ? "" : ' tabindex="-1" aria-hidden="true"'}`;
-    if (w.designer) return `<a class="shot designer${on ? " on" : ""}" href="/design" ${attrs}><div class="plates" id="hero-plates"></div></a>`;
+    if (w.designer) return `<a class="shot designer${on ? " on" : ""}" href="${U.design(lang())}" ${attrs}><div class="plates" id="hero-plates"></div></a>`;
     // Lit signs: each photo "switches on" in turn.
-    if (w.lit) return `<a class="shot lit${on ? " on" : ""}" href="/products?s=${w.sign}" ${attrs}>${w.lit.map((n, k) =>
+    if (w.lit) return `<a class="shot lit${on ? " on" : ""}" href="${U.section(lang(), w.sign)}" ${attrs}>${w.lit.map((n, k) =>
       `<img class="ph${k === 0 ? " now" : ""}" ${src(n)} alt="${esc(tr(w.caps[k]))}" width="480" height="640" loading="lazy" decoding="async">`).join("")}</a>`;
     const still = `<img class="ph" ${src(w.img)} alt="${esc(tr(w.cap))}" width="480" height="640"${j === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
     const media = w.video && !reduce
       ? `<video class="ph" muted playsinline loop preload="none" poster="/img/work/${w.img}-640.webp?v=${IMG_V}" aria-label="${esc(tr(w.cap))}">
            <source src="/img/work/${w.video}.webm" type="video/webm"><source src="/img/work/${w.video}.mp4" type="video/mp4"></video>`
       : still;
-    return `<a class="shot${w.wide ? " wide" : ""}${on ? " on" : ""}" href="/products?s=${w.sign}" ${attrs}>
+    return `<a class="shot${w.wide ? " wide" : ""}${on ? " on" : ""}" href="${U.section(lang(), w.sign)}" ${attrs}>
         ${w.wide ? `<img class="blur" ${src(w.img)} alt="" aria-hidden="true" loading="lazy" decoding="async">` : ""}${media}</a>`;
   };
   const draw = () => {
@@ -113,9 +114,9 @@ function workPhotos() {
   };
   const setCap = () => {
     const w = WORK[i];
-    if (w.designer) { cap.innerHTML = `${esc(t("h2.made"))} · <a href="/design">${esc(t("h2.designYours"))} →</a>`; return; }
+    if (w.designer) { cap.innerHTML = `${esc(t("h2.made"))} · <a href="${U.design(lang())}">${esc(t("h2.designYours"))} →</a>`; return; }
     const sg = SIGNS.find((x) => x.id === w.sign);
-    cap.innerHTML = `${esc(tr(w.cap))} · <a href="/products?s=${w.sign}">${esc(sg ? tr(sg.name) : t("h2.seeMore"))} →</a>`;
+    cap.innerHTML = `${esc(tr(w.cap))} · <a href="${U.section(lang(), w.sign)}">${esc(sg ? tr(sg.name) : t("h2.seeMore"))} →</a>`;
   };
   // Play the video on the current slide only; cycle the plates only while the designer slide shows.
   const media = () => {
@@ -202,15 +203,15 @@ function signpost() {
   const draw = () => {
     ol.innerHTML = SIGNS.map((sg, i) => `
       <li class="sign-row ${i % 2 ? "left" : "right"}" id="sign-${sg.id}" data-i="${i}">
-        <div class="hold"><a class="sign" href="/products?s=${sg.id}">
+        <div class="hold"><a class="sign" href="${U.section(lang(), sg.id)}">
           <span class="num">${String(i + 1).padStart(2, "0")}</span>
           <span class="title">${esc(tr(sg.name))}</span>
           <span class="line">${esc(tr(sg.line))}</span>
           <span class="go">${t("sign.see")} →</span>
         </a></div>
-        <a class="photo" href="/products?s=${sg.id}" tabindex="-1" aria-hidden="true">${imgFor(sg)}</a>
+        <a class="photo" href="${U.section(lang(), sg.id)}" tabindex="-1" aria-hidden="true">${imgFor(sg)}</a>
       </li>`).join("") + `
-      <li class="sign-row base"><a class="more" href="/products?s=more"><strong>${esc(tr(MORE.name))} →</strong><span>${esc(tr(MORE.line))}</span></a></li>`;
+      <li class="sign-row base"><a class="more" href="${U.section(lang(), "more")}"><strong>${esc(tr(MORE.name))} →</strong><span>${esc(tr(MORE.line))}</span></a></li>`;
     rail.innerHTML = SIGNS.map((sg, i) => `<a href="#sign-${sg.id}" data-i="${i}"><span>${esc(tr(sg.name))}</span></a>`).join("");
     observe();
   };
@@ -278,7 +279,7 @@ function packsBand() {
     if (!d || !ul) { document.querySelector(".packs-band")?.remove(); return; }
     const pk = (o) => (o && (o[lang()] || o.en)) || "";
     ul.innerHTML = d.packs.slice(0, 4).map((p) => `
-      <li><a class="pk-card" href="/packs?p=${p.id}">${cover(p)}
+      <li><a class="pk-card" href="${U.pack(lang(), p.id)}">${cover(p)}
         <span class="pk-for">${esc(pk(p.for))}</span><strong>${esc(pk(p.name))}</strong>
         <span class="pk-go">${t("pk.build")} →</span></a></li>`).join("");
     all.textContent = `${t("h2.packsAll", { n: d.packs.length })} →`;

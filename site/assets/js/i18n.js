@@ -333,9 +333,10 @@ const MATERIALS = {
 };
 
 const IDX = { en: 0, hi: 1, mr: 2 };
-let current = "en";
-try { current = localStorage.getItem("kb-lang") || "en"; } catch {}
-if (!IDX[current] && current !== "en") current = "en";
+// The page address decides the language: /hi/... Hindi, /mr/... Marathi, everything else English.
+let current = (typeof location !== "undefined" && (location.pathname.match(/^\/(hi|mr)(?:\/|$)/) || [])[1]) || "en";
+// Page builder only (Node): render in a given language.
+export function useLang(l) { current = IDX[l] != null ? l : "en"; }
 
 export const lang = () => current;
 // Translate into a given language (used for plate wording, which has its own language).
@@ -355,12 +356,16 @@ export function t(key, vars = {}) {
 export const pick = (o) => (o && (o[current] || o.en)) || "";
 export const material = (name) => (current === "en" ? name : (MATERIALS[name]?.[IDX[current] - 1] || name));
 
+// Changing language opens the same page under its language address (/hi, /mr or none).
 export function setLang(l) {
-  current = LANGS[l] ? l : "en";
-  try { localStorage.setItem("kb-lang", current); } catch {}
-  applyStatic();
-  document.dispatchEvent(new CustomEvent("langchange", { detail: current }));
+  l = LANGS[l] ? l : "en";
+  try { localStorage.setItem("kb-lang", l); } catch {}
+  if (l === current) return;
+  const rest = (location.pathname.replace(/^\/(hi|mr)(?=\/|$)/, "") || "/") + location.search + location.hash;
+  location.href = l === "en" ? rest : `/${l}${rest.startsWith("/") ? rest : "/" + rest}`;
 }
+// Internal link in the current language: href("/products") -> "/hi/products" on Hindi pages.
+export const href = (path) => (current === "en" ? path : `/${current}${path === "/" ? "/" : path}`);
 
 export function applyStatic(root = document) {
   document.documentElement.lang = current;

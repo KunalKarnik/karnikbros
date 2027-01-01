@@ -1,6 +1,7 @@
 // Product search: products, product groups (signs) and ready designs, in English, Hindi and Marathi.
 // Used by the search box on the home page and on the Products page.
 import { t, pick, esc, lang } from "./i18n.js";
+import { U } from "./urls.js";
 import { SIGNS, MORE } from "./signs.js";
 
 const L = { en: 0, hi: 1, mr: 2 };
@@ -40,7 +41,7 @@ export async function buildIndex(cat) {
     index.push({
       type: "product", id: p.id, sign: sg, designer: p.designer,
       title: () => pick(p.name), sub: () => tr(sg.name),
-      href: `/products?s=${sg.id}#p-${p.id}`,
+      href: U.product(lang(), p.id),
       name: norm([p.name.en, p.name.hi, p.name.mr].join(" ")),
       text: norm([v.map((x) => [x.name, x.print, x.hsn, x.note?.en, x.note?.hi, x.note?.mr].join(" ")).join(" "), sg.name.join(" "), p.family,
         // fixing and finishing options offered for this product (magnet, stand, chain, ACP…)
@@ -48,14 +49,14 @@ export async function buildIndex(cat) {
     });
   }
   for (const sg of [...SIGNS, MORE]) {
-    index.push({ type: "group", id: sg.id, title: () => tr(sg.name), sub: () => t("search.group"), href: `/products?s=${sg.id}`,
+    index.push({ type: "group", id: sg.id, title: () => tr(sg.name), sub: () => t("search.group"), href: U.section(lang(), sg.id),
       name: norm(sg.name.join(" ")), text: norm(sg.line.join(" ")) });
   }
   for (const r of READY) {
     const tpl = templates.find((x) => x.id === r.id);
     if (!tpl || !cat.products.some((p) => p.id === r.product)) continue;
     index.push({ type: "ready", id: r.id, designer: true, title: () => tpl.name[L[lang()]] || tpl.name[0], sub: () => t("search.ready"),
-      href: `/design?product=${r.product}&template=${r.id}`, name: norm(tpl.name.join(" ")), text: norm(r.words) });
+      href: U.design(lang(), `?product=${r.product}&template=${r.id}`), name: norm(tpl.name.join(" ")), text: norm(r.words) });
   }
   return index;
 }
@@ -102,7 +103,7 @@ export function mountSearch(form, getReady) {
     list.innerHTML = (items.length ? items.map((it, i) => `<li role="option" id="sr-${i}" aria-selected="${i === active}">
         <a href="${it.href}"><span class="ico ico-${it.type}" aria-hidden="true"></span><span class="t">${esc(it.title())}<small>${esc(it.sub())}</small></span>${it.designer ? `<span class="tag">${t("search.designable")}</span>` : ""}</a></li>`).join("")
       : `<li class="none">${t("search.none")}</li>`) +
-      `<li class="all"><a href="/products?q=${encodeURIComponent(q)}">${t("search.all", { q: esc(q) })} →</a></li>`;
+      `<li class="all"><a href="${U.products(lang())}?q=${encodeURIComponent(q)}">${t("search.all", { q: esc(q) })} →</a></li>`;
     list.hidden = false;
     input.setAttribute("aria-expanded", "true");
   };
@@ -121,7 +122,7 @@ export function mountSearch(form, getReady) {
     ev.preventDefault();
     const q = input.value.trim();
     if (active >= 0 && items[active]) location.href = items[active].href;
-    else if (q) location.href = `/products?q=${encodeURIComponent(q)}`;
+    else if (q) location.href = `${U.products(lang())}?q=${encodeURIComponent(q)}`;
   });
   document.addEventListener("click", (ev) => { if (!form.contains(ev.target)) close(); });
   document.addEventListener("langchange", () => { if (!list.hidden) draw(); });

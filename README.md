@@ -228,3 +228,21 @@ The builder saves per pack in the browser, shares as a link (`/packs?p=<id>#s=�
 and downloads Excel (ExcelJS, loaded only on click) and PDF (jsPDF). Outputs are always in English for the office.
 Pack and item pictures are drawn placeholders (`site/assets/js/pack-art.js`) until real photos are added.
 `scripts/make_packs.py` is the generator used to create the first version of these tabs.
+
+## Search engines (SEO): pages built ahead
+
+`npm run build:pages` (scripts/build-pages.mjs) writes every page as real HTML, in English, Hindi (`/hi/…`) and
+Marathi (`/mr/…`): home, `/products`, each section (`/products/<section>`), each product
+(`/products/<section>/<product>`), `/packs`, each pack (`/packs/<id>`) and `/design`. Each page has its own title,
+description, canonical address, hreflang links to the other languages, share-preview tags with a 1200×630 image
+(`site/img/og/`), and structured data (LocalBusiness, Product with price per sq in/cm, BreadcrumbList, FAQPage,
+ItemList). It also writes `sitemap.xml` with language alternates and product photos.
+
+- Page templates live in `templates/` (index, products, packs, design). **Edit templates there, not in `site/`**,
+  then run `npm run build:pages`. The hourly workflow runs it after the Sheet sync, so price and product changes
+  reach the pages automatically.
+- Wording for search (section text, questions, titles, descriptions) is in `scripts/seo/copy.mjs`.
+  Addresses (section and product slugs) are in `site/assets/js/urls.js`.
+- The language is taken from the address (`/hi`, `/mr`); the language menu opens the same page in the other language.
+  Old addresses (`/products?s=…`, `/packs?p=…`) forward to the new ones in the browser.
+- Search results (`/products?q=…`) are kept out of Google (robots.txt and `noindex`).

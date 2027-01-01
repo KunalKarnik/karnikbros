@@ -109,3 +109,7 @@
   .packs-band .pk-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
   .packs-band .pk-grid > li { scroll-snap-align: start; }
 }
+.pk-static { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.pk-static li { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+.pk-static .ic { width: 24px; height: 24px; flex: none; }
+.pk-crumb + .crumbs, .crumbs + .pk-head { margin-top: 0; }

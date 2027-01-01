@@ -1,6 +1,7 @@
 // Shared navigation bar: Products (with a drop-down of the product groups), Packs, Plate designer,
 // Contact, and a menu button on phones.
 import { t, esc, lang } from "./i18n.js";
+import { U } from "./urls.js";
 import { SIGNS, MORE } from "./signs.js";
 
 const L = { en: 0, hi: 1, mr: 2 };
@@ -15,14 +16,14 @@ export function mountNav(active = "") {
       <div class="dd">
         <button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-products"${active === "products" ? ' aria-current="page"' : ""}>${t("nav.products")} <span aria-hidden="true">▾</span></button>
         <div class="dd-panel" id="dd-products">
-          <ul>${SIGNS.map((s, i) => `<li><a href="/products?s=${s.id}"><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(tr(s.name))}</a></li>`).join("")}
-            <li><a href="/products?s=${MORE.id}"><span class="n">+</span>${esc(tr(MORE.name))}</a></li></ul>
-          <a class="dd-all" href="/products">${t("nav.allProducts")} →</a>
+          <ul>${SIGNS.map((s, i) => `<li><a href="${U.section(lang(), s.id)}"><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(tr(s.name))}</a></li>`).join("")}
+            <li><a href="${U.section(lang(), MORE.id)}"><span class="n">+</span>${esc(tr(MORE.name))}</a></li></ul>
+          <a class="dd-all" href="${U.products(lang())}">${t("nav.allProducts")} →</a>
         </div>
       </div>
-      <a href="/packs"${active === "packs" ? ' aria-current="page"' : ""}>${t("nav.packs")}</a>
-      <a href="/design"${active === "design" ? ' aria-current="page"' : ""}>${t("nav.designer")}</a>
-      <a href="${onHome || active === "products" ? "" : "/"}#contact">${t("nav.contact")}</a>`;
+      <a href="${U.packs(lang())}"${active === "packs" ? ' aria-current="page"' : ""}>${t("nav.packs")}</a>
+      <a href="${U.design(lang())}"${active === "design" ? ' aria-current="page"' : ""}>${t("nav.designer")}</a>
+      <a href="${onHome || active === "products" ? "" : U.home(lang())}#contact">${t("nav.contact")}</a>`;
   };
   draw();
   document.addEventListener("langchange", draw);

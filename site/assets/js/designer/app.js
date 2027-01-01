@@ -2,6 +2,7 @@ import { t, tIn, pick, esc, inr, lang, LANGS } from "../i18n.js";
 import { initChrome } from "../common.js";
 import { mountNav } from "../nav.js";
 import { CONTACT, mailto, whatsapp } from "../config.js";
+import { U } from "../urls.js";
 import { TEMPLATES, DEFAULT_TEMPLATE, label } from "./templates.js";
 import { FONTS, loadFonts, FINISHES, checkLayout, price, itemName, uid, fmt, fmtArea, inksUsed, optionGroups, chosen, optionCost, areaIn, standCut } from "./model.js";
 import { svgMarkup, padFor, unitLabel } from "./render.js";
@@ -395,7 +396,7 @@ function renderPanel() {
   derive();
   panel.innerHTML = `
   <section class="sec">
-    <a href="/products" class="hint" style="text-decoration:none">${t("d.back")}</a>
+    <a href="${U.products(lang())}" class="hint" style="text-decoration:none">${t("d.back")}</a>
     <label class="field" style="margin-top:14px"><span>${t("d.product")}</span>
       <select id="product">${designProducts().map((x) => `<option value="${x.id}" ${x.id === p.id ? "selected" : ""}>${esc(pick(x.name))}</option>`).join("")}</select></label>
     ${vs.length > 1 ? `<label class="field"><span>${t("d.variant")}</span>

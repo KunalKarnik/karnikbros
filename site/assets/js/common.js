@@ -1,5 +1,6 @@
 import { CONTACT, whatsapp } from "./config.js";
-import { t, esc, mountLangSelect, applyStatic } from "./i18n.js";
+import { t, esc, lang, LANGS, mountLangSelect, applyStatic } from "./i18n.js";
+import { inLang, SITE_LANGS } from "./urls.js";
 
 export function renderFooter(el) {
   const draw = () => {
@@ -16,6 +17,7 @@ export function renderFooter(el) {
           <img src="/img/brand/founder-160.webp" srcset="/img/brand/founder-160.webp 1x, /img/brand/founder.webp 2x" width="64" height="88" alt="${esc(t("foot.founderAlt"))}" loading="lazy" decoding="async">
           <figcaption>${t("foot.founder")}<br><span>© ${new Date().getFullYear()} Karnik Brothers</span></figcaption>
         </figure><span>${t("foot.built")}</span></div>
+      <nav class="foot-langs" aria-label="${t("lang.label")}">${SITE_LANGS.map((l) => `<a href="${inLang(l)}" hreflang="${l}" lang="${l}"${l === lang() ? ' aria-current="true"' : ""}>${LANGS[l]}</a>`).join(" · ")}</nav>
     </div>`;
   };
   draw();

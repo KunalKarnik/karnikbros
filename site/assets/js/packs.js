@@ -1,4 +1,5 @@
-// Packs: /packs lists every pack; /packs?p=<id> opens the builder for one pack.
+// Packs: /packs lists every pack; /packs/<id> opens the builder for one pack (pages built ahead by
+// scripts/build-pages.mjs; this script takes over the content once the data has loaded).
 // Data: /data/packs.json (from the Sheet's pack tabs) and /data/catalogue.json (for prices of items
 // that are existing products: rate x size from the Products tab, so no price is repeated).
 // The builder keeps its state in localStorage per pack, and can be shared as a link (#s=...).
@@ -8,6 +9,11 @@ import { initChrome } from "./common.js";
 import { mountNav } from "./nav.js";
 import { enrich } from "./extras.js";
 import { icon, cover } from "./pack-art.js";
+import { U } from "./urls.js";
+
+// Old addresses: /packs?p=<id>#s=… now live at /packs/<id>#s=…
+const oldP = new URLSearchParams(location.search).get("p");
+if (oldP) location.replace(U.pack(lang(), oldP) + location.hash);
 
 initChrome();
 mountNav("packs");
@@ -83,7 +89,7 @@ function load() {
   if (h) {
     try {
       const s = JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g, "+").replace(/_/g, "/")))));
-      if (s && s.rows) { history.replaceState(null, "", location.pathname + location.search); return { ...fresh(), ...s, logo: null }; }
+      if (s && s.rows) { history.replaceState(null, "", location.pathname); return { ...fresh(), ...s, logo: null }; }
     } catch { /* bad link: fall back */ }
   }
   try { const s = JSON.parse(localStorage.getItem(key())); if (s && s.v === 1 && s.rows) return s; } catch { /* ignore */ }
@@ -92,7 +98,7 @@ function load() {
 function shareLink(withNames = true) {
   const s = { v: 1, in: st.in, rows: st.rows, names: withNames ? st.names : "" };
   const b = btoa(unescape(encodeURIComponent(JSON.stringify(s)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  return `${location.origin}/packs?p=${pack.id}#s=${b}`;
+  return `${location.origin}${U.pack(lang(), pack.id)}#s=${b}`;
 }
 const names = () => st.names.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
 
@@ -102,7 +108,7 @@ function renderList() {
   main.innerHTML = `
     <header class="phead"><p class="eyebrow">${t("pk.eyebrow")}</p><h1>${t("pk.title")}</h1><p>${t("pk.intro")}</p></header>
     <ul class="pk-grid">${data.packs.map((p) => `
-      <li><a class="pk-card" href="/packs?p=${p.id}">
+      <li><a class="pk-card" href="${U.pack(lang(), p.id)}">
         ${cover(p)}
         <span class="pk-for">${esc(pick(p.for))}</span>
         <strong>${esc(pick(p.name))}</strong>
@@ -117,7 +123,7 @@ function renderBuilder() {
   document.title = `${pick(pack.name)} · Karnik Brothers`;
   const nm = pack.names;
   main.innerHTML = `
-    <p class="pk-crumb"><a href="/packs">← ${t("pk.back")}</a></p>
+    <p class="pk-crumb"><a href="${U.packs(lang())}">← ${t("pk.back")}</a></p>
     <header class="pk-head">
       <div><p class="eyebrow">${esc(pick(pack.for))}</p><h1>${esc(pick(pack.name))}</h1><p>${esc(pick(pack.line))}</p></div>
       ${cover(pack)}
@@ -420,12 +426,10 @@ async function pdf() {
 
 // ------------------------------------------------------------------ start
 function route() {
-  const id = new URLSearchParams(location.search).get("p");
+  const id = document.body.dataset.pack || "";
   pack = id ? data.packs.find((p) => p.id === id) || null : null;
   if (pack) { st = load(); renderBuilder(); } else renderList();
 }
-document.addEventListener("langchange", () => { if (data) route(); });
-addEventListener("popstate", () => data && route());
 Promise.all([fetch("/data/packs.json").then((r) => r.json()), fetch("/data/catalogue.json").then((r) => r.json())])
   .then(([p, c]) => { data = p; cat = enrich(c); route(); })
   .catch(() => { main.innerHTML = `<p class="loading">${t("pk.eyebrow")}: …</p>`; });
