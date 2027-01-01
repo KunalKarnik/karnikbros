@@ -434,8 +434,6 @@ function renderPanel() {
     </div>
   </section>
 
-  ${optionSections()}
-  ${groups().length ? `<div class="views m" id="views-m" aria-label="${t("v.side")}"></div>` : ""}
 
   <section class="sec">
     <h2>${t("d.content")}</h2>
@@ -458,6 +456,8 @@ function renderPanel() {
     <h2>${t("d.check")}</h2>
     <ul class="checks" id="checks"></ul>
   </section>
+  ${optionSections()}
+  ${groups().length ? `<div class="views m" id="views-m" aria-label="${t("v.side")}"></div>` : ""}
 
   <section class="sec price-box">
     <h2>${t("d.price")}</h2>
