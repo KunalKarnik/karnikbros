@@ -1,5 +1,5 @@
 // Shared navigation bar: Products (with a drop-down of the 8 product groups), Plate designer,
-// Clients, Contact, and a menu button on phones.
+// Contact, and a menu button on phones.
 import { t, esc, lang } from "./i18n.js";
 import { SIGNS, MORE } from "./signs.js";
 
@@ -21,7 +21,6 @@ export function mountNav(active = "") {
         </div>
       </div>
       <a href="/design"${active === "design" ? ' aria-current="page"' : ""}>${t("nav.designer")}</a>
-      <a href="${onHome ? "" : "/"}#clients-h">${t("nav.clients")}</a>
       <a href="${onHome || active === "products" ? "" : "/"}#contact">${t("nav.contact")}</a>`;
   };
   draw();
