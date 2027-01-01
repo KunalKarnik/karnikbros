@@ -5,8 +5,11 @@ import { t, pick, esc, lang } from "./i18n.js";
 import { initChrome } from "./common.js";
 import { SIGNS, MORE, productsFor } from "./signs.js";
 import { art } from "./art.js";
+import { mountNav } from "./nav.js";
+import { buildIndex, search, mountSearch, searchBox } from "./search.js";
 
 initChrome();
+mountNav("products");
 const L = { en: 0, hi: 1, mr: 2 };
 const tr = (arr) => arr[L[lang()]] || arr[0];
 const GROUPS = [...SIGNS, MORE];
@@ -17,7 +20,10 @@ const cheapest = (p) => p.variants.filter((v) => v.rate != null && SQCM[v.rateUn
   .reduce((a, v) => (!a || v.rate / SQCM[v.rateUnit] < a.rate / SQCM[a.rateUnit] ? v : a), null);
 let cat = null;
 
-const current = () => GROUPS.find((g) => g.id === new URLSearchParams(location.search).get("s")) || GROUPS[0];
+const params = () => new URLSearchParams(location.search);
+const current = () => GROUPS.find((g) => g.id === params().get("s")) || GROUPS[0];
+let indexReady;
+const ready = () => (indexReady ??= buildIndex(cat));
 
 function card(p, i) {
   const img = p.images[0], c = p.designer ? cheapest(p) : null;
@@ -39,10 +45,12 @@ function card(p, i) {
   </article>`;
 }
 
-function render() {
+async function render() {
   if (!cat) return;
+  const q = params().get("q")?.trim() || "";
   const g = current(), i = GROUPS.indexOf(g), next = GROUPS[(i + 1) % GROUPS.length];
-  document.getElementById("tabs").innerHTML = `<div class="wrap">${GROUPS.map((x) => `<a href="/products?s=${x.id}"${x === g ? ' aria-current="page"' : ""}>${esc(tr(x.name))}</a>`).join("")}</div>`;
+  document.getElementById("tabs").innerHTML = `<div class="wrap">${GROUPS.map((x) => `<a href="/products?s=${x.id}"${x === g && !q ? ' aria-current="page"' : ""}>${esc(tr(x.name))}</a>`).join("")}</div>`;
+  if (q) return renderResults(q);
   const list = productsFor(g, cat.products);
   document.getElementById("main").innerHTML = `
     <header class="phead"><p class="eyebrow">${i < SIGNS.length ? String(i + 1).padStart(2, "0") + " · " : ""}${t("prod.title")}</p>
@@ -51,6 +59,33 @@ function render() {
     <a class="pnext" href="/products?s=${next.id}"><span>${t("prod.next")}</span><strong>${esc(tr(next.name))} →</strong></a>`;
   document.title = `${tr(g.name)} · Karnik Brothers`;
   document.querySelector("#tabs [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
+  mountPageSearch("");
+  // Opened from search: bring that product's card into view.
+  if (location.hash.startsWith("#p-")) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
+}
+
+async function renderResults(q) {
+  await ready();
+  const hits = search(q, 40);
+  const prods = hits.filter((h) => h.type === "product").map((h) => cat.products.find((p) => p.id === h.id)).filter(Boolean);
+  const readyDesigns = hits.filter((h) => h.type === "ready");
+  const groups = hits.filter((h) => h.type === "group");
+  document.getElementById("main").innerHTML = `
+    <header class="phead"><p class="eyebrow">${t("prod.title")}</p><h1>${t("prod.results", { q: esc(q) })}</h1></header>
+    ${readyDesigns.length || groups.length ? `<div class="chips-row">${readyDesigns.map((h) => `<a class="chip-link" href="${h.href}">${esc(h.title())} <small>${t("prod.readyDesigns")}</small></a>`).join("")}${groups.map((h) => `<a class="chip-link" href="${h.href}">${esc(h.title())} <small>${t("search.group")}</small></a>`).join("")}</div>` : ""}
+    ${prods.length ? prods.map(card).join("") : `<p class="pempty">${t("prod.noResults")}</p>`}`;
+  document.title = `${q} · Karnik Brothers`;
+  mountPageSearch(q);
+}
+
+// The search box sits at the top of the page content.
+function mountPageSearch(q) {
+  const main = document.getElementById("main");
+  const holder = document.createElement("div");
+  holder.className = "page-search";
+  holder.innerHTML = searchBox("ps", q);
+  main.prepend(holder);
+  mountSearch(holder.querySelector("form"), ready);
 }
 
 function contact() {
@@ -62,7 +97,7 @@ function contact() {
 
 // Tabs switch groups without a full reload.
 document.addEventListener("click", (ev) => {
-  const a = ev.target.closest('a[href^="/products?s="]');
+  const a = ev.target.closest('a[href^="/products?s="]:not([href*="#"])');
   if (!a || ev.metaKey || ev.ctrlKey) return;
   ev.preventDefault();
   history.pushState(null, "", a.getAttribute("href"));

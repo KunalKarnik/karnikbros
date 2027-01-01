@@ -39,3 +39,13 @@
   .pcard.flip .pimg { order: 0; }
   .pcard .btn-row .btn { flex: 1 1 auto; }
 }
+
+.page-search { padding-top: 28px; }
+.page-search .search { max-width: 640px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+.chip-link { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; color: var(--ink); font-size: 14.5px; }
+.chip-link small { color: var(--muted); font-size: 12px; }
+.chip-link:hover { border-color: var(--ink); }
+.pempty { padding: 24px 0 64px; color: var(--muted); font-size: 17px; }
+.phead { padding-top: 28px; }
+.pcard { scroll-margin-top: 130px; }

@@ -5,8 +5,11 @@ import { t, esc, lang } from "./i18n.js";
 import { initChrome } from "./common.js";
 import { SIGNS, MORE, CLIENTS, productsFor } from "./signs.js";
 import { art } from "./art.js";
+import { mountNav } from "./nav.js";
+import { buildIndex, mountSearch, searchBox } from "./search.js";
 
 initChrome();
+mountNav("home");
 const L = { en: 0, hi: 1, mr: 2 };
 const tr = (arr) => arr[L[lang()]] || arr[0];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -133,7 +136,16 @@ function signpost() {
 contact();
 document.addEventListener("langchange", contact);
 clients();
-fetch("/data/catalogue.json").then((r) => r.json()).then((c) => {
+let ready;
+const catP = fetch("/data/catalogue.json").then((r) => r.json());
+function heroSearch() {
+  const box = document.getElementById("hero-search");
+  box.innerHTML = searchBox("hs");
+  mountSearch(box.querySelector("form"), () => (ready ??= catP.then(buildIndex)));
+}
+heroSearch();
+document.addEventListener("langchange", heroSearch);
+catP.then((c) => {
   cat = c;
   signpost();
   livePlate().catch((e) => console.warn("live plate", e));

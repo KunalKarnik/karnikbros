@@ -1,5 +1,6 @@
 import { t, tIn, pick, esc, inr, lang, LANGS } from "../i18n.js";
 import { initChrome } from "../common.js";
+import { mountNav } from "../nav.js";
 import { CONTACT, mailto, whatsapp } from "../config.js";
 import { TEMPLATES, DEFAULT_TEMPLATE, label } from "./templates.js";
 import { FONTS, loadFonts, FINISHES, checkLayout, price, itemName, uid, fmt, fmtArea, inksUsed, optionGroups, chosen, optionCost, areaIn, standCut } from "./model.js";
@@ -7,6 +8,7 @@ import { svgMarkup, padFor, unitLabel } from "./render.js";
 import { icon, views } from "./mounting.js";
 
 initChrome();
+mountNav("design");
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const panel = $("#panel"), svg = $("#svg"), stage = $("#stage");
@@ -811,7 +813,14 @@ async function boot() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(STORE)); } catch {}
   const valid = (d) => d && d.v === 2 && designProducts().some((p) => p.id === d.productId && p.variants.some((v) => v.id === d.variantId && v.designer));
-  if (valid(saved) && (!want || want === saved.productId)) {
+  // ?template=<id> (from search): start that ready design, after checking before replacing a saved one.
+  const tplWanted = TEMPLATES.some((x) => x.id === q.get("template")) ? q.get("template") : null;
+  const useTpl = tplWanted && (!valid(saved) || confirm(t("d.resetConfirm")));
+  if (useTpl) {
+    newDesign(want || saved?.productId, q.get("variant"));
+    applyTemplate(tplWanted);
+    history.replaceState(null, "", `?product=${encodeURIComponent(s.productId)}`);
+  } else if (valid(saved) && (tplWanted || !want || want === saved.productId)) {
     s = saved;
     for (const e of s.elements) if (e.type === "text" && !e.lang) e.lang = s.plateLang;   // designs saved before per-text languages
   }
