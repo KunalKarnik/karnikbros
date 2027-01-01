@@ -150,3 +150,21 @@ details summary { cursor: pointer; font-size: 14px; margin-bottom: 10px; }
   .views.m svg { width: 100%; height: auto; }
 }
 @media (max-height: 640px) and (min-width: 901px) { .views .vbox { height: 88px; } .views figcaption { margin-top: 2px; } }
+
+/* ready design + its language, side by side */
+.tpl-row { grid-template-columns: 1fr 120px; }
+.tpl-row .field { margin-bottom: 8px; }
+
+/* add-on tiles (hanging chain) tick on and off alongside the single-choice tiles */
+.opt-tile.add-on { border-style: dashed; }
+.opt-tile.add-on[aria-pressed="true"] { border-style: solid; }
+
+/* price bar: stays at the bottom of the screen while the panel scrolls */
+.pricebar { position: sticky; bottom: 0; z-index: 6; display: flex; align-items: center; gap: 12px; margin: 0 -24px -40px; padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.97); border-top: 1px solid var(--line); box-shadow: 0 -8px 20px rgba(0,0,0,.06); }
+.pb-price { flex: 1; min-width: 0; display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+.pb-price strong { font-size: 24px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+.pb-price strong.small { font-size: 16px; }
+.pb-price span { font-size: 12.5px; color: var(--muted); }
+.pricebar .btn { flex: 0 0 auto; min-width: 110px; }
+@media (max-width: 900px) { .pricebar { margin: 0 -16px -40px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); } }

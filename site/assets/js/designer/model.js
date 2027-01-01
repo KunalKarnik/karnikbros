@@ -88,7 +88,7 @@ function insidePlate(x, y, s, m) {
 
 export function itemName(el, t) {
   if (el.type === "text") return (el.text || "").slice(0, 28) || t("d.text");
-  if (el.type === "logo") return t("d.logo");
+  if (el.type === "logo") return `${t("d.logo")} · ${(el.file?.name || "").replace(/\.[a-z]+$/i, "").slice(0, 18)}`;
   if (el.type === "line") return t("d.addLine").replace("+ ", "");
   return el.fill ? t("d.addBar").replace("+ ", "") : t("d.addBox").replace("+ ", "");
 }
@@ -112,9 +112,9 @@ export function checkLayout(s) {
       return (h.x - nx) ** 2 + (h.y - ny) ** 2 < (h.r + HOLE_CLEAR) ** 2;
     })) out.push({ id: el.id, kind: "hole" });
   }
-  // The logo should not sit on top of wording.
-  const logo = s.elements.find((e) => e.type === "logo");
-  if (logo && !out.some((o) => o.id === logo.id)) {
+  // A logo should not sit on top of wording.
+  for (const logo of s.elements.filter((e) => e.type === "logo")) {
+    if (out.some((o) => o.id === logo.id)) continue;
     const a = bbox(logo);
     const hit = s.elements.some((e) => e.type === "text" && (() => {
       const b = bbox(e);

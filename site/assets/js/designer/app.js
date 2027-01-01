@@ -180,6 +180,12 @@ function renderPrice() {
   const box = $("#price");
   if (!box) return;
   const v = variant(), r = price(s, product(), v, cat);
+  // Always-visible bar at the bottom of the panel: the price and the send button.
+  const bar = $("#pricebar");
+  if (bar) bar.innerHTML = `<a href="#price" class="pb-price">${r.kind === "price"
+      ? `<strong>${inr(r.total)}</strong><span>${t("d.perPlate")}${r.hasQuote ? " " + t("d.plusQuoted") : ""} · ${t("d.noGst")}</span>`
+      : `<strong class="small">${r.kind === "bulk" ? t("d.pbBulk") : t("d.onRequest")}</strong><span>${t("d.pbDetails")}</span>`}</a>
+    <button class="btn primary" id="order2">${t("d.pbSend")}</button>`;
   const gst = (cat.settings.gstNote === "Prices exclude GST." ? t("d.gst") : esc(cat.settings.gstNote)) + ` <span class="tax">${esc(taxLine(v))}</span>`;
   if (r.kind === "price") {
     const lines = [`<span>${t("d.baseLine", { a: fmtArea(r.area), u: unitName(r.unit), r: inr2(r.rate), p: inr(r.base) })}</span>`];
@@ -341,12 +347,13 @@ function editorHTML() {
     return `<div class="editor">${pos("x", "y")}
       <label class="field"><span>${t("d.width")}</span>${num("e-lw", e.w, 'step="0.5" min="2"')}</label>
       <p class="hint">${esc(e.file.name)} · ${e.file.w} × ${e.file.h} px</p>
+      <label class="btn small ghost" style="cursor:pointer;margin-bottom:12px">${t("d.replaceLogo")}<input type="file" id="e-logo-file" accept="image/png,image/jpeg" hidden></label>
       ${nudge}<div class="btn-row">${layerBtns}<button class="btn small ghost" id="e-del">${t("d.delete")}</button></div></div>`;
   }
   return "";
 }
 
-function optionSection(g) {
+function optionSection(g, chainG = null) {
   const o0 = g.options[0];
   if (o0.selection === "optional") {
     const on = !!s.chain.on;
@@ -361,13 +368,24 @@ function optionSection(g) {
   const holes = cur?.visual === "holes";
   return `<section class="sec">
     <h2>${t("g." + g.id)}</h2>
-    <div class="opt-tiles" data-group="${g.id}">${g.options.map((o) => `<button class="opt-tile" data-opt="${o.id}" aria-pressed="${cur?.id === o.id}">${icon(o.visual)}<span class="nm">${esc(optName(o))}<small>${priceHint(o)}</small></span></button>`).join("")}</div>
+    <div class="opt-tiles" data-group="${g.id}">${g.options.map((o) => `<button class="opt-tile" data-opt="${o.id}" aria-pressed="${cur?.id === o.id}">${icon(o.visual)}<span class="nm">${esc(optName(o))}<small>${priceHint(o)}</small></span></button>`).join("")}
+      ${chainG ? chainG.options.map((o) => `<button class="opt-tile add-on" data-chain="1" aria-pressed="${!!s.chain.on}">${icon(o.visual)}<span class="nm">${esc(optName(o))}<small>${t("d.addOn")} · ${priceHint(o)}</small></span><span class="tick" aria-hidden="true"></span></button>`).join("") : ""}</div>
+    ${chainG && s.chain.on ? `<div class="row" style="margin-top:12px"><label class="field"><span>${t("d.chainLen", { u: chainUnit().id })}</span>${num("chainLen", s.chain.length, 'min="0.5" step="0.5"')}</label>
+      <p class="hint" style="margin:0 0 12px">${t("d.chainNote")}</p></div>` : ""}
     ${holes ? `<div class="field" style="margin-top:12px"><span>${t("d.holeCount")}</span><div class="seg" id="hole-count">
         <button data-v="2" aria-pressed="${s.holeCount === 2}">${t("d.holes2")}</button><button data-v="4" aria-pressed="${s.holeCount === 4}">${t("d.holes4")}</button></div></div>
       <div class="row">
       <label class="field"><span>${t("d.holeD")}</span><select id="holeD">${[3, 4, 5, 6].map((v) => `<option ${v === +s.holeD ? "selected" : ""}>${v}</option>`).join("")}</select></label>
       <label class="field"><span>${t("d.holeInset")}</span>${num("holeInset", s.holeInset, 'min="2" step="0.5"')}</label></div>` : ""}
   </section>`;
+}
+
+// The hanging chain is an add-on: it sits inside the first installation / fixing / backing group.
+function optionSections() {
+  const gs = groups();
+  const chainG = gs.find((g) => g.options[0].selection === "optional");
+  const host = gs.find((g) => g !== chainG && ["installation", "mounting", "backup"].includes(g.id));
+  return gs.filter((g) => !(chainG && host && g === chainG)).map((g) => optionSection(g, g === host ? chainG : null)).join("");
 }
 
 function renderPanel() {
@@ -388,9 +406,13 @@ function renderPanel() {
 
   <section class="sec">
     <h2>${t("d.template")}</h2>
-    <div class="chips tiles">${TEMPLATES.map((x) => `<button class="chip" data-template="${x.id}" aria-pressed="${s.templateId === x.id}">${esc(x.name[L10N[lang()]])}</button>`).join("")}
-      <button class="chip" data-template="" aria-pressed="${s.templateId === ""}">${t("d.blank")}</button></div>
-    <label class="field" style="margin:14px 0 4px"><span>${t("d.tplLang")}</span><select id="plate-lang">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${k === s.plateLang ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+    <div class="row tpl-row">
+      <label class="field"><span class="sr-only">${t("d.template")}</span><select id="template">
+        ${s.templateId == null ? `<option value="" disabled selected>${t("d.choose")}</option>` : ""}
+        ${TEMPLATES.map((x) => `<option value="${x.id}" ${s.templateId === x.id ? "selected" : ""}>${esc(x.name[L10N[lang()]])}</option>`).join("")}
+        <option value="__blank" ${s.templateId === "" ? "selected" : ""}>${t("d.blank")}</option></select></label>
+      <label class="field"><span class="sr-only">${t("d.tplLang")}</span><select id="plate-lang" aria-label="${t("d.tplLang")}">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${k === s.plateLang ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+    </div>
     <p class="hint" style="margin:0">${t("d.tplLangHint")}</p>
   </section>
 
@@ -412,7 +434,7 @@ function renderPanel() {
     </div>
   </section>
 
-  ${groups().map(optionSection).join("")}
+  ${optionSections()}
   ${groups().length ? `<div class="views m" id="views-m" aria-label="${t("v.side")}"></div>` : ""}
 
   <section class="sec">
@@ -428,7 +450,7 @@ function renderPanel() {
 
   <section class="sec">
     <h2>${t("d.logo")}</h2>
-    <label class="btn small ghost" style="cursor:pointer">${logo ? t("d.replaceLogo") : t("d.addLogo")}<input type="file" id="logo-file" accept="image/png,image/jpeg" hidden></label>
+    <label class="btn small ghost" style="cursor:pointer">${logo ? t("d.addAnotherLogo") : t("d.addLogo")}<input type="file" id="logo-file" accept="image/png,image/jpeg" multiple hidden></label>
     <p class="hint">${t("d.logoNote")}</p>
   </section>
 
@@ -458,7 +480,8 @@ function renderPanel() {
       <button class="btn" id="preview">${t("d.preview")}</button>
       <button class="btn ghost small" id="reset">${t("d.reset")}</button>
     </div>
-  </section>`;
+  </section>
+  <div class="pricebar" id="pricebar" aria-live="polite"></div>`;
   renderStage();
 }
 
@@ -559,9 +582,17 @@ panel.addEventListener("change", async (ev) => {
   if (id === "holeD") { s.holeD = +el.value; return renderStage(); }
   if (id === "e-font" && e) { e.font = el.value; return renderStage(); }
   if (id === "plate-lang") return setPlateLang(el.value);
+  if (id === "template") {
+    const v = el.value === "__blank" ? "" : el.value;
+    if (s.elements.length && !confirm(t("d.resetConfirm"))) { el.value = s.templateId === "" ? "__blank" : s.templateId || ""; return; }
+    applyTemplate(v);
+    if (v === "") s.templateId = "";
+    return renderPanel();
+  }
   if (id === "e-lang" && e) return setTextLang(e, el.value);
   if (id === "e-step") { step = +el.value; return; }
-  if (id === "logo-file" && el.files[0]) return addLogo(el.files[0]);
+  if (id === "logo-file" && el.files.length) { [...el.files].forEach((f) => addLogo(f)); return; }
+  if (id === "e-logo-file" && el.files[0] && e) return addLogo(el.files[0], e.id);
 });
 
 panel.addEventListener("click", (ev) => {
@@ -619,20 +650,28 @@ panel.addEventListener("click", (ev) => {
     newDesign(s.productId, s.variantId); return renderPanel();
   }
   if (b.id === "preview") return makeBrief("preview", b);
-  if (b.id === "order") return makeBrief("order", b);
+  if (b.id === "order" || b.id === "order2") return makeBrief("order", b);
 });
 
-function addLogo(file) {
+function addLogo(file, replaceId = null) {
   if (!/^image\/(png|jpeg)$/.test(file.type)) return alert("PNG or JPEG only.");
   const r = new FileReader();
   r.onload = () => {
     const img = new Image();
     img.onload = () => {
-      s.elements = s.elements.filter((e) => e.type !== "logo");
+      const fileInfo = { name: file.name, type: file.type, w: img.naturalWidth, h: img.naturalHeight };
+      if (replaceId) {
+        // Replace the picture of one logo, keeping its place and width.
+        const e = s.elements.find((x) => x.id === replaceId);
+        if (e) { e.src = r.result; e.file = fileInfo; e.h = +(e.w * img.naturalHeight / img.naturalWidth).toFixed(2); selectedId = e.id; }
+        return renderPanel();
+      }
+      const n = s.elements.filter((e) => e.type === "logo").length;
       const w = +Math.min(s.L * 0.25, s.B * 0.6 * img.naturalWidth / img.naturalHeight).toFixed(1);
       const h = +(w * img.naturalHeight / img.naturalWidth).toFixed(2);
-      const e = { id: uid(), type: "logo", x: 4, y: +((s.B - h) / 2).toFixed(1), w, h, src: r.result,
-        file: { name: file.name, type: file.type, w: img.naturalWidth, h: img.naturalHeight } };
+      // first logo on the left, second on the right, further ones stepped in from the left
+      const x = n === 1 ? +(s.L - w - 4).toFixed(1) : +(4 + Math.max(0, n - 1) * 3).toFixed(1);
+      const e = { id: uid(), type: "logo", x, y: +((s.B - h) / 2 + Math.max(0, n - 1) * 3).toFixed(1), w, h, src: r.result, file: fileInfo };
       s.elements.push(e); selectedId = e.id;
       renderPanel();
     };
@@ -765,7 +804,7 @@ function orderMessage(ref, r, files) {
 
 function openOrder(out, r) {
   const dlg = $("#order-dialog");
-  const files = [out.pdf, out.svg, out.logo].filter(Boolean);
+  const files = [out.pdf, out.svg, ...(out.logos || [])].filter(Boolean);
   const msg = orderMessage(out.ref, r, files);
   const subject = `Order request ${out.ref} · ${product().name.en}`;
   const canShare = !!(navigator.canShare && navigator.canShare({ files }));

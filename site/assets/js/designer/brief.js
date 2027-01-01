@@ -92,8 +92,9 @@ export async function buildBrief({ s, cat, product, variant, spec, priceText, pr
   if (!LOGO) LOGO = await loadImg("/img/brand/karnik-brothers.png").catch(() => null);
   const d = new Date();
   const ref = `KB-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
-  const logoEl = s.elements.find((e) => e.type === "logo");
-  const logoImg = logoEl ? await loadImg(logoEl.src) : null;
+  const logoEls = s.elements.filter((e) => e.type === "logo");
+  const logoImg = new Map();
+  for (const e of logoEls) logoImg.set(e.id, await loadImg(e.src));
   const texts = s.elements.filter((e) => e.type === "text" && !e.aux && e.text.trim());
   const pages = 2;
 
@@ -173,15 +174,21 @@ export async function buildBrief({ s, cat, product, variant, spec, priceText, pr
     wrap(x2, dd.notes, PW - 2 * M, { size: 9 }).slice(0, 10).forEach((ln) => { text(x2, ln, M, y2, { size: 9 }); y2 += 4.4; });
     y2 += 2;
   }
-  let logoBox = null;
-  if (logoEl) {
+  // Each logo: its file details and the original image, sharing the space left on the page.
+  const logoBoxes = [];
+  if (logoEls.length) {
     hr(x2, y2); y2 += 6;
-    text(x2, "Logo artwork (original file, full resolution)", M, y2, { size: 7.5, weight: 600, color: MUTED }); y2 += 4.5;
-    text(x2, `${logoEl.file.name} · ${logoEl.file.w} × ${logoEl.file.h} px · placed at ${fmt(logoEl.w)} × ${fmt(logoEl.h)} mm`, M, y2, { size: 8 });
-    y2 += 4;
-    const maxW = PW - 2 * M, maxH = PH - 30 - y2;
-    const r = Math.min(maxW / logoEl.file.w, maxH / logoEl.file.h);
-    logoBox = { x: M, y: y2, w: logoEl.file.w * r, h: logoEl.file.h * r };
+    text(x2, logoEls.length > 1 ? `Logo artwork: ${logoEls.length} files (originals, full resolution)` : "Logo artwork (original file, full resolution)", M, y2, { size: 7.5, weight: 600, color: MUTED }); y2 += 4.5;
+    const each = Math.max(18, (PH - 30 - y2) / logoEls.length - 7);
+    for (const e of logoEls) {
+      if (y2 > PH - 40) break;
+      text(x2, `${e.file.name} · ${e.file.w} × ${e.file.h} px · placed at ${fmt(e.w)} × ${fmt(e.h)} mm`, M, y2, { size: 8 });
+      y2 += 3;
+      const maxW = PW - 2 * M, maxH = Math.min(each, PH - 30 - y2);
+      const r = Math.min(maxW / e.file.w, maxH / e.file.h);
+      logoBoxes.push({ e, x: M, y: y2, w: e.file.w * r, h: e.file.h * r });
+      y2 += e.file.h * r + 6;
+    }
   }
 
   // ---------- assemble PDF
@@ -190,9 +197,9 @@ export async function buildBrief({ s, cat, product, variant, spec, priceText, pr
   pdf.addImage(p1.c.toDataURL("image/png"), "PNG", 0, 0, PW, PH, undefined, "FAST");
   pdf.addPage();
   pdf.addImage(p2.c.toDataURL("image/png"), "PNG", 0, 0, PW, PH, undefined, "FAST");
-  if (logoEl && logoBox) {
-    const fmtL = logoEl.file.type === "image/png" ? "PNG" : "JPEG";
-    pdf.addImage(logoEl.src, fmtL, logoBox.x, logoBox.y, logoBox.w, logoBox.h, undefined, fmtL === "PNG" ? "FAST" : undefined);
+  for (const bx of logoBoxes) {
+    const fmtL = bx.e.file.type === "image/png" ? "PNG" : "JPEG";
+    pdf.addImage(bx.e.src, fmtL, bx.x, bx.y, bx.w, bx.h, undefined, fmtL === "PNG" ? "FAST" : undefined);
   }
   // Page 3: production artwork at 1:1 for CorelDRAW, and the same artwork as an SVG file.
   let svgFile = null;
@@ -205,10 +212,10 @@ export async function buildBrief({ s, cat, product, variant, spec, priceText, pr
     console.warn("Production artwork not added:", err);
   }
   const pdfFile = new File([pdf.output("blob")], `${ref}-${kind === "order" ? "order" : "preview"}.pdf`, { type: "application/pdf" });
-  let logoFile = null;
-  if (logoEl) {
-    const ext = logoEl.file.type === "image/png" ? "png" : "jpg";
-    logoFile = new File([await dataUrlToBlob(logoEl.src)], `${ref}-logo.${ext}`, { type: logoEl.file.type });
+  const logoFiles = [];
+  for (const [i, e] of logoEls.entries()) {
+    const ext = e.file.type === "image/png" ? "png" : "jpg";
+    logoFiles.push(new File([await dataUrlToBlob(e.src)], `${ref}-logo${logoEls.length > 1 ? "-" + (i + 1) : ""}.${ext}`, { type: e.file.type }));
   }
-  return { ref, pdf: pdfFile, svg: svgFile, logo: logoFile };
+  return { ref, pdf: pdfFile, svg: svgFile, logos: logoFiles };
 }

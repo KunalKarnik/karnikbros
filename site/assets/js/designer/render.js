@@ -148,8 +148,8 @@ export function paintPlate(ctx, s, cat, k, ox, oy, logoImg) {
       ctx.textAlign = el.align === "middle" ? "center" : el.align === "end" ? "right" : "left";
       ctx.textBaseline = "alphabetic";
       ctx.fillText(el.text, el.x * k, el.y * k);
-    } else if (el.type === "logo" && logoImg) {
-      ctx.drawImage(logoImg, el.x * k, el.y * k, el.w * k, el.h * k);
+    } else if (el.type === "logo" && (logoImg instanceof Map ? logoImg.get(el.id) : logoImg)) {
+      ctx.drawImage(logoImg instanceof Map ? logoImg.get(el.id) : logoImg, el.x * k, el.y * k, el.w * k, el.h * k);
     }
   }
   if (gl) {
