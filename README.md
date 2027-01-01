@@ -195,4 +195,4 @@ The fonts for this are built by `python3 scripts/build-ttf.py` into `site/assets
 The hero shows real photos of our work, one at a time. Photos live in `site/img/work/` as two WebP sizes
 (`name.webp`, 1100 px long side, and `name-640.webp`). The list, captions (EN/HI/MR) and the sign family each
 photo links to are in `WORK` at the top of `site/assets/js/home.js`. Mark landscape photos `wide: true` so they
-show whole over a blurred copy instead of being cropped.
+show whole over a blurred copy instead of being cropped. When you replace a photo under the same name, raise `IMG_V` in home.js so browsers fetch the new one.
