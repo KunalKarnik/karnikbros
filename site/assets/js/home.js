@@ -30,10 +30,14 @@ function clients() {
   document.getElementById("clients").innerHTML = items + CLIENTS.map((c) => `<span aria-hidden="true">${esc(c)}</span>`).join("");
 }
 
-// ------------------------------------------------------------------ real photos of our work
+// ------------------------------------------------------------------ hero slideshow
+// Real photos of our work, one slide drawn live by the designer, and (optional) short videos.
 // Each photo links to its sign family. "wide" photos are landscape: shown whole over a blurred copy.
+// A video slide: { video: "name", img: "name", sign, cap } with /img/work/name.mp4 (+ name.webm)
+// and name.webp / name-640.webp as the still shown before it plays and for reduced motion.
 const WORK = [
   { img: "led-letters", sign: "signboards", cap: ["Lit 3D letters on a building front", "बिल्डिंग पर रोशनी वाले 3D अक्षर", "इमारतीवर प्रकाशित 3D अक्षरे"] },
+  { designer: true },
   { img: "status-label-stand", sign: "metallic", cap: ["Instrument status label on an acrylic stand", "ऐक्रेलिक स्टैंड पर इंस्ट्रूमेंट स्टेटस लेबल", "ॲक्रेलिक स्टँडवर इन्स्ट्रुमेंट स्टेटस लेबल"] },
   { img: "glow-refuge-sign", sign: "glow", cap: ["Glow-in-the-dark refuge area sign, lights on and off", "अंधेरे में चमकने वाला रेफ्यूज एरिया साइन", "अंधारात चमकणारा रिफ्यूज एरिया साइन"] },
   { img: "meeting-room-slider", sign: "signboards", cap: ["Meeting room sign with a Vacant / Occupied slider", "खाली / व्यस्त स्लाइडर वाला मीटिंग रूम साइन", "रिकामी / व्यस्त स्लायडरसह मीटिंग रूम साइन"] },
@@ -42,23 +46,73 @@ const WORK = [
   { img: "toilet-signs", sign: "signboards", wide: true, cap: ["Toilet signs: gold sticker, brass and acrylic cut-outs", "टॉयलेट साइन: गोल्ड स्टिकर, पीतल और ऐक्रेलिक कट-आउट", "टॉयलेट साइन: गोल्ड स्टिकर, पितळ व ॲक्रेलिक कट-आउट"] },
   { img: "acp-colours", sign: "signboards", wide: true, cap: ["Aluminium panel (ACP) colours for signboards", "साइनबोर्ड के लिए ऐल्युमिनियम पैनल (ACP) रंग", "साइनबोर्डसाठी ॲल्युमिनियम पॅनल (ACP) रंग"] },
 ];
-let workTimer = 0;
+const PLATES = [
+  { tpl: "equipment-id", finish: "stainless_etched", product: "ss-nameplate" },
+  { tpl: "calibration", finish: "metallic_bs", product: "metallic-label" },
+  { tpl: "status-board", finish: "aluminium_etched", product: "aluminium-nameplate" },
+  { tpl: "room", finish: "vinyl_print", product: "vinyl-uv" },
+];
+const PLATE_MS = 1800, SLIDE_MS = 4500;
+let workTimer = 0, plateTimer = 0;
+
+// Draws the designer plates into the designer slide (needs the catalogue for finishes and colours).
+async function drawPlates(box) {
+  const [{ TEMPLATES, label }, { svgMarkup }] = await Promise.all([import("./designer/templates.js"), import("./designer/render.js")]);
+  await document.fonts.load("700 16px 'IBM Plex Sans'", "A").catch(() => {});
+  const l = lang();
+  box.innerHTML = PLATES.map((x, k) => {
+    const tpl = TEMPLATES.find((tt) => tt.id === x.tpl);
+    const st = {
+      L: tpl.size.L, B: tpl.size.B, corner: tpl.corners, finish: x.finish, holeD: 4, holeInset: 5,
+      _holes: /^holes-(\d)/.test(tpl.mounting) ? +tpl.mounting.slice(6) : 0,
+      elements: tpl.build().map((e, m) => ({ ...e, id: "h" + k + m, text: e.key ? label(e.key, l) : e.text })),
+    };
+    return `<svg viewBox="0 0 ${st.L} ${st.B}" class="${k === 0 ? "on" : ""}" aria-hidden="true">${svgMarkup(st, cat, { face: true, prefix: "hp" + k })}</svg>`;
+  }).join("");
+}
 
 function workPhotos() {
   const box = document.getElementById("work"), cap = document.getElementById("work-cap");
   const src = (n) => `src="/img/work/${n}-640.webp" srcset="/img/work/${n}-640.webp 480w, /img/work/${n}.webp 825w" sizes="(max-width: 860px) 92vw, 44vw"`;
-  let i = 0;
+  const capOf = (w) => w.designer ? t("h2.made") : tr(w.cap);
+  let i = 0, plateI = 0;
+  const slide = (w, j) => {
+    const on = j === i, attrs = `role="group" aria-roledescription="slide" aria-label="${j + 1} / ${WORK.length}: ${esc(capOf(w))}"${on ? "" : ' tabindex="-1" aria-hidden="true"'}`;
+    if (w.designer) return `<a class="shot designer${on ? " on" : ""}" href="/design" ${attrs}><div class="plates" id="hero-plates"></div></a>`;
+    const still = `<img class="ph" ${src(w.img)} alt="${esc(tr(w.cap))}" width="480" height="640"${j === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+    const media = w.video && !reduce
+      ? `<video class="ph" muted playsinline loop preload="none" poster="/img/work/${w.img}-640.webp" aria-label="${esc(tr(w.cap))}">
+           <source src="/img/work/${w.video}.webm" type="video/webm"><source src="/img/work/${w.video}.mp4" type="video/mp4"></video>`
+      : still;
+    return `<a class="shot${w.wide ? " wide" : ""}${on ? " on" : ""}" href="/products?s=${w.sign}" ${attrs}>
+        ${w.wide ? `<img class="blur" ${src(w.img)} alt="" aria-hidden="true" loading="lazy" decoding="async">` : ""}${media}</a>`;
+  };
   const draw = () => {
-    box.innerHTML = WORK.map((w, j) => `
-      <a class="shot${w.wide ? " wide" : ""}${j === i ? " on" : ""}" href="/products?s=${w.sign}" role="group" aria-roledescription="slide" aria-label="${j + 1} / ${WORK.length}: ${esc(tr(w.cap))}"${j === i ? "" : ' tabindex="-1" aria-hidden="true"'}>
-        ${w.wide ? `<img class="blur" ${src(w.img)} alt="" aria-hidden="true" loading="lazy" decoding="async">` : ""}
-        <img class="ph" ${src(w.img)} alt="${esc(tr(w.cap))}" width="480" height="640"${j === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
-      </a>`).join("") + `<div class="dots" role="tablist">${WORK.map((w, j) => `<button type="button" role="tab" aria-selected="${j === i}" aria-label="${esc(tr(w.cap))}" data-j="${j}"></button>`).join("")}</div>`;
-    setCap();
+    box.innerHTML = WORK.map(slide).join("") +
+      `<div class="dots" role="tablist">${WORK.map((w, j) => `<button type="button" role="tab" aria-selected="${j === i}" aria-label="${esc(capOf(w))}" data-j="${j}"></button>`).join("")}</div>`;
+    plateI = 0;
+    const pb = document.getElementById("hero-plates");
+    if (pb && cat) drawPlates(pb).catch((e) => console.warn("plates", e));
+    setCap(); media();
   };
   const setCap = () => {
-    const w = WORK[i], sg = SIGNS.find((x) => x.id === w.sign);
+    const w = WORK[i];
+    if (w.designer) { cap.innerHTML = `${esc(t("h2.made"))} · <a href="/design">${esc(t("h2.designYours"))} →</a>`; return; }
+    const sg = SIGNS.find((x) => x.id === w.sign);
     cap.innerHTML = `${esc(tr(w.cap))} · <a href="/products?s=${w.sign}">${esc(sg ? tr(sg.name) : t("h2.seeMore"))} →</a>`;
+  };
+  // Play the video on the current slide only; cycle the plates only while the designer slide shows.
+  const media = () => {
+    box.querySelectorAll("video").forEach((v) => {
+      if (v.closest(".shot").classList.contains("on")) { v.preload = "auto"; v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+    });
+    clearInterval(plateTimer);
+    if (WORK[i].designer && !reduce) {
+      plateTimer = setInterval(() => {
+        const svgs = box.querySelectorAll("#hero-plates svg"); if (!svgs.length) return;
+        svgs[plateI]?.classList.remove("on"); plateI = (plateI + 1) % svgs.length; svgs[plateI].classList.add("on");
+      }, PLATE_MS);
+    }
   };
   const go = (j) => {
     const shots = box.querySelectorAll(".shot"), dots = box.querySelectorAll(".dots button");
@@ -67,11 +121,12 @@ function workPhotos() {
     i = (j + WORK.length) % WORK.length;
     shots[i].classList.add("on"); shots[i].removeAttribute("tabindex"); shots[i].removeAttribute("aria-hidden");
     dots[i].setAttribute("aria-selected", "true");
-    setCap();
+    setCap(); media();
   };
   draw();
   document.addEventListener("langchange", draw);
-  box.addEventListener("click", (e) => { const b = e.target.closest(".dots button"); if (b) { go(+b.dataset.j); restart(); } });
+  catP.then(() => { const pb = document.getElementById("hero-plates"); if (pb) drawPlates(pb).catch((e) => console.warn("plates", e)); });
+  box.addEventListener("click", (e) => { const b = e.target.closest(".dots button"); if (b) { e.preventDefault(); go(+b.dataset.j); restart(); } });
   // Swipe on phones.
   let x0 = null;
   box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
@@ -85,10 +140,13 @@ function workPhotos() {
   box.addEventListener("mouseleave", () => { paused = false; });
   box.addEventListener("focusin", () => { paused = true; });
   box.addEventListener("focusout", () => { paused = false; });
+  // The designer slide stays long enough to show every plate once.
+  const dwell = () => WORK[i].designer ? PLATE_MS * PLATES.length : SLIDE_MS;
   const restart = () => {
-    clearInterval(workTimer);
+    clearTimeout(workTimer);
     if (reduce) return;
-    workTimer = setInterval(() => { if (!document.hidden && !paused) go(i + 1); }, 4500);
+    const tick = () => { if (!document.hidden && !paused) go(i + 1); workTimer = setTimeout(tick, dwell()); };
+    workTimer = setTimeout(tick, dwell());
   };
   restart();
 }
@@ -155,9 +213,10 @@ function signpost() {
 contact();
 document.addEventListener("langchange", contact);
 clients();
-workPhotos();
 let ready;
 const catP = fetch("/data/catalogue.json").then((r) => r.json());
+catP.then((c) => { cat = c; });
+workPhotos();
 function heroSearch() {
   const box = document.getElementById("hero-search");
   box.innerHTML = searchBox("hs");

@@ -29,6 +29,7 @@ const S = {
   "h2.cta": ["Design your nameplate online", "अपनी नेमप्लेट ऑनलाइन डिज़ाइन करें", "तुमची नेमप्लेट ऑनलाइन डिझाइन करा"],
   "h2.cta2": ["or send us your drawing", "या हमें अपनी ड्रॉइंग भेजें", "किंवा आम्हाला तुमची ड्रॉइंग पाठवा"],
   "h2.work": ["Our work", "हमारा काम", "आमचे काम"],
+  "h2.designYours": ["Design yours", "अपना डिज़ाइन करें", "तुमचे डिझाइन करा"],
   "h2.seeMore": ["See these signs", "ये साइन देखें", "हे साइन पहा"],
   "h2.made": ["Made in our online designer", "हमारे ऑनलाइन डिज़ाइनर में बना", "आमच्या ऑनलाइन डिझाइनरमध्ये बनवलेले"],
   "clients.title": ["Some of our clients", "हमारे कुछ ग्राहक", "आमचे काही ग्राहक"],
