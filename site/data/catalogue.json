@@ -179,7 +179,7 @@
   {
    "id": "adhesive",
    "name": {
-    "en": "Adhesive back (3M or BOW-110)",
+    "en": "Sticky back (3M or BOW-110 tape)",
     "hi": "चिपकने वाली परत (3M या BOW-110)",
     "mr": "चिकट थर (3M किंवा BOW-110)"
    },
@@ -199,7 +199,7 @@
   {
    "id": "acrylic-stand",
    "name": {
-    "en": "Acrylic stand",
+    "en": "Acrylic table stand",
     "hi": "एक्रिलिक स्टैंड",
     "mr": "ॲक्रेलिक स्टँड"
    },
@@ -219,7 +219,7 @@
   {
    "id": "aluminium-stand",
    "name": {
-    "en": "Aluminium stand",
+    "en": "Aluminium table stand",
     "hi": "एल्युमिनियम स्टैंड",
     "mr": "ॲल्युमिनियम स्टँड"
    },
@@ -239,7 +239,7 @@
   {
    "id": "magnetic-back",
    "name": {
-    "en": "Magnetic back (direct)",
+    "en": "Magnet at the back",
     "hi": "मैग्नेटिक बैक (सीधा)",
     "mr": "मॅग्नेटिक बॅक (थेट)"
    },
@@ -259,7 +259,7 @@
   {
    "id": "magnetic-double",
    "name": {
-    "en": "Double-sided magnetic",
+    "en": "Double-sided magnet sheet",
     "hi": "डबल-साइडेड मैग्नेटिक",
     "mr": "डबल-साइडेड मॅग्नेटिक"
    },
@@ -279,7 +279,7 @@
   {
    "id": "backup-none",
    "name": {
-    "en": "No back-up (sticker only)",
+    "en": "No board (sticker only)",
     "hi": "बिना बैक-अप (केवल स्टिकर)",
     "mr": "बॅक-अपशिवाय (फक्त स्टिकर)"
    },
@@ -301,7 +301,7 @@
   {
    "id": "sunboard-3mm",
    "name": {
-    "en": "3 mm sunboard (foam sheet)",
+    "en": "3 mm sunboard (light foam board)",
     "hi": "3 mm सनबोर्ड (फ़ोम शीट)",
     "mr": "3 mm सनबोर्ड (फोम शीट)"
    },
@@ -345,7 +345,7 @@
   {
    "id": "finish-gloss",
    "name": {
-    "en": "Gloss finish",
+    "en": "Gloss (shiny)",
     "hi": "ग्लॉस फ़िनिश",
     "mr": "ग्लॉस फिनिश"
    },
@@ -364,7 +364,7 @@
   {
    "id": "finish-matt",
    "name": {
-    "en": "Matt (satin) finish",
+    "en": "Matt (non-shiny)",
     "hi": "मैट (सैटिन) फ़िनिश",
     "mr": "मॅट (सॅटिन) फिनिश"
    },
@@ -383,7 +383,7 @@
   {
    "id": "holes",
    "name": {
-    "en": "Mounting holes",
+    "en": "Holes for screws",
     "hi": "माउंटिंग छेद",
     "mr": "बसवण्यासाठी छिद्रे"
    },
@@ -403,7 +403,7 @@
   {
    "id": "studs",
    "name": {
-    "en": "Studs (welded / fixed at back)",
+    "en": "Studs at the back (no holes in front)",
     "hi": "स्टड (पीछे लगे)",
     "mr": "स्टड (मागे लावलेले)"
    },
@@ -456,8 +456,8 @@
     "mr": "मेटॅलिक लेबल"
    },
    "images": [
-    "metallic-label-1.webp",
-    "equipment-labels-1.webp"
+    "photo-metallic-label.webp",
+    "photo-metallic-label-stand.webp"
    ],
    "variants": [
     {
@@ -484,7 +484,7 @@
       "black"
      ],
      "note": {
-      "en": "0.3 mm metallic label with sharp black-on-silver marking for equipment, valves, panels and asset identification.",
+      "en": "0.3 mm metal label with sharp black marking on silver. For machines, valves, panels and asset numbers.",
       "hi": "उपकरण, वाल्व, पैनल और एसेट पहचान के लिए स्पष्ट ब्लैक-ऑन-सिल्वर मार्किंग वाला 0.3 mm मेटैलिक लेबल।",
       "mr": "उपकरण, व्हॉल्व्ह, पॅनल आणि मालमत्ता ओळखीसाठी स्पष्ट ब्लॅक-ऑन-सिल्व्हर मार्किंगचे 0.3 mm मेटॅलिक लेबल."
      }
@@ -496,7 +496,7 @@
    "family": "nameplates",
    "designer": true,
    "name": {
-    "en": "Aluminium sublimation label",
+    "en": "Aluminium colour-print label (sublimation)",
     "hi": "एल्युमिनियम सब्लिमेशन लेबल",
     "mr": "ॲल्युमिनियम सब्लिमेशन लेबल"
    },
@@ -535,7 +535,7 @@
       "white"
      ],
      "note": {
-      "en": "0.5 mm aluminium with full-colour dye-sublimation: logos, photos, colour codes and fine detail infused into the coated surface.",
+      "en": "0.5 mm aluminium label with full-colour print, good for logos, photos, colour codes and fine details. The print goes inside the coating, so it lasts long.",
       "hi": "0.5 mm एल्युमिनियम पर फुल-कलर डाई-सब्लिमेशन: लोगो, फोटो, कलर कोड और बारीक विवरण कोटेड सतह में समाहित।",
       "mr": "0.5 mm ॲल्युमिनियमवर फुल-कलर डाय-सब्लिमेशन: लोगो, फोटो, रंग संकेत आणि बारीक तपशील कोटेड पृष्ठभागात मिसळलेले."
      }
@@ -547,7 +547,7 @@
    "family": "faceplates",
    "designer": true,
    "name": {
-    "en": "Reverse-printed polycarbonate",
+    "en": "Back-printed polycarbonate (panel overlay)",
     "hi": "रिवर्स-प्रिंटेड पॉलीकार्बोनेट",
     "mr": "रिव्हर्स-प्रिंटेड पॉलिकार्बोनेट"
    },
@@ -582,7 +582,7 @@
       "white"
      ],
      "note": {
-      "en": "Multicolour graphics printed on the back of clear polycarbonate, so the print sits protected behind the surface. For control panels, instrument facias and HMI bezels.",
+      "en": "Colour print on the back side of clear polycarbonate, so the print stays protected. For control panels, instrument fronts and machine screens.",
       "hi": "पारदर्शी पॉलीकार्बोनेट के पीछे छपे बहुरंगी ग्राफ़िक्स, ताकि प्रिंट सतह के पीछे सुरक्षित रहे। कंट्रोल पैनल, इंस्ट्रूमेंट फेशिया और HMI के लिए।",
       "mr": "पारदर्शक पॉलिकार्बोनेटच्या मागील बाजूस छापलेले बहुरंगी ग्राफिक्स, त्यामुळे प्रिंट पृष्ठभागामागे सुरक्षित राहते. कंट्रोल पॅनल, इन्स्ट्रुमेंट फेशिया आणि HMI साठी."
      }
@@ -599,7 +599,7 @@
     "mr": "मेटॅलिक फॉइल लेबल"
    },
    "images": [
-    "metallic-label-1.webp"
+    "photo-metallic-foil.webp"
    ],
    "variants": [
     {
@@ -623,7 +623,7 @@
       "black"
      ],
      "note": {
-      "en": "0.2 mm metallic foil labels that follow curved and uneven surfaces such as pipes, valves and housings.",
+      "en": "0.2 mm thin metal foil label. It bends to fit pipes, valves and round or uneven surfaces.",
       "hi": "पाइप, वाल्व और हाउसिंग जैसी घुमावदार व असमान सतहों पर बैठने वाले पतले मेटैलिक फ़ॉइल लेबल।",
       "mr": "पाइप, व्हॉल्व्ह आणि हाउसिंगसारख्या वक्र व असमान पृष्ठभागांवर बसणारे पातळ मेटॅलिक फॉइल लेबल."
      }
@@ -640,7 +640,7 @@
     "mr": "व्हिनाइल प्रिंट (इको-सॉल्व्हंट)"
    },
    "images": [
-    "vinyl-1.webp"
+    "photo-vinyl-eco-solvent.webp"
    ],
    "variants": [
     {
@@ -674,7 +674,7 @@
       "white"
      ],
      "note": {
-      "en": "Full-colour vinyl print with eco-solvent inks, in gloss or matt (satin) finish. For stickers, signs and indoor or sheltered outdoor graphics.",
+      "en": "Full-colour print on vinyl, in gloss (shiny) or matt (non-shiny). For stickers, signs, and indoor or covered outdoor use.",
       "hi": "इको-सॉल्वेंट इंक से फुल-कलर विनाइल प्रिंट, ग्लॉस या मैट (सैटिन) फ़िनिश में। स्टिकर, साइन और इनडोर या ढके आउटडोर ग्राफ़िक्स के लिए।",
       "mr": "इको-सॉल्व्हंट शाईने फुल-कलर व्हिनाइल प्रिंट, ग्लॉस किंवा मॅट (सॅटिन) फिनिशमध्ये. स्टिकर, फलक आणि इनडोअर किंवा आच्छादित आउटडोअर ग्राफिक्ससाठी."
      }
@@ -691,7 +691,7 @@
     "mr": "व्हिनाइल प्रिंट (UV)"
    },
    "images": [
-    "vinyl-2.webp"
+    "photo-vinyl-uv-print.webp"
    ],
    "variants": [
     {
@@ -724,7 +724,7 @@
       "white"
      ],
      "note": {
-      "en": "Full-colour vinyl print with UV-cured inks that dry instantly for a tough, scratch-resistant finish.",
+      "en": "Full-colour print on vinyl with UV ink. The ink dries instantly and gives a strong, scratch-resistant print.",
       "hi": "तुरंत सूखने वाली UV-क्योर्ड इंक से फुल-कलर विनाइल प्रिंट, मज़बूत और खरोंच-रोधी फ़िनिश के साथ।",
       "mr": "लगेच सुकणाऱ्या UV-क्युअर्ड शाईने फुल-कलर व्हिनाइल प्रिंट, मजबूत व ओरखडा-रोधक फिनिशसह."
      }
@@ -741,8 +741,8 @@
     "mr": "अंधारात चमकणारी लेबल"
    },
    "images": [
-    "glow-signs-1.webp",
-    "glow-signs-2.webp"
+    "photo-glow-refuge-on-off.webp",
+    "photo-glow-arrow-dark.webp"
    ],
    "variants": [
     {
@@ -770,7 +770,7 @@
       "dark-green"
      ],
      "note": {
-      "en": "Photoluminescent labels that glow after the lights go out, for exits, fire points and escape routes.",
+      "en": "Labels that glow in the dark after the lights go off. For exit signs, fire points and escape routes.",
       "hi": "बत्ती जाने के बाद चमकने वाले फोटोल्यूमिनेसेंट लेबल, निकास, अग्नि बिंदु और बचाव मार्गों के लिए।",
       "mr": "दिवे गेल्यानंतर चमकणारी फोटोल्युमिनेसंट लेबल, बाहेर पडण्याचे मार्ग, अग्निशमन ठिकाणे आणि सुटकेच्या मार्गांसाठी."
      }
@@ -820,7 +820,7 @@
       "white"
      ],
      "note": {
-      "en": "Radium (retro-reflective) sheeting that shines back brightly under headlights and torchlight. For road, parking, vehicle and safety signs.",
+      "en": "Radium (reflective) sheet that shines brightly when light falls on it, from headlights or a torch. For road, parking, vehicle and safety signs.",
       "hi": "हेडलाइट और टॉर्च की रोशनी में चमकने वाली रेडियम (रेट्रो-रिफ्लेक्टिव) शीट। सड़क, पार्किंग, वाहन और सुरक्षा संकेतों के लिए।",
       "mr": "हेडलाइट आणि टॉर्चच्या प्रकाशात चमकणारी रेडियम (रेट्रो-रिफ्लेक्टिव्ह) शीट. रस्ता, पार्किंग, वाहन आणि सुरक्षा फलकांसाठी."
      }
@@ -832,7 +832,7 @@
    "family": "signage",
    "designer": true,
    "name": {
-    "en": "Multicolour transparency film",
+    "en": "Colour print on transparent film",
     "hi": "बहुरंगी ट्रांसपेरेंसी फ़िल्म",
     "mr": "बहुरंगी ट्रान्सपरन्सी फिल्म"
    },
@@ -867,7 +867,7 @@
       "white"
      ],
      "note": {
-      "en": "Multicolour print on transparent film for backlit panels and updatable signs behind polycarbonate.",
+      "en": "Colour print on clear film. For lit display panels, and for signs behind a clear cover that you can change later.",
       "hi": "बैकलिट पैनल और पॉलीकार्बोनेट के पीछे बदले जा सकने वाले साइन के लिए पारदर्शी फ़िल्म पर बहुरंगी प्रिंट।",
       "mr": "बॅकलिट पॅनल आणि पॉलिकार्बोनेटमागे बदलता येणाऱ्या फलकांसाठी पारदर्शक फिल्मवर बहुरंगी प्रिंट."
      }
@@ -884,8 +884,7 @@
     "mr": "पॉलिकार्बोनेट प्रिंटेड लेबल"
    },
    "images": [
-    "qa-qc-1.webp",
-    "faceplate-1.webp"
+    "photo-polycarbonate-label.webp"
    ],
    "variants": [
     {
@@ -915,7 +914,7 @@
       "white"
      ],
      "note": {
-      "en": "0.2 mm printed polycarbonate label for control panels, equipment fronts and instrument identification.",
+      "en": "0.2 mm printed polycarbonate label for control panels, machine fronts and instruments.",
       "hi": "कंट्रोल पैनल, उपकरण के सामने के हिस्से और इंस्ट्रूमेंट पहचान के लिए 0.2 mm प्रिंटेड पॉलीकार्बोनेट लेबल।",
       "mr": "कंट्रोल पॅनल, उपकरणांचा दर्शनी भाग आणि इन्स्ट्रुमेंट ओळखीसाठी 0.2 mm प्रिंटेड पॉलिकार्बोनेट लेबल."
      }
@@ -932,8 +931,8 @@
     "mr": "स्टेनलेस स्टील नेमप्लेट"
    },
    "images": [
-    "nameplate-1.webp",
-    "equipment-labels-2.webp"
+    "photo-ss-nameplates.webp",
+    "photo-ss-pull-sign.webp"
    ],
    "variants": [
     {
@@ -963,7 +962,7 @@
       "yellow"
      ],
      "note": {
-      "en": "Etched stainless steel nameplate with colour fill. First colour included; each extra colour adds to the rate per sq in.",
+      "en": "Stainless steel nameplate with etched (engraved) marking and colour fill. The first colour is included; each extra colour costs a little more per sq in.",
       "hi": "कलर फ़िल के साथ एच्ड स्टेनलेस स्टील नेमप्लेट। पहला रंग शामिल; हर अतिरिक्त रंग प्रति वर्ग इंच दर में जुड़ता है।",
       "mr": "रंग भरणीसह एच्ड स्टेनलेस स्टील नेमप्लेट. पहिला रंग समाविष्ट; प्रत्येक अतिरिक्त रंग प्रति चौ. इंच दरात वाढ करतो."
      }
@@ -995,7 +994,7 @@
       "yellow"
      ],
      "note": {
-      "en": "Etched stainless steel nameplate with colour fill. First colour included; each extra colour adds to the rate per sq in.",
+      "en": "Stainless steel nameplate with etched (engraved) marking and colour fill. The first colour is included; each extra colour costs a little more per sq in.",
       "hi": "कलर फ़िल के साथ एच्ड स्टेनलेस स्टील नेमप्लेट। पहला रंग शामिल; हर अतिरिक्त रंग प्रति वर्ग इंच दर में जुड़ता है।",
       "mr": "रंग भरणीसह एच्ड स्टेनलेस स्टील नेमप्लेट. पहिला रंग समाविष्ट; प्रत्येक अतिरिक्त रंग प्रति चौ. इंच दरात वाढ करतो."
      }
@@ -1027,7 +1026,7 @@
       "yellow"
      ],
      "note": {
-      "en": "Etched stainless steel nameplate with colour fill. First colour included; each extra colour adds to the rate per sq in.",
+      "en": "Stainless steel nameplate with etched (engraved) marking and colour fill. The first colour is included; each extra colour costs a little more per sq in.",
       "hi": "कलर फ़िल के साथ एच्ड स्टेनलेस स्टील नेमप्लेट। पहला रंग शामिल; हर अतिरिक्त रंग प्रति वर्ग इंच दर में जुड़ता है।",
       "mr": "रंग भरणीसह एच्ड स्टेनलेस स्टील नेमप्लेट. पहिला रंग समाविष्ट; प्रत्येक अतिरिक्त रंग प्रति चौ. इंच दरात वाढ करतो."
      }
@@ -1044,8 +1043,9 @@
     "mr": "ॲल्युमिनियम नेमप्लेट"
    },
    "images": [
-    "nameplate-2.webp",
-    "equipment-labels-1.webp"
+    "photo-aluminium-dalal-panel.webp",
+    "photo-aluminium-rating-plate.webp",
+    "photo-aluminium-control-panel.webp"
    ],
    "variants": [
     {
@@ -1075,7 +1075,7 @@
       "yellow"
      ],
      "note": {
-      "en": "Etched aluminium nameplate with colour fill. First colour included; each extra colour adds to the rate per sq in.",
+      "en": "Aluminium nameplate with etched (engraved) marking and colour fill. The first colour is included; each extra colour costs a little more per sq in.",
       "hi": "कलर फ़िल के साथ एच्ड एल्युमिनियम नेमप्लेट। पहला रंग शामिल; हर अतिरिक्त रंग प्रति वर्ग इंच दर में जुड़ता है।",
       "mr": "रंग भरणीसह एच्ड ॲल्युमिनियम नेमप्लेट. पहिला रंग समाविष्ट; प्रत्येक अतिरिक्त रंग प्रति चौ. इंच दरात वाढ करतो."
      }
@@ -1107,7 +1107,7 @@
       "yellow"
      ],
      "note": {
-      "en": "Etched aluminium nameplate with colour fill. First colour included; each extra colour adds to the rate per sq in.",
+      "en": "Aluminium nameplate with etched (engraved) marking and colour fill. The first colour is included; each extra colour costs a little more per sq in.",
       "hi": "कलर फ़िल के साथ एच्ड एल्युमिनियम नेमप्लेट। पहला रंग शामिल; हर अतिरिक्त रंग प्रति वर्ग इंच दर में जुड़ता है।",
       "mr": "रंग भरणीसह एच्ड ॲल्युमिनियम नेमप्लेट. पहिला रंग समाविष्ट; प्रत्येक अतिरिक्त रंग प्रति चौ. इंच दरात वाढ करतो."
      }
@@ -1139,7 +1139,7 @@
       "yellow"
      ],
      "note": {
-      "en": "Etched aluminium nameplate with colour fill. First colour included; each extra colour adds to the rate per sq in.",
+      "en": "Aluminium nameplate with etched (engraved) marking and colour fill. The first colour is included; each extra colour costs a little more per sq in.",
       "hi": "कलर फ़िल के साथ एच्ड एल्युमिनियम नेमप्लेट। पहला रंग शामिल; हर अतिरिक्त रंग प्रति वर्ग इंच दर में जुड़ता है।",
       "mr": "रंग भरणीसह एच्ड ॲल्युमिनियम नेमप्लेट. पहिला रंग समाविष्ट; प्रत्येक अतिरिक्त रंग प्रति चौ. इंच दरात वाढ करतो."
      }
@@ -1151,11 +1151,13 @@
    "family": "frames",
    "designer": false,
    "name": {
-    "en": "Clip-on frame",
+    "en": "Clip-on poster frame",
     "hi": "क्लिप-ऑन फ़्रेम",
     "mr": "क्लिप-ऑन फ्रेम"
    },
-   "images": [],
+   "images": [
+    "photo-clip-on-frame-led.webp"
+   ],
    "variants": [
     {
      "id": "a4-led",
@@ -1181,7 +1183,7 @@
       "black"
      ],
      "note": {
-      "en": "Aluminium clip-on (snap) frame: open the edges, swap the poster, close. Available lit with LED back-lighting or plain.",
+      "en": "Aluminium frame with clip-on edges: open the edges, change the poster, close. Available with LED back light or without.",
       "hi": "एल्युमिनियम क्लिप-ऑन (स्नैप) फ़्रेम: किनारे खोलें, पोस्टर बदलें, बंद करें। LED बैक-लाइटिंग के साथ या बिना।",
       "mr": "ॲल्युमिनियम क्लिप-ऑन (स्नॅप) फ्रेम: कडा उघडा, पोस्टर बदला, बंद करा. LED बॅक-लाइटिंगसह किंवा साधी."
      }
@@ -1210,7 +1212,7 @@
       "black"
      ],
      "note": {
-      "en": "Aluminium clip-on (snap) frame: open the edges, swap the poster, close. Available lit with LED back-lighting or plain.",
+      "en": "Aluminium frame with clip-on edges: open the edges, change the poster, close. Available with LED back light or without.",
       "hi": "एल्युमिनियम क्लिप-ऑन (स्नैप) फ़्रेम: किनारे खोलें, पोस्टर बदलें, बंद करें। LED बैक-लाइटिंग के साथ या बिना।",
       "mr": "ॲल्युमिनियम क्लिप-ऑन (स्नॅप) फ्रेम: कडा उघडा, पोस्टर बदला, बंद करा. LED बॅक-लाइटिंगसह किंवा साधी."
      }
@@ -1239,7 +1241,7 @@
       "black"
      ],
      "note": {
-      "en": "Aluminium clip-on (snap) frame: open the edges, swap the poster, close. Available lit with LED back-lighting or plain.",
+      "en": "Aluminium frame with clip-on edges: open the edges, change the poster, close. Available with LED back light or without.",
       "hi": "एल्युमिनियम क्लिप-ऑन (स्नैप) फ़्रेम: किनारे खोलें, पोस्टर बदलें, बंद करें। LED बैक-लाइटिंग के साथ या बिना।",
       "mr": "ॲल्युमिनियम क्लिप-ऑन (स्नॅप) फ्रेम: कडा उघडा, पोस्टर बदला, बंद करा. LED बॅक-लाइटिंगसह किंवा साधी."
      }
@@ -1268,7 +1270,7 @@
       "black"
      ],
      "note": {
-      "en": "Aluminium clip-on (snap) frame: open the edges, swap the poster, close. Available lit with LED back-lighting or plain.",
+      "en": "Aluminium frame with clip-on edges: open the edges, change the poster, close. Available with LED back light or without.",
       "hi": "एल्युमिनियम क्लिप-ऑन (स्नैप) फ़्रेम: किनारे खोलें, पोस्टर बदलें, बंद करें। LED बैक-लाइटिंग के साथ या बिना।",
       "mr": "ॲल्युमिनियम क्लिप-ऑन (स्नॅप) फ्रेम: कडा उघडा, पोस्टर बदला, बंद करा. LED बॅक-लाइटिंगसह किंवा साधी."
      }
@@ -1297,7 +1299,7 @@
       "black"
      ],
      "note": {
-      "en": "Aluminium clip-on (snap) frame: open the edges, swap the poster, close. Available lit with LED back-lighting or plain.",
+      "en": "Aluminium frame with clip-on edges: open the edges, change the poster, close. Available with LED back light or without.",
       "hi": "एल्युमिनियम क्लिप-ऑन (स्नैप) फ़्रेम: किनारे खोलें, पोस्टर बदलें, बंद करें। LED बैक-लाइटिंग के साथ या बिना।",
       "mr": "ॲल्युमिनियम क्लिप-ऑन (स्नॅप) फ्रेम: कडा उघडा, पोस्टर बदला, बंद करा. LED बॅक-लाइटिंगसह किंवा साधी."
      }
@@ -1326,7 +1328,7 @@
       "black"
      ],
      "note": {
-      "en": "Aluminium clip-on (snap) frame: open the edges, swap the poster, close. Available lit with LED back-lighting or plain.",
+      "en": "Aluminium frame with clip-on edges: open the edges, change the poster, close. Available with LED back light or without.",
       "hi": "एल्युमिनियम क्लिप-ऑन (स्नैप) फ़्रेम: किनारे खोलें, पोस्टर बदलें, बंद करें। LED बैक-लाइटिंग के साथ या बिना।",
       "mr": "ॲल्युमिनियम क्लिप-ऑन (स्नॅप) फ्रेम: कडा उघडा, पोस्टर बदला, बंद करा. LED बॅक-लाइटिंगसह किंवा साधी."
      }
@@ -1355,7 +1357,7 @@
       "black"
      ],
      "note": {
-      "en": "Aluminium clip-on (snap) frame: open the edges, swap the poster, close. Available lit with LED back-lighting or plain.",
+      "en": "Aluminium frame with clip-on edges: open the edges, change the poster, close. Available with LED back light or without.",
       "hi": "एल्युमिनियम क्लिप-ऑन (स्नैप) फ़्रेम: किनारे खोलें, पोस्टर बदलें, बंद करें। LED बैक-लाइटिंग के साथ या बिना।",
       "mr": "ॲल्युमिनियम क्लिप-ऑन (स्नॅप) फ्रेम: कडा उघडा, पोस्टर बदला, बंद करा. LED बॅक-लाइटिंगसह किंवा साधी."
      }
@@ -1384,7 +1386,7 @@
       "black"
      ],
      "note": {
-      "en": "Aluminium clip-on (snap) frame: open the edges, swap the poster, close. Available lit with LED back-lighting or plain.",
+      "en": "Aluminium frame with clip-on edges: open the edges, change the poster, close. Available with LED back light or without.",
       "hi": "एल्युमिनियम क्लिप-ऑन (स्नैप) फ़्रेम: किनारे खोलें, पोस्टर बदलें, बंद करें। LED बैक-लाइटिंग के साथ या बिना।",
       "mr": "ॲल्युमिनियम क्लिप-ऑन (स्नॅप) फ्रेम: कडा उघडा, पोस्टर बदला, बंद करा. LED बॅक-लाइटिंगसह किंवा साधी."
      }
@@ -1396,15 +1398,17 @@
    "family": "frames",
    "designer": false,
    "name": {
-    "en": "Sandwich acrylic sign",
-    "hi": "सैंडविच एक्रिलिक साइन",
-    "mr": "सँडविच ॲक्रेलिक फलक"
+    "en": "Sandwich acrylic letters",
+    "hi": "सैंडविच एक्रिलिक अक्षर",
+    "mr": "सँडविच ॲक्रेलिक अक्षरे"
    },
-   "images": [],
+   "images": [
+    "photo-sandwich-acrylic-letter.webp"
+   ],
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "acrylic_sandwich",
      "thickness": null,
@@ -1423,9 +1427,172 @@
       "black"
      ],
      "note": {
-      "en": "Printed graphic sandwiched between clear acrylic panels and fixed with standoffs, for reception, office and room signs.",
+      "en": "Printed sheet fixed between two clear acrylic sheets with steel stand-offs. For reception, office and room signs.",
       "hi": "स्टैंडऑफ़ से लगे पारदर्शी एक्रिलिक पैनलों के बीच छपा ग्राफ़िक, रिसेप्शन, ऑफ़िस और कक्ष संकेतों के लिए।",
       "mr": "स्टँडऑफने लावलेल्या पारदर्शक ॲक्रेलिक पॅनलमध्ये छापलेले ग्राफिक, रिसेप्शन, ऑफिस व खोली फलकांसाठी."
+     }
+    }
+   ]
+  },
+  {
+   "id": "anodised-aluminium-label",
+   "family": "nameplates",
+   "designer": false,
+   "name": {
+    "en": "Anodised aluminium label",
+    "hi": "एनोडाइज़्ड एल्युमिनियम लेबल",
+    "mr": "ॲनोडाइज्ड ॲल्युमिनियम लेबल"
+   },
+   "images": [
+    "photo-anodised-aluminium-plates.webp",
+    "photo-anodised-aluminium-label.webp"
+   ],
+   "variants": [
+    {
+     "id": "standard",
+     "name": "As per your need",
+     "designer": false,
+     "finish": "aluminium_etched",
+     "thickness": null,
+     "fixed": null,
+     "print": "As specified",
+     "hsn": "8310",
+     "gst": 18,
+     "rate": null,
+     "rateUnit": "quote",
+     "extraColourRate": 0,
+     "includedColours": 1,
+     "maxColours": null,
+     "groups": [],
+     "fullColour": false,
+     "colours": [
+      "black"
+     ],
+     "note": {
+      "en": "Aluminium label with the marking sealed into a hard anodised surface. For machine rating plates and equipment labels that must last.",
+      "hi": "एल्युमिनियम लेबल जिसकी मार्किंग सख़्त एनोडाइज़्ड सतह में सील होती है। मशीन रेटिंग प्लेट और लंबे समय तक चलने वाले उपकरण लेबल के लिए।",
+      "mr": "ॲल्युमिनियम लेबल ज्याची मार्किंग कठीण ॲनोडाइज्ड पृष्ठभागात सील असते. मशीन रेटिंग प्लेट व दीर्घकाळ टिकणाऱ्या उपकरण लेबलसाठी."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acrylic-reverse-print",
+   "family": "frames",
+   "designer": false,
+   "name": {
+    "en": "Reverse-printed clear acrylic",
+    "hi": "रिवर्स-प्रिंटेड क्लियर एक्रिलिक",
+    "mr": "रिव्हर्स-प्रिंटेड क्लिअर ॲक्रेलिक"
+   },
+   "images": [
+    "photo-acrylic-reverse-print.webp"
+   ],
+   "variants": [
+    {
+     "id": "standard",
+     "name": "As per your need",
+     "designer": false,
+     "finish": "acrylic_sandwich",
+     "thickness": null,
+     "fixed": null,
+     "print": "As specified",
+     "hsn": "3926",
+     "gst": 18,
+     "rate": null,
+     "rateUnit": "quote",
+     "extraColourRate": 0,
+     "includedColours": 1,
+     "maxColours": null,
+     "groups": [],
+     "fullColour": false,
+     "colours": [
+      "black"
+     ],
+     "note": {
+      "en": "Your design printed on transparency, backed with white vinyl and fixed behind clear acrylic. Glossy front, and the print stays protected.",
+      "hi": "आपका डिज़ाइन ट्रांसपेरेंसी पर छपता है, पीछे सफ़ेद विनाइल लगता है और इसे पारदर्शी एक्रिलिक के पीछे लगाया जाता है। सामने चमकदार, और प्रिंट सुरक्षित रहता है।",
+      "mr": "तुमचे डिझाइन ट्रान्सपरन्सीवर छापले जाते, मागे पांढरे व्हिनाइल लावले जाते आणि ते पारदर्शक ॲक्रेलिकच्या मागे बसवले जाते. समोर चकचकीत, आणि छपाई सुरक्षित राहते."
+     }
+    }
+   ]
+  },
+  {
+   "id": "acrylic-cut-letters",
+   "family": "frames",
+   "designer": false,
+   "name": {
+    "en": "Acrylic cut letters",
+    "hi": "एक्रिलिक कट अक्षर",
+    "mr": "ॲक्रेलिक कट अक्षरे"
+   },
+   "images": [],
+   "variants": [
+    {
+     "id": "standard",
+     "name": "As per your need",
+     "designer": false,
+     "finish": "acrylic_sandwich",
+     "thickness": null,
+     "fixed": null,
+     "print": "As specified",
+     "hsn": "3926",
+     "gst": 18,
+     "rate": null,
+     "rateUnit": "quote",
+     "extraColourRate": 0,
+     "includedColours": 1,
+     "maxColours": null,
+     "groups": [],
+     "fullColour": false,
+     "colours": [
+      "black"
+     ],
+     "note": {
+      "en": "Letters and logos cut from coloured acrylic, for walls, reception areas and signboards.",
+      "hi": "रंगीन एक्रिलिक से कटे अक्षर और लोगो, दीवारों, रिसेप्शन और साइनबोर्ड के लिए।",
+      "mr": "रंगीत ॲक्रेलिकमधून कापलेली अक्षरे व लोगो, भिंती, रिसेप्शन व साइनबोर्डसाठी."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gold-mirror-acrylic",
+   "family": "frames",
+   "designer": false,
+   "name": {
+    "en": "Golden mirror acrylic letters",
+    "hi": "गोल्डन मिरर एक्रिलिक अक्षर",
+    "mr": "गोल्डन मिरर ॲक्रेलिक अक्षरे"
+   },
+   "images": [
+    "photo-gold-mirror-letter.webp"
+   ],
+   "variants": [
+    {
+     "id": "standard",
+     "name": "As per your need",
+     "designer": false,
+     "finish": "acrylic_sandwich",
+     "thickness": null,
+     "fixed": null,
+     "print": "As specified",
+     "hsn": "3926",
+     "gst": 18,
+     "rate": null,
+     "rateUnit": "quote",
+     "extraColourRate": 0,
+     "includedColours": 1,
+     "maxColours": null,
+     "groups": [],
+     "fullColour": false,
+     "colours": [
+      "black"
+     ],
+     "note": {
+      "en": "Letters cut from gold mirror acrylic, for a rich look on reception walls, name boards and doors.",
+      "hi": "गोल्ड मिरर एक्रिलिक से कटे अक्षर, रिसेप्शन की दीवार, नाम बोर्ड और दरवाज़ों पर शानदार दिखने के लिए।",
+      "mr": "गोल्ड मिरर ॲक्रेलिकमधून कापलेली अक्षरे, रिसेप्शनची भिंत, नावाचे फलक व दरवाज्यांवर आकर्षक दिसण्यासाठी."
      }
     }
    ]
@@ -1439,11 +1606,19 @@
     "hi": "आउटडोर LED साइन",
     "mr": "आउटडोअर LED फलक"
    },
-   "images": [],
+   "images": [
+    "photo-led-day-night.webp",
+    "photo-led-legend.webp",
+    "photo-led-runwal.webp",
+    "photo-led-s-red.webp",
+    "photo-led-t-halo.webp",
+    "photo-led-b-white.webp",
+    "photo-led-red-box.webp"
+   ],
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "led_sign",
      "thickness": null,
@@ -1462,7 +1637,7 @@
       "black"
      ],
      "note": {
-      "en": "Illuminated outdoor signs with LED lighting for building fronts, gates and plant entrances.",
+      "en": "Outdoor signs with LED lights for building fronts, gates and factory entrances.",
       "hi": "इमारत के सामने, गेट और प्लांट प्रवेश के लिए LED रोशनी वाले प्रकाशित आउटडोर साइन।",
       "mr": "इमारतीचा दर्शनी भाग, गेट आणि प्लांट प्रवेशद्वारासाठी LED प्रकाशित आउटडोअर फलक."
      }
@@ -1482,7 +1657,7 @@
    "variants": [
     {
      "id": "standard",
-     "name": "Roll, to specification",
+     "name": "Roll, as per your need",
      "designer": false,
      "finish": "floor_tape",
      "thickness": null,
@@ -1501,7 +1676,7 @@
       "black"
      ],
      "note": {
-      "en": "Self-adhesive floor marking tape for aisles, work zones and storage areas, in safety colours.",
+      "en": "Sticky floor marking tape in safety colours, for walkways, work areas and storage areas.",
       "hi": "गलियारों, कार्य क्षेत्रों और भंडारण स्थलों के लिए सुरक्षा रंगों में स्वयं-चिपकने वाला फ़्लोर मार्किंग टेप।",
       "mr": "मार्गिका, कार्यक्षेत्र आणि साठवण जागांसाठी सुरक्षा रंगांमधील स्वयं-चिकट फ्लोअर मार्किंग टेप."
      }
@@ -1513,15 +1688,17 @@
    "family": "tapes",
    "designer": false,
    "name": {
-    "en": "Zebra (hazard) tape",
+    "en": "Zebra tape (warning stripes)",
     "hi": "ज़ेब्रा (खतरा) टेप",
     "mr": "झेब्रा (धोका) टेप"
    },
-   "images": [],
+   "images": [
+    "photo-zebra-tape.webp"
+   ],
    "variants": [
     {
      "id": "standard",
-     "name": "Roll, to specification",
+     "name": "Roll, as per your need",
      "designer": false,
      "finish": "floor_tape",
      "thickness": null,
@@ -1540,7 +1717,7 @@
       "black"
      ],
      "note": {
-      "en": "Black-yellow or red-white striped hazard tape for edges, steps, obstructions and restricted zones.",
+      "en": "Black-yellow or red-white striped warning tape for edges, steps, obstacles and no-entry areas.",
       "hi": "किनारों, सीढ़ियों, बाधाओं और प्रतिबंधित क्षेत्रों के लिए काली-पीली या लाल-सफ़ेद धारीदार खतरा टेप।",
       "mr": "कडा, पायऱ्या, अडथळे व प्रतिबंधित क्षेत्रांसाठी काळी-पिवळी किंवा लाल-पांढरी पट्टेदार धोका टेप."
      }
@@ -1552,15 +1729,17 @@
    "family": "tapes",
    "designer": false,
    "name": {
-    "en": "Anti-skid tape",
+    "en": "Anti-slip (anti-skid) tape",
     "hi": "एंटी-स्किड टेप",
     "mr": "अँटी-स्किड टेप"
    },
-   "images": [],
+   "images": [
+    "photo-anti-skid-tape.webp"
+   ],
    "variants": [
     {
      "id": "standard",
-     "name": "Roll, to specification",
+     "name": "Roll, as per your need",
      "designer": false,
      "finish": "floor_tape",
      "thickness": null,
@@ -1579,7 +1758,7 @@
       "black"
      ],
      "note": {
-      "en": "Gritted anti-slip tape for stairs, ramps, platforms and wet areas.",
+      "en": "Rough anti-slip tape for stairs, ramps, platforms and wet floors.",
       "hi": "सीढ़ियों, रैंप, प्लेटफ़ॉर्म और गीले क्षेत्रों के लिए खुरदुरी एंटी-स्लिप टेप।",
       "mr": "पायऱ्या, रॅम्प, प्लॅटफॉर्म आणि ओल्या जागांसाठी खडबडीत अँटी-स्लिप टेप."
      }
@@ -1591,7 +1770,7 @@
    "family": "banners",
    "designer": false,
    "name": {
-    "en": "Satin printing",
+    "en": "Satin cloth printing",
     "hi": "सैटिन प्रिंटिंग",
     "mr": "सॅटिन प्रिंटिंग"
    },
@@ -1618,7 +1797,7 @@
       "black"
      ],
      "note": {
-      "en": "Custom-designed full-colour printing on satin fabric for banners, backdrops, sashes and branding.",
+      "en": "Full-colour printing on satin cloth, in your design. For banners, backdrops, sashes and branding.",
       "hi": "बैनर, बैकड्रॉप, सैश और ब्रांडिंग के लिए सैटिन कपड़े पर कस्टम डिज़ाइन फुल-कलर प्रिंटिंग।",
       "mr": "बॅनर, बॅकड्रॉप, सॅश आणि ब्रँडिंगसाठी सॅटिन कापडावर कस्टम डिझाइन फुल-कलर प्रिंटिंग."
      }
@@ -1657,7 +1836,7 @@
       "black"
      ],
      "note": {
-      "en": "Flags and banners in any size and design: flex banners for events and sites, fabric flags for buildings and stalls.",
+      "en": "Flags and banners in any size and design. Flex banners for events and sites; cloth flags for buildings and stalls.",
       "hi": "किसी भी आकार और डिज़ाइन में झंडे और बैनर: आयोजनों व साइट के लिए फ्लेक्स बैनर, इमारतों व स्टॉल के लिए कपड़े के झंडे।",
       "mr": "कोणत्याही आकार व डिझाइनमध्ये झेंडे आणि बॅनर: कार्यक्रम व साइटसाठी फ्लेक्स बॅनर, इमारती व स्टॉलसाठी कापडी झेंडे."
      }
@@ -1683,7 +1862,7 @@
       "black"
      ],
      "note": {
-      "en": "Flags and banners in any size and design: flex banners for events and sites, fabric flags for buildings and stalls.",
+      "en": "Flags and banners in any size and design. Flex banners for events and sites; cloth flags for buildings and stalls.",
       "hi": "किसी भी आकार और डिज़ाइन में झंडे और बैनर: आयोजनों व साइट के लिए फ्लेक्स बैनर, इमारतों व स्टॉल के लिए कपड़े के झंडे।",
       "mr": "कोणत्याही आकार व डिझाइनमध्ये झेंडे आणि बॅनर: कार्यक्रम व साइटसाठी फ्लेक्स बॅनर, इमारती व स्टॉलसाठी कापडी झेंडे."
      }
@@ -1695,7 +1874,7 @@
    "family": "faceplates",
    "designer": false,
    "name": {
-    "en": "Process flow & mimic diagrams",
+    "en": "Process flow & mimic diagram boards",
     "hi": "प्रोसेस फ्लो व मिमिक डायग्राम",
     "mr": "प्रोसेस फ्लो व मिमिक आकृती"
    },
@@ -1705,7 +1884,7 @@
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "print_board",
      "thickness": null,
@@ -1724,7 +1903,7 @@
       "black"
      ],
      "note": {
-      "en": "Layouts, process-flow diagrams, mimic panels and plant displays.",
+      "en": "Plant layouts, process flow diagrams and mimic panel boards.",
       "hi": "लेआउट, प्रोसेस-फ्लो डायग्राम, मिमिक पैनल और प्लांट डिस्प्ले।",
       "mr": "लेआउट, प्रोसेस-फ्लो आकृत्या, मिमिक पॅनल व प्लांट डिस्प्ले."
      }
@@ -1748,7 +1927,7 @@
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "print_board",
      "thickness": null,
@@ -1767,7 +1946,7 @@
       "black"
      ],
      "note": {
-      "en": "Safe handling of acids, alkalis, solvents and cylinders; chemical compatibility charts.",
+      "en": "Boards on safe handling of acids, alkalis, solvents and gas cylinders, and chemical charts.",
       "hi": "अम्ल, क्षार, सॉल्वेंट और सिलेंडर की सुरक्षित हैंडलिंग; रासायनिक अनुकूलता चार्ट।",
       "mr": "आम्ल, अल्कली, सॉल्व्हंट व सिलिंडर यांची सुरक्षित हाताळणी; रासायनिक सुसंगतता तक्ते."
      }
@@ -1779,7 +1958,7 @@
    "family": "signage",
    "designer": false,
    "name": {
-    "en": "Hazard & PPE signs",
+    "en": "Danger & safety equipment (PPE) signs",
     "hi": "खतरा व PPE संकेत",
     "mr": "धोका व PPE फलक"
    },
@@ -1791,7 +1970,7 @@
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "print_board",
      "thickness": null,
@@ -1810,7 +1989,7 @@
       "black"
      ],
      "note": {
-      "en": "GHS hazard pictograms, mandatory PPE and prohibition signs.",
+      "en": "Danger signs (GHS symbols), must-wear safety equipment (PPE) signs and \"do not\" signs.",
       "hi": "GHS खतरा चित्रचिह्न, अनिवार्य PPE और निषेध संकेत।",
       "mr": "GHS धोका चित्रचिन्हे, अनिवार्य PPE व मनाई फलक."
      }
@@ -1822,7 +2001,7 @@
    "family": "signage",
    "designer": false,
    "name": {
-    "en": "Utility colour-code charts",
+    "en": "Pipeline colour-code charts",
     "hi": "यूटिलिटी कलर-कोड चार्ट",
     "mr": "युटिलिटी रंग-संकेत तक्ते"
    },
@@ -1832,7 +2011,7 @@
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "print_board",
      "thickness": null,
@@ -1851,7 +2030,7 @@
       "black"
      ],
      "note": {
-      "en": "Pipeline colour-code references for water, steam, gases, air and vacuum lines.",
+      "en": "Colour-code charts for pipelines: water, steam, gas, air and vacuum.",
       "hi": "पानी, भाप, गैस, हवा और वैक्यूम लाइनों के लिए पाइपलाइन कलर-कोड संदर्भ।",
       "mr": "पाणी, वाफ, वायू, हवा व व्हॅक्यूम लाइनसाठी पाइपलाइन रंग-संकेत संदर्भ."
      }
@@ -1863,7 +2042,7 @@
    "family": "signage",
    "designer": false,
    "name": {
-    "en": "Visitor & emergency boards",
+    "en": "Visitor instructions & emergency boards",
     "hi": "आगंतुक व आपातकालीन बोर्ड",
     "mr": "अभ्यागत व आपत्कालीन फलक"
    },
@@ -1874,7 +2053,7 @@
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "print_board",
      "thickness": null,
@@ -1893,7 +2072,7 @@
       "black"
      ],
      "note": {
-      "en": "Visitor instructions, key-person and emergency contact boards.",
+      "en": "Boards with visitor instructions, key person names and emergency phone numbers.",
       "hi": "आगंतुक निर्देश, प्रमुख व्यक्ति और आपातकालीन संपर्क बोर्ड।",
       "mr": "अभ्यागत सूचना, प्रमुख व्यक्ती व आपत्कालीन संपर्क फलक."
      }
@@ -1925,7 +2104,7 @@
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "print_board",
      "thickness": null,
@@ -1944,7 +2123,7 @@
       "black"
      ],
      "note": {
-      "en": "Workplace safety awareness posters for shop floors and canteens.",
+      "en": "Safety awareness posters for shop floors and canteens.",
       "hi": "शॉप फ़्लोर और कैंटीन के लिए कार्यस्थल सुरक्षा जागरूकता पोस्टर।",
       "mr": "शॉप फ्लोअर व कॅन्टीनसाठी कामाच्या ठिकाणी सुरक्षा जागरूकता पोस्टर."
      }
@@ -1966,7 +2145,7 @@
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "print_board",
      "thickness": null,
@@ -1985,7 +2164,7 @@
       "black"
      ],
      "note": {
-      "en": "Cut vinyl lettering for direct application or with back-up.",
+      "en": "Letters cut from vinyl, to stick directly on a surface or on a board.",
       "hi": "सीधे लगाने या बैक-अप के साथ कट विनाइल अक्षर।",
       "mr": "थेट लावण्यासाठी किंवा बॅक-अपसह कट व्हिनाइल अक्षरे."
      }
@@ -2007,7 +2186,7 @@
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "print_board",
      "thickness": null,
@@ -2026,7 +2205,7 @@
       "black"
      ],
      "note": {
-      "en": "Reflective transfers, including markings for batteries and vehicle parts.",
+      "en": "Reflective stickers and markings, including for batteries and vehicle parts.",
       "hi": "रिफ्लेक्टिव ट्रांसफर, बैटरी और वाहन पुर्ज़ों की मार्किंग सहित।",
       "mr": "बॅटरी व वाहनांच्या भागांच्या मार्किंगसह रिफ्लेक्टिव्ह ट्रान्सफर."
      }
@@ -2038,17 +2217,17 @@
    "family": "vinyl",
    "designer": false,
    "name": {
-    "en": "Write-protect stickers",
+    "en": "Tamper-proof (write-protect) stickers",
     "hi": "राइट-प्रोटेक्ट स्टिकर",
     "mr": "राइट-प्रोटेक्ट स्टिकर"
    },
    "images": [
-    "vinyl-1.webp"
+    "photo-write-protect.webp"
    ],
    "variants": [
     {
      "id": "standard",
-     "name": "To specification",
+     "name": "As per your need",
      "designer": false,
      "finish": "print_board",
      "thickness": null,
@@ -2067,7 +2246,7 @@
       "black"
      ],
      "note": {
-      "en": "Tamper-evident stickers that protect and prevent tampering of data.",
+      "en": "Stickers that show if someone has opened or tampered with something.",
       "hi": "डेटा से छेड़छाड़ रोकने वाले टैम्पर-एविडेंट स्टिकर।",
       "mr": "डेटामध्ये छेडछाड रोखणारे टॅम्पर-एव्हिडंट स्टिकर."
      }
