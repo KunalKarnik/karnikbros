@@ -74,7 +74,7 @@ const S = {
   "foot.visit": ["Our address", "हमारा पता", "आमचा पत्ता"],
   "foot.talk": ["Call us", "हमें कॉल करें", "आम्हाला कॉल करा"],
   "foot.write": ["Email us", "हमें ईमेल करें", "आम्हाला ईमेल करा"],
-  "foot.founder": ["Our founder, where it all began", "हमारे संस्थापक, जहाँ से सब शुरू हुआ", "आमचे संस्थापक, जिथून सुरुवात झाली"],
+  "foot.founder": ["Our founder, where it all began in 1901", "हमारे संस्थापक, जहाँ से 1901 में सब शुरू हुआ", "आमचे संस्थापक, जिथून 1901 मध्ये सुरुवात झाली"],
   "foot.founderAlt": ["Old studio portrait of the founder of Karnik Brothers", "कर्णिक ब्रदर्स के संस्थापक का पुराना स्टूडियो फ़ोटो", "कर्णिक ब्रदर्सच्या संस्थापकांचा जुना स्टुडिओ फोटो"],
   "foot.built": ["Built by Katalytic Konsulting", "निर्माण: Katalytic Konsulting", "निर्मिती: Katalytic Konsulting"],
 
