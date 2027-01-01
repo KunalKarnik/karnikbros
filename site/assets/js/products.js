@@ -4,6 +4,7 @@ import { CONTACT, mailto, whatsapp } from "./config.js";
 import { t, pick, esc, lang } from "./i18n.js";
 import { initChrome } from "./common.js";
 import { SIGNS, MORE, productsFor } from "./signs.js";
+import { enrich, photo } from "./extras.js";
 import { art } from "./art.js";
 import { mountNav } from "./nav.js";
 import { buildIndex, search, mountSearch, searchBox } from "./search.js";
@@ -25,12 +26,29 @@ const current = () => GROUPS.find((g) => g.id === params().get("s")) || GROUPS[0
 let indexReady;
 const ready = () => (indexReady ??= buildIndex(cat));
 
+// Real photos: shown whole, one at a time; small thumbnails below switch between them.
+function gallery(p, alt, i) {
+  const n = p.images.length;
+  return `<div class="pmedia"><div class="pimg gal">${p.images.map((f, k) =>
+      photo(esc(f), n > 1 ? `${alt} (${k + 1}/${n})` : alt, { eager: !i && !k, cls: k ? "" : "on" })).join("")}</div>
+    ${n > 1 ? `<div class="pthumbs" role="group" aria-label="${alt}">${p.images.map((f, k) =>
+      `<button type="button" data-k="${k}" aria-pressed="${!k}" aria-label="${alt} ${k + 1}/${n}"><img src="/img/products/thumb/${esc(f)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>` : ""}</div>`;
+}
+
+function showPhoto(media, k) {
+  const shots = media.querySelectorAll(".rphoto"), btns = media.querySelectorAll(".pthumbs button");
+  k = (k + shots.length) % shots.length;
+  shots.forEach((x, m) => x.classList.toggle("on", m === k));
+  btns.forEach((b, m) => b.setAttribute("aria-pressed", String(m === k)));
+  media.dataset.k = k;
+}
+
 function card(p, i) {
-  const img = p.images[0], c = p.designer ? cheapest(p) : null;
+  const img = p.images[0], c = p.designer ? cheapest(p) : null, alt = esc(pick(p.name));
   const enquiry = `Hello Karnik Brothers,\n\nI'd like a quotation for: ${p.name.en}\nSize:\nQuantity:\n\n(I'll attach my drawing if I have one.)\n`;
   const variants = p.variants.length > 1 || p.variants[0].rate != null;
   return `<article class="pcard${i % 2 ? " flip" : ""}" id="p-${esc(p.id)}">
-    <div class="pimg">${img ? `<img src="/img/products/${esc(img)}" alt="${esc(pick(p.name))}" loading="${i ? "lazy" : "eager"}" decoding="async">` : art(p.variants[0].finish)}</div>
+    ${p.real ? gallery(p, alt, i) : `<div class="pmedia"><div class="pimg">${img ? `<img src="/img/products/${esc(img)}" alt="${alt}" loading="${i ? "lazy" : "eager"}" decoding="async">` : art(p.variants[0].finish)}</div></div>`}
     <div class="ptext">
       <h2>${esc(pick(p.name))}</h2>
       <p class="pnote">${esc(pick(p.variants[0].note))}</p>
@@ -106,4 +124,18 @@ document.addEventListener("click", (ev) => {
 addEventListener("popstate", render);
 document.addEventListener("langchange", () => { render(); contact(); });
 contact();
-fetch("/data/catalogue.json").then((r) => r.json()).then((c) => { cat = c; render(); });
+fetch("/data/catalogue.json").then((r) => r.json()).then((c) => { cat = enrich(c); render(); });
+
+// Gallery: thumbnails, and swipe on phones.
+const mainEl = document.getElementById("main");
+mainEl.addEventListener("click", (e) => {
+  const b = e.target.closest(".pthumbs button"); if (!b) return;
+  showPhoto(b.closest(".pmedia"), +b.dataset.k);
+});
+let sx = null;
+mainEl.addEventListener("touchstart", (e) => { sx = e.target.closest(".gal") ? e.touches[0].clientX : null; }, { passive: true });
+mainEl.addEventListener("touchend", (e) => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, media = e.target.closest(".pmedia"); sx = null;
+  if (media && Math.abs(dx) > 40 && media.querySelector(".pthumbs")) showPhoto(media, (+media.dataset.k || 0) + (dx < 0 ? 1 : -1));
+});

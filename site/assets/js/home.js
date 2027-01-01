@@ -4,6 +4,7 @@ import { CONTACT, mailto, whatsapp } from "./config.js";
 import { t, esc, lang } from "./i18n.js";
 import { initChrome } from "./common.js";
 import { SIGNS, MORE, CLIENTS, productsFor } from "./signs.js";
+import { enrich, photo } from "./extras.js";
 import { art } from "./art.js";
 import { mountNav } from "./nav.js";
 import { buildIndex, mountSearch, searchBox } from "./search.js";
@@ -192,6 +193,7 @@ function signpost() {
   const ol = document.getElementById("signs"), rail = document.getElementById("rail");
   const imgFor = (sign) => {
     const prods = productsFor(sign, cat.products);
+    if (sign.cover) return photo(esc(sign.cover), "", { thumb: true });
     const p = prods.find((x) => x.images.length);
     return p ? `<img src="/img/products/thumb/${esc(p.images[0])}" alt="" loading="lazy" decoding="async">` : art(prods[0]?.variants[0].finish || "print_board");
   };
@@ -250,7 +252,7 @@ contact();
 document.addEventListener("langchange", contact);
 clients();
 let ready;
-const catP = fetch("/data/catalogue.json").then((r) => r.json());
+const catP = fetch("/data/catalogue.json").then((r) => r.json()).then(enrich);
 catP.then((c) => { cat = c; });
 workPhotos();
 function heroSearch() {

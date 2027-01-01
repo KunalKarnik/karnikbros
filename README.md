@@ -196,3 +196,15 @@ The hero shows real photos of our work, one at a time. Photos live in `site/img/
 (`name.webp`, 1100 px long side, and `name-640.webp`). The list, captions (EN/HI/MR) and the sign family each
 photo links to are in `WORK` at the top of `site/assets/js/home.js`. Mark landscape photos `wide: true` so they
 show whole over a blurred copy instead of being cropped. When you replace a photo under the same name, raise `IMG_V` in home.js so browsers fetch the new one.
+
+## Product photos and products not yet in the Sheet
+
+`site/assets/js/extras.js` fills gaps in the catalogue the Sheet sends:
+
+- `PHOTOS` — real photos per product (files in `site/img/products/`, 1200 px, with a 560 px copy in `thumb/`).
+  They replace the Sheet's pictures for that product and show as a gallery with thumbnails.
+- `EXTRA` — products shown until the Sheet has a row with the same `product_id`; then the Sheet's row wins.
+- `RENAME` — a new name, used only while the Sheet still has the old one.
+
+Sections (the signs on the home page) and which products sit under each are in `site/assets/js/signs.js`;
+`cover` there is the photo shown beside the sign.

@@ -14,10 +14,19 @@
 
 .pcard { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(28px, 5vh, 56px) 0; border-top: 1px solid var(--line);
   min-height: min(78vh, 640px); }
-.pcard.flip .pimg { order: 2; }
+.pcard.flip .pmedia { order: 2; }
 .pimg { aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--surface); display: grid; place-items: center; }
 .pimg img { width: 100%; height: 100%; object-fit: cover; }
 .pimg .art { width: 55%; height: 55%; }
+.pmedia { min-width: 0; }
+.pimg.gal { position: relative; display: block; }
+.pimg.gal .rphoto { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
+.pimg.gal .rphoto.on { opacity: 1; }
+.pthumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.pthumbs button { width: 64px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--surface); cursor: pointer; opacity: .7; transition: opacity .2s, border-color .2s; }
+.pthumbs button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pthumbs button:hover { opacity: 1; }
+.pthumbs button[aria-pressed="true"] { opacity: 1; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .ptext h2 { font-size: clamp(26px, 2.8vw, 36px); letter-spacing: -0.02em; line-height: 1.12; font-weight: 600; margin: 0 0 12px; }
 .pnote { color: var(--muted); font-size: 17px; margin: 0 0 18px; max-width: 48ch; }
 .pprice { font-size: 20px; font-weight: 600; margin: 0 0 14px; }
@@ -36,7 +45,7 @@
 .pnext:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 860px) {
   .pcard, .pcard.flip { grid-template-columns: 1fr; min-height: 0; }
-  .pcard.flip .pimg { order: 0; }
+  .pcard.flip .pmedia { order: 0; }
   .pcard .btn-row .btn { flex: 1 1 auto; }
 }
 
