@@ -28,6 +28,8 @@ const S = {
   "h2.sub": ["Nameplates, labels, equipment tags and safety signs for factories, labs, hospitals and offices. Made in Thane, Maharashtra.", "फ़ैक्टरी, लैब, अस्पताल और ऑफ़िस के लिए नेमप्लेट, लेबल, उपकरण टैग और सुरक्षा साइन। ठाणे, महाराष्ट्र में बने।", "कारखाने, लॅब, रुग्णालये व ऑफिससाठी नेमप्लेट, लेबल, उपकरण टॅग व सुरक्षा फलक. ठाणे, महाराष्ट्रात बनवलेले."],
   "h2.cta": ["Design your nameplate online", "अपनी नेमप्लेट ऑनलाइन डिज़ाइन करें", "तुमची नेमप्लेट ऑनलाइन डिझाइन करा"],
   "h2.cta2": ["or send us your drawing", "या हमें अपनी ड्रॉइंग भेजें", "किंवा आम्हाला तुमची ड्रॉइंग पाठवा"],
+  "h2.work": ["Our work", "हमारा काम", "आमचे काम"],
+  "h2.seeMore": ["See these signs", "ये साइन देखें", "हे साइन पहा"],
   "h2.made": ["Made in our online designer", "हमारे ऑनलाइन डिज़ाइनर में बना", "आमच्या ऑनलाइन डिझाइनरमध्ये बनवलेले"],
   "clients.title": ["Some of our clients", "हमारे कुछ ग्राहक", "आमचे काही ग्राहक"],
   "roof.title": ["Under one roof you can get", "एक ही छत के नीचे आपको मिलेगा", "एकाच छताखाली तुम्हाला मिळेल"],

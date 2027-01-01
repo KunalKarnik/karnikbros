@@ -189,3 +189,10 @@ Every PDF from the designer has a **page 3**: the plate at true size (1:1, milli
 - **Importing:** File → Import → choose the PDF → pick **page 3** → "Import text as: Text". For the SVG: File → Import, then check the size reads in mm.
 
 The fonts for this are built by `python3 scripts/build-ttf.py` into `site/assets/ttf/` (already in the repo). HarfBuzz (`site/assets/vendor/harfbuzz/`) shapes the Devanagari; it only loads when a PDF is made.
+
+## Home page photos
+
+The hero shows real photos of our work, one at a time. Photos live in `site/img/work/` as two WebP sizes
+(`name.webp`, 1100 px long side, and `name-640.webp`). The list, captions (EN/HI/MR) and the sign family each
+photo links to are in `WORK` at the top of `site/assets/js/home.js`. Mark landscape photos `wide: true` so they
+show whole over a blurred copy instead of being cropped.
