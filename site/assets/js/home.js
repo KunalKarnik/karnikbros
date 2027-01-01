@@ -46,6 +46,7 @@ const WORK = [
       ["White face-lit letter", "सामने से रोशन सफ़ेद अक्षर", "समोरून प्रकाशित पांढरे अक्षर"],
       ["Printed light box sign", "प्रिंटेड लाइट बॉक्स साइन", "प्रिंटेड लाइट बॉक्स साइन"]] },
   { img: "lit-day-night", sign: "signboards", wide: true, cap: ["One lit letter by day, and with warm or cool light at night", "एक ही अक्षर: दिन में, और रात में गर्म या ठंडी रोशनी के साथ", "एकच अक्षर: दिवसा, आणि रात्री उबदार किंवा थंड प्रकाशात"] },
+  { img: "hvac-day-night", sign: "diagrams", wide: true, cap: ["HVAC layout board by day, and two ways it can glow at night", "HVAC लेआउट बोर्ड दिन में, और रात में चमकने के दो तरीके", "HVAC लेआउट फलक दिवसा, आणि रात्री चमकण्याचे दोन प्रकार"] },
   { img: "status-label-stand", sign: "metallic", cap: ["Instrument status label on an acrylic stand", "ऐक्रेलिक स्टैंड पर इंस्ट्रूमेंट स्टेटस लेबल", "ॲक्रेलिक स्टँडवर इन्स्ट्रुमेंट स्टेटस लेबल"] },
   { img: "glow-refuge-sign", sign: "glow", cap: ["Glow-in-the-dark refuge area sign, lights on and off", "अंधेरे में चमकने वाला रेफ्यूज एरिया साइन", "अंधारात चमकणारा रिफ्यूज एरिया साइन"] },
   { img: "meeting-room-slider", sign: "signboards", cap: ["Meeting room sign with a Vacant / Occupied slider", "खाली / व्यस्त स्लाइडर वाला मीटिंग रूम साइन", "रिकामी / व्यस्त स्लायडरसह मीटिंग रूम साइन"] },
