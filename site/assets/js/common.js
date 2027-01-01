@@ -8,11 +8,14 @@ export function renderFooter(el) {
       <div class="cols">
         <div><strong>${t("foot.visit")}</strong>Karnik Brothers<br>${esc(CONTACT.address)}</div>
         <div><strong>${t("foot.talk")}</strong>
-          <a href="tel:${CONTACT.mobile.replace(/\s/g, "")}">${CONTACT.mobile}</a> · <a href="${whatsapp("Hello Karnik Brothers")}" target="_blank" rel="noopener">${t("btn.whatsapp")}</a><br>
-          ${CONTACT.landlines.map((n) => `<a href="tel:${n.replace(/-/g, "")}">${n}</a>`).join(" · ")}</div>
+          <a href="tel:${CONTACT.mobile.replace(/\s/g, "")}">${CONTACT.mobile}</a> · <a href="${whatsapp("Hello Karnik Brothers")}" target="_blank" rel="noopener">${t("btn.whatsapp")}</a></div>
         <div><strong>${t("foot.write")}</strong><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></div>
       </div>
-      <div class="credit"><span>© ${new Date().getFullYear()} Karnik Brothers</span><span>${t("foot.built")}</span></div>
+      <div class="credit">
+        <figure class="founder">
+          <img src="/img/brand/founder-160.webp" srcset="/img/brand/founder-160.webp 1x, /img/brand/founder.webp 2x" width="64" height="88" alt="${esc(t("foot.founderAlt"))}" loading="lazy" decoding="async">
+          <figcaption>${t("foot.founder")}<br><span>© ${new Date().getFullYear()} Karnik Brothers</span></figcaption>
+        </figure><span>${t("foot.built")}</span></div>
     </div>`;
   };
   draw();

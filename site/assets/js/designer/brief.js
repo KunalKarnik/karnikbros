@@ -62,7 +62,7 @@ function header(x, kind, ref, page, pages) {
   hr(x, 28, INK, 0.35);
   hr(x, PH - 17, LINE);
   text(x, `Karnik Brothers · ${CONTACT.address}`, M, PH - 12, { size: 6.5, color: MUTED });
-  text(x, `${CONTACT.email} · ${CONTACT.mobile} · ${CONTACT.landlines.join(" / ")}`, M, PH - 8.5, { size: 6.5, color: MUTED });
+  text(x, `${CONTACT.email} · ${CONTACT.mobile}`, M, PH - 8.5, { size: 6.5, color: MUTED });
   text(x, `Page ${page} of ${pages}`, PW - M, PH - 8.5, { size: 6.5, color: MUTED, align: "right" });
 }
 
