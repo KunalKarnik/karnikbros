@@ -24,6 +24,9 @@ export const PHOTOS = {
   "sandwich-acrylic": ["photo-sandwich-acrylic-letter.webp"],
   "gold-mirror-acrylic": ["photo-gold-mirror-letter.webp"],
   "acrylic-stands": ["photo-acrylic-stands.webp"],
+  "sky-sign": ["photo-sky-regenta-night.webp", "photo-sky-sandoz.webp", "photo-sky-ashar-edge-night.webp", "photo-sky-ashar-edge-day.webp",
+    "photo-sky-siemens.webp", "photo-sky-ashar-sapphire.webp", "photo-sky-regenta-day.webp", "photo-sky-ashar-logo-tower.webp",
+    "photo-sky-ashar-arize.webp", "photo-sky-ashar-sapphire-tower.webp"],
   "anti-skid-tape": ["photo-anti-skid-tape.webp"],
   "write-protect": ["photo-write-protect.webp"],
 };
