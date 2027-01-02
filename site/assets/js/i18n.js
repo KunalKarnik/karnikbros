@@ -81,6 +81,7 @@ const S = {
   "search.go": ["Search", "खोजें", "शोधा"],
   "search.none": ["No product found. Try another word, or send us your drawing.", "कोई प्रोडक्ट नहीं मिला। दूसरा शब्द आज़माएँ, या अपनी ड्रॉइंग भेजें।", "प्रॉडक्ट सापडले नाही. दुसरा शब्द वापरून पाहा, किंवा तुमची ड्रॉइंग पाठवा."],
   "search.all": ["See all results for “{q}”", "“{q}” के सभी नतीजे देखें", "“{q}” चे सर्व निकाल पाहा"],
+  "search.pack": ["Ready pack", "तैयार पैक", "तयार पॅक"],
   "search.group": ["Product group", "प्रोडक्ट समूह", "प्रॉडक्ट गट"],
   "search.ready": ["Ready design · opens in the designer", "तैयार डिज़ाइन · डिज़ाइनर में खुलेगा", "तयार डिझाइन · डिझाइनरमध्ये उघडेल"],
   "search.designable": ["Design online", "ऑनलाइन डिज़ाइन", "ऑनलाइन डिझाइन"],

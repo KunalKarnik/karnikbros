@@ -10,6 +10,7 @@ import { mountNav } from "./nav.js";
 import { buildIndex, search, mountSearch, searchBox } from "./search.js";
 import { card } from "./cards.js";
 import { U, GROUPS } from "./urls.js";
+import { cover } from "./pack-art.js";
 
 // Old addresses: /products?s=steel (and #p-ss-nameplate) now have their own pages.
 const params = new URLSearchParams(location.search);
@@ -39,10 +40,17 @@ async function renderResults(q) {
   const prods = hits.filter((h) => h.type === "product").map((h) => cat.products.find((p) => p.id === h.id)).filter(Boolean);
   const readyDesigns = hits.filter((h) => h.type === "ready");
   const groups = hits.filter((h) => h.type === "group");
+  const packs = hits.filter((h) => h.type === "pack");
+  // Packs go first when a pack is the best match (e.g. "corporate gifts"), otherwise after the products.
+  const packsFirst = hits[0]?.type === "pack";
+  const packsHTML = packs.length ? `<section class="res-packs"><h2>${t("pk.eyebrow")}</h2><ul class="pk-grid">${packs.slice(0, 8).map((h) => `<li><a class="pk-card" href="${h.href}">${cover(h.pack)}
+      <span class="pk-for">${esc(h.pack.for[lang()] || h.pack.for.en)}</span><strong>${esc(h.title())}</strong><span class="pk-go">${t("pk.build")} →</span></a></li>`).join("")}</ul></section>` : "";
   main.innerHTML = `
     <header class="phead"><p class="eyebrow">${t("prod.title")}</p><h1>${t("prod.results", { q: esc(q) })}</h1></header>
     ${readyDesigns.length || groups.length ? `<div class="chips-row">${readyDesigns.map((h) => `<a class="chip-link" href="${h.href}">${esc(h.title())} <small>${t("prod.readyDesigns")}</small></a>`).join("")}${groups.map((h) => `<a class="chip-link" href="${h.href}">${esc(h.title())} <small>${t("search.group")}</small></a>`).join("")}</div>` : ""}
-    ${prods.length ? prods.map(card).join("") : `<p class="pempty">${t("prod.noResults")}</p>`}`;
+    ${packsFirst ? packsHTML : ""}
+    ${prods.length ? prods.map(card).join("") : packs.length ? "" : `<p class="pempty">${t("prod.noResults")}</p>`}
+    ${packsFirst ? "" : packsHTML}`;
   document.title = `${q} · Karnik Brothers`;
   document.querySelector('meta[name="robots"]')?.remove();
   const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.append(m);

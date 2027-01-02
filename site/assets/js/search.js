@@ -18,6 +18,13 @@ const SYNONYMS = {
   flex: "banner flex", flag: "flag banner", tape: "tape floor", qr: "label", barcode: "label", engraved: "etched", etching: "etched",
   mimic: "mimic diagram", ppe: "ppe safety", danger: "danger hazard", exit: "exit glow", fire: "fire glow safety",
   metal: "metallic aluminium stainless", silver: "metallic silver", magnet: "magnet", stand: "stand",
+  // gifts and packs
+  gift: "gift corporate", gifts: "gift corporate", gifting: "gift corporate", corporate: "corporate gift company",
+  present: "gift", hamper: "gift box hamper", sublimation: "sublimation mug shirt", mug: "mug", mugs: "mug",
+  cup: "mug", cups: "mug", shirt: "shirt", tshirt: "shirt", tshirts: "shirt", bottle: "bottle", bottles: "bottle",
+  kit: "pack kit", kits: "pack kit", pack: "pack kit", packs: "pack kit", combo: "pack", basket: "pack gift",
+  extinguisher: "extinguisher fire", extinguishers: "extinguisher fire", society: "society housing flat", welcome: "welcome",
+  diwali: "festival diwali gift", festival: "festival gift", trophy: "trophy award", trophies: "trophy award", award: "award trophy",
 };
 // Ready designs in the designer (template id -> product it opens with).
 const READY = [
@@ -30,7 +37,7 @@ const READY = [
   { id: "nameplate", product: "metallic-label", words: "simple nameplate name plate" },
 ];
 
-let index = null, templates = null;
+let index = null, templates = null, packsData = null;
 export async function buildIndex(cat) {
   if (!templates) templates = (await import("./designer/templates.js")).TEMPLATES;
   const signOf = (pid) => SIGNS.find((s) => s.products.includes(pid)) || MORE;
@@ -58,14 +65,31 @@ export async function buildIndex(cat) {
     index.push({ type: "ready", id: r.id, designer: true, title: () => tpl.name[L[lang()]] || tpl.name[0], sub: () => t("search.ready"),
       href: U.design(lang(), `?product=${r.product}&template=${r.id}`), name: norm(tpl.name.join(" ")), text: norm(r.words) });
   }
+  // Ready packs: name, who it is for, description and every item in it.
+  try {
+    const packs = await (packsData ??= fetch("/data/packs.json").then((r) => r.json()));
+    const item = (id) => packs.items.find((x) => x.id === id);
+    const TAGS = { gifts: "gift gifts corporate gifting sublimation printed", supplied: "safety products equipment", signs: "signage signs", identity: "id card name plate" };
+    for (const pk of packs.packs) {
+      const its = pk.contents.map((c) => item(c.item)).filter(Boolean);
+      const cats = [...new Set(its.map((x) => x.cat))];
+      index.push({ type: "pack", id: pk.id, pack: pk, title: () => pick(pk.name), sub: () => t("search.pack"),
+        href: U.pack(lang(), pk.id),
+        name: norm(["pack kit", pk.name.en, pk.name.hi, pk.name.mr].join(" ")),
+        text: norm([pk.for.en, pk.for.hi, pk.for.mr, pk.line.en, pk.line.hi, pk.line.mr,
+          its.map((x) => [x.name.en, x.name.hi, x.name.mr].join(" ")).join(" "), cats.map((c) => TAGS[c] || "").join(" ")].join(" ")) });
+    }
+  } catch { /* packs are optional */ }
   return index;
 }
 
 export function search(q, limit = 8) {
   if (!index) return [];
-  const raw = norm(q);
+  // "t-shirt", "t shirt" -> "tshirt"; single letters on their own match too much, so they are dropped.
+  const raw = norm(String(q).replace(/\bt[\s-]?shirts?\b/gi, "tshirt"));
   if (!raw) return [];
-  const words = raw.split(" ").filter(Boolean);
+  let words = raw.split(" ").filter(Boolean);
+  if (words.some((w) => w.length > 1)) words = words.filter((w) => w.length > 1);
   // each typed word may match itself or one of its everyday meanings
   const alts = words.map((w) => [w, ...(SYNONYMS[w] ? norm(SYNONYMS[w]).split(" ") : [])]);
   const out = [];

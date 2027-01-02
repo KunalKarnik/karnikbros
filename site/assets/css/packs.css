@@ -113,3 +113,6 @@
 .pk-static li { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
 .pk-static .ic { width: 24px; height: 24px; flex: none; }
 .pk-crumb + .crumbs, .crumbs + .pk-head { margin-top: 0; }
+.res-packs { margin: 0 0 40px; }
+.res-packs h2 { font-size: 20px; margin: 0 0 16px; }
+.res-packs .pk-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-bottom: 0; }
