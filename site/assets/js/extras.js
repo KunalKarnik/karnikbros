@@ -37,6 +37,9 @@ const quoted = (id, family, hsn, name, note) => ({
     groups: [], fullColour: true, colours: [], note: { en: note[0], hi: note[1], mr: note[2] } }],
 });
 
+// Use a given drawing (art.js) until real photos arrive.
+const withArt = (finish, p) => { p.variants[0].finish = finish; return p; };
+
 export const EXTRA = [
   { ...quoted("anodised-aluminium-label", "nameplates", "8310",
     ["Anodised aluminium label", "एनोडाइज़्ड एल्युमिनियम लेबल", "ॲनोडाइज्ड ॲल्युमिनियम लेबल"],
@@ -62,6 +65,11 @@ export const EXTRA = [
   quoted("acrylic-stands", "frames", "3926",
     ["Acrylic stands", "एक्रिलिक स्टैंड", "ॲक्रेलिक स्टँड"],
     ["Table and desk stands in clear, black or white acrylic, made to the size of your label, sign or certificate.", "आपके लेबल, साइन या प्रमाणपत्र के आकार में बने पारदर्शी, काले या सफ़ेद एक्रिलिक के टेबल और डेस्क स्टैंड।", "तुमच्या लेबल, फलक किंवा प्रमाणपत्राच्या आकारात बनवलेले पारदर्शक, काळे किंवा पांढरे ॲक्रेलिकचे टेबल व डेस्क स्टँड."]),
+  withArt("sky_sign", quoted("sky-sign", "frames", "9405",
+    ["Sky signs", "स्काई साइन", "स्काय साइन"],
+    ["Large lit signs on a steel frame on the roof or top of a building, readable from far away, day and night. Lit letters or light boxes, made to your size.",
+      "इमारत की छत या ऊपरी हिस्से पर स्टील फ़्रेम पर लगे बड़े प्रकाशित साइन, जो दिन-रात दूर से पढ़े जा सकें। प्रकाशित अक्षर या लाइट बॉक्स, आपके आकार में।",
+      "इमारतीच्या छतावर किंवा वरच्या भागावर स्टील फ्रेमवर लावलेले मोठे प्रकाशित फलक, जे दिवस-रात्र दुरून वाचता येतात. प्रकाशित अक्षरे किंवा लाइट बॉक्स, तुमच्या आकारात."])),
 ];
 
 const RENAME = {

@@ -13,7 +13,7 @@ export const PRODUCT_SLUG = {
   "ss-nameplate": "stainless-steel-nameplate", "polycarbonate-reverse-print": "reverse-printed-polycarbonate-overlay",
   "vinyl-uv": "uv-vinyl-printing", "vinyl-eco-solvent": "eco-solvent-vinyl-printing", "glow-in-dark-label": "glow-in-the-dark-signs",
   "radium-print": "radium-reflective-signs", "mimic-diagram": "process-flow-mimic-diagrams", "utility-color-codes": "pipeline-colour-code-charts",
-  "facility-boards": "visitor-emergency-boards", "hazard-ppe-signs": "danger-ppe-safety-signs", "outdoor-led-sign": "outdoor-led-signage",
+  "facility-boards": "visitor-emergency-boards", "hazard-ppe-signs": "danger-ppe-safety-signs", "outdoor-led-sign": "outdoor-led-signage", "sky-sign": "sky-signs-rooftop-signage",
   "write-protect": "tamper-proof-stickers",
 };
 export const GROUPS = [...SIGNS, MORE];

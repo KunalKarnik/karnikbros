@@ -14,7 +14,7 @@ const SYNONYMS = {
   reflective: "radium reflective", glow: "glow dark photoluminescent", dark: "glow", tag: "label nameplate tag", tags: "label nameplate tag",
   plate: "nameplate label", board: "sign board", boards: "sign board", signboard: "sign board", aluminum: "aluminium",
   anodized: "anodised aluminium", anodised: "aluminium", alu: "aluminium", pc: "polycarbonate", overlay: "polycarbonate overlay",
-  membrane: "polycarbonate overlay", facia: "polycarbonate", fascia: "polycarbonate", led: "led light", frame: "frame clip",
+  membrane: "polycarbonate overlay", facia: "polycarbonate", fascia: "polycarbonate", led: "led light", rooftop: "sky", roof: "sky", terrace: "sky", skysign: "sky", frame: "frame clip",
   flex: "banner flex", flag: "flag banner", tape: "tape floor", qr: "label", barcode: "label", engraved: "etched", etching: "etched",
   mimic: "mimic diagram", ppe: "ppe safety", danger: "danger hazard", exit: "exit glow", fire: "fire glow safety",
   metal: "metallic aluminium stainless", silver: "metallic silver", magnet: "magnet", stand: "stand",

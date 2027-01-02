@@ -322,16 +322,16 @@ export const SECTIONS = {
       mr: "LED साइनेज, साइनबोर्ड व डिस्प्ले बोर्ड · कर्णिक ब्रदर्स",
     },
     desc: {
-      en: "Outdoor LED signage with lit 3D letters, backlit signboards and light boxes, clip-on poster frames and display boards for buildings, shops, offices and plants.",
-      hi: "प्रकाशित 3D अक्षरों वाला आउटडोर LED साइनेज, बैकलिट साइनबोर्ड और लाइट बॉक्स, क्लिप-ऑन पोस्टर फ़्रेम और इमारतों, दुकानों, ऑफ़िस व प्लांट के लिए डिस्प्ले बोर्ड।",
-      mr: "प्रकाशित 3D अक्षरांचे आउटडोअर LED साइनेज, बॅकलिट साइनबोर्ड व लाइट बॉक्स, क्लिप-ऑन पोस्टर फ्रेम आणि इमारती, दुकाने, ऑफिस व प्लांटसाठी डिस्प्ले बोर्ड.",
+      en: "Outdoor LED signage with lit 3D letters, backlit signboards and light boxes, rooftop sky signs, clip-on poster frames and display boards for buildings, shops, offices and plants.",
+      hi: "प्रकाशित 3D अक्षरों वाला आउटडोर LED साइनेज, बैकलिट साइनबोर्ड और लाइट बॉक्स, छत पर स्काई साइन, क्लिप-ऑन पोस्टर फ़्रेम और इमारतों, दुकानों, ऑफ़िस व प्लांट के लिए डिस्प्ले बोर्ड।",
+      mr: "प्रकाशित 3D अक्षरांचे आउटडोअर LED साइनेज, बॅकलिट साइनबोर्ड व लाइट बॉक्स, छतावरील स्काय साइन, क्लिप-ऑन पोस्टर फ्रेम आणि इमारती, दुकाने, ऑफिस व प्लांटसाठी डिस्प्ले बोर्ड.",
     },
     intro: {
-      en: ["Our LED signage ranges from lit 3D channel letters on building fronts to printed light boxes and backlit signboards for shops, societies and factory gates. Letters can be face-lit, edge-lit or halo-lit, in warm or cool white or any colour.",
+      en: ["Our LED signage ranges from lit 3D channel letters on building fronts to printed light boxes and backlit signboards for shops, societies and factory gates. Letters can be face-lit, edge-lit or halo-lit, in warm or cool white or any colour. For rooftops and tall buildings we make sky signs: large lit letters or light boxes on a steel frame, readable from far away.",
         "For notices and posters we make aluminium clip-on frames, with or without LED back lighting, and display boards for receptions, corridors and shop floors. Tell us the size and where the sign goes, and we quote with fixing."],
-      hi: ["हमारा LED साइनेज इमारतों के सामने लगे प्रकाशित 3D अक्षरों से लेकर दुकानों, सोसायटी और फ़ैक्ट्री गेट के लिए प्रिंटेड लाइट बॉक्स और बैकलिट साइनबोर्ड तक है। अक्षर सामने से, किनारे से या पीछे से (हेलो) रोशन हो सकते हैं, गर्म या ठंडी सफ़ेद या किसी भी रंग की रोशनी में।",
+      hi: ["हमारा LED साइनेज इमारतों के सामने लगे प्रकाशित 3D अक्षरों से लेकर दुकानों, सोसायटी और फ़ैक्ट्री गेट के लिए प्रिंटेड लाइट बॉक्स और बैकलिट साइनबोर्ड तक है। अक्षर सामने से, किनारे से या पीछे से (हेलो) रोशन हो सकते हैं, गर्म या ठंडी सफ़ेद या किसी भी रंग की रोशनी में। छतों और ऊँची इमारतों के लिए हम स्काई साइन बनाते हैं: स्टील फ़्रेम पर बड़े प्रकाशित अक्षर या लाइट बॉक्स, जो दूर से पढ़े जा सकें।",
         "नोटिस और पोस्टर के लिए हम LED बैकलाइट के साथ या बिना एल्युमिनियम क्लिप-ऑन फ़्रेम, और रिसेप्शन, गलियारों व शॉप फ़्लोर के लिए डिस्प्ले बोर्ड बनाते हैं। आकार और साइन की जगह बताएँ, हम लगाने सहित कोटेशन देंगे।"],
-      mr: ["आमचे LED साइनेज इमारतींच्या दर्शनी भागावरील प्रकाशित 3D अक्षरांपासून दुकाने, सोसायट्या व फॅक्टरी गेटसाठी छापील लाइट बॉक्स व बॅकलिट साइनबोर्डपर्यंत आहे. अक्षरे समोरून, कडेने किंवा मागून (हेलो) प्रकाशित होऊ शकतात, उबदार किंवा थंड पांढऱ्या किंवा कोणत्याही रंगाच्या प्रकाशात.",
+      mr: ["आमचे LED साइनेज इमारतींच्या दर्शनी भागावरील प्रकाशित 3D अक्षरांपासून दुकाने, सोसायट्या व फॅक्टरी गेटसाठी छापील लाइट बॉक्स व बॅकलिट साइनबोर्डपर्यंत आहे. अक्षरे समोरून, कडेने किंवा मागून (हेलो) प्रकाशित होऊ शकतात, उबदार किंवा थंड पांढऱ्या किंवा कोणत्याही रंगाच्या प्रकाशात. छत व उंच इमारतींसाठी आम्ही स्काय साइन बनवतो: स्टील फ्रेमवर मोठी प्रकाशित अक्षरे किंवा लाइट बॉक्स, जी दुरून वाचता येतात.",
         "सूचना व पोस्टरसाठी आम्ही LED बॅकलाइटसह किंवा शिवाय ॲल्युमिनियम क्लिप-ऑन फ्रेम, आणि रिसेप्शन, मार्गिका व शॉप फ्लोअरसाठी डिस्प्ले बोर्ड बनवतो. आकार व फलकाची जागा सांगा, आम्ही बसवण्यासह कोटेशन देऊ."],
     },
     faq: {
